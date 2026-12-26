@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing tutor</title>
+<meta name="claude:search" content="A playful touch-typing trainer. Pick lessons or the character groups you want to drill (lowercase, capitals, digits, punctuation, symbols, or your own keys), then type timed rounds while a finger-coloured keyboard and two hands show which finger to use. Combos, sounds, levels and badges keep it lively, and a statistics page tracks speed, accuracy and per-key and per-finger errors over time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8e7,#16140f);--band:light-dark(#ffcf3f,#2b2511);--bandink:light-dark(#1d1b16,#ffd54f);
+--ink:light-dark(#1d1b16,#f5efe0);--mut:light-dark(#6b6455,#a89f8b);--card:light-dark(#ffffff,#201d16);
+--line:light-dark(#ecdfc0,#3a3424);--acc:light-dark(#e3432a,#ff6a4d);--keybg:light-dark(#fffdf6,#26221a);--keyline:light-dark(#d9cba5,#4a4230);
+--f0:#e0566f;--f1:light-dark(#e8a020,#d9951a);--f2:#1fa595;--f3:#5b82ee;--f4:#9a8f80;
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--disp:Fredoka,Nunito,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--f3);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px}
+.mut{color:var(--mut)}
+/* header */
+header{background:var(--band);color:var(--bandink);position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:var(--bandink);opacity:.09;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='96'%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Crect x='8' y='10' width='34' height='32' rx='8' transform='rotate(-12 25 26)'/%3E%3Crect x='70' y='46' width='34' height='32' rx='8' transform='rotate(9 87 62)'/%3E%3Crect x='112' y='6' width='26' height='24' rx='6' transform='rotate(18 125 18)'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 96px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='96'%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Crect x='8' y='10' width='34' height='32' rx='8' transform='rotate(-12 25 26)'/%3E%3Crect x='70' y='46' width='34' height='32' rx='8' transform='rotate(9 87 62)'/%3E%3Crect x='112' y='6' width='26' height='24' rx='6' transform='rotate(18 125 18)'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 96px}
+header .wrap{position:relative}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
+header h1{font-size:clamp(28px,4vw,40px);display:flex;align-items:center;gap:10px}
+header h1 svg{width:40px;height:40px;flex:none}
+nav{display:flex;gap:4px;background:color-mix(in oklab,var(--bandink) 10%,transparent);border-radius:999px;padding:4px}
+nav a{color:inherit;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--bandink);color:var(--band)}
+.me{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:700}
+.lvl{display:flex;align-items:center;gap:8px}
+.lvl b{font-family:var(--disp);font-size:20px}
+.xp{width:110px;height:10px;border-radius:9px;background:color-mix(in oklab,var(--bandink) 18%,transparent);overflow:hidden}
+.xp i{display:block;height:100%;background:var(--bandink);border-radius:9px;transition:width .6s}
+.flame{display:flex;align-items:center;gap:4px}
+.flame svg{width:22px;height:22px}
+.iconbtn{border:0;background:color-mix(in oklab,var(--bandink) 10%,transparent);border-radius:999px;width:44px;height:44px;display:grid;place-items:center}
+.iconbtn svg{width:22px;height:22px}
+.iconbtn[aria-pressed=false] .on,.iconbtn[aria-pressed=true] .off{display:none}
+/* setup */
+.setup{padding-block:18px 6px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-weight:700;margin-right:6px;font-size:15px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 16px;min-height:40px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{border:2px solid var(--keyline);background:var(--card);border-radius:12px;padding:6px 12px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip small{font-family:var(--mono);font-weight:400;opacity:.75;font-size:13px}
+.lenc span{padding:6px 12px;font-weight:700;min-width:9.5em;text-align:center;align-self:center}
+.lenc button{min-width:44px;font-size:20px;line-height:1}
+.rlen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:color-mix(in oklab,var(--ink) 5%,transparent);border-radius:14px;padding:10px 14px}
+.rlen .btn{min-height:40px;padding:6px 14px;font-size:15px}
+.lessons{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.lesson{flex:none;scroll-snap-align:start;width:150px;text-align:left;border:2px solid var(--keyline);background:var(--card);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.lesson[aria-pressed=true]{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.lesson .n{font-family:var(--disp);font-size:13px;color:var(--mut)}
+.lesson b{font-family:var(--disp);font-weight:600;font-size:17px;line-height:1.15}
+.lesson code{font-family:var(--mono);font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stars{display:flex;gap:2px;color:var(--f1)}
+.stars svg{width:16px;height:16px}
+.stars .off{color:var(--keyline)}
+input[type=text]{border:2px solid var(--keyline);background:var(--card);border-radius:12px;padding:8px 12px;min-height:44px;font-family:var(--mono);font-size:16px;width:220px}
+.tog{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-height:44px;cursor:pointer;margin-right:8px}
+.tog input{width:20px;height:20px;accent-color:var(--ink)}
+/* stage */
+.stage{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(14px,2.5vw,26px);margin-block:10px 16px;position:relative;transition:border-color .3s,box-shadow .3s;--tc:var(--f3)}
+.stage[data-tier="1"]{--tc:var(--f3)}.stage[data-tier="2"]{--tc:var(--f2)}.stage[data-tier="3"]{--tc:var(--f1)}.stage[data-tier="4"]{--tc:var(--f0)}
+.stage:not([data-tier="0"]){border-color:var(--tc);box-shadow:0 0 0 5px color-mix(in oklab,var(--tc) 20%,transparent),0 14px 40px -18px var(--tc)}
+.meter{height:8px;border-radius:5px;background:color-mix(in oklab,var(--ink) 7%,transparent);margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--tc);border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform .15s ease-out}
+.hud{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px}
+.stat b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1}
+.stat span{font-size:14px;color:var(--mut);font-weight:700}
+.stat.time b{color:var(--ink)}
+.combo b{transition:transform .15s}
+.lives b{color:var(--acc);letter-spacing:2px}
+.stat b{transition:color .3s}.stat.ok b{color:oklch(0.58 0.15 145)}.stat.near b{color:oklch(0.66 0.14 75)}.stat.low b{color:oklch(0.6 0.19 27)}
+.combo.bump b{transform:scale(1.25)}
+.mascot{margin-left:auto;display:flex;align-items:flex-end;gap:8px}
+.bubble{background:var(--bg);border:2px solid var(--line);border-radius:14px 14px 4px 14px;padding:6px 12px;font-weight:700;font-size:15px;max-width:280px}
+.kip{width:64px;height:64px;flex:none;transition:transform .2s}
+.kip .eye{transform-box:fill-box;transform-origin:center;animation:blk 5s infinite}
+@keyframes blk{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.kip .m{display:none}
+.kip[data-mood=idle] .mi,.kip[data-mood=happy] .mh,.kip[data-mood=oops] .mo,.kip[data-mood=wow] .mw{display:inline}
+.kip[data-mood=oops]{animation:wob .35s}
+.kip[data-mood=wow]{animation:hop .5s}
+@keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes hop{40%{transform:translateY(-12px)}}
+.textbox{position:relative;margin-top:18px;height:calc(3 * 1.9em);overflow:hidden;font-family:var(--mono);font-size:clamp(19px,2.6vw,27px);line-height:1.9em;cursor:text;outline:none;border-radius:10px}
+.track{white-space:pre-wrap;transition:transform .18s ease-out;position:relative}
+.track span{position:relative;z-index:1}
+#caret{position:absolute;left:0;top:0;height:1.5em;border-radius:7px;background:color-mix(in oklab,var(--cf,var(--f3)) 26%,transparent);box-shadow:inset 0 -4px 0 var(--cf,var(--f3));transition:transform .09s cubic-bezier(.3,.7,.4,1),width .09s;pointer-events:none;will-change:transform;z-index:0}
+#caret.err{--cf:var(--acc);animation:cshk .2s}
+@keyframes cshk{25%{translate:-5px 0}75%{translate:5px 0}}
+.idle #caret{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:.3}}
+.track .d{animation:tdone .45s ease-out}
+@keyframes tdone{from{color:var(--cf);opacity:1}}
+.track span{border-radius:4px}
+.track .d{color:var(--mut);opacity:.55}
+.track .fx{color:var(--acc);opacity:1;text-decoration:underline wavy;text-decoration-thickness:1px}
+.track .bad{color:var(--acc)}
+.track .nl{color:var(--mut);font-size:.8em}
+.track .nl.d{opacity:.4}
+.shake{animation:shk .22s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.stage{position:relative}
+.ctl{display:flex;gap:8px;margin-left:auto}.ctl .btn{min-height:36px;padding:4px 14px;font-size:15px;border-radius:11px}
+.pausemsg{display:grid;place-items:center;gap:10px;text-align:center;padding:14px 16px 4px}.stage.paused .hint{display:none}
+.pausemsg[hidden]{display:none}.pausemsg b{font-family:Fredoka,sans-serif;font-size:30px}.pausemsg div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stage.paused .textbox{filter:blur(6px);opacity:.35}.stage.paused .meter{opacity:.3}
+.capsw{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:14px}.capsw[hidden]{display:none}
+.hint{margin-top:10px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 16px}
+kbd{font-family:var(--mono);font-size:13px;border:1.5px solid var(--keyline);border-bottom-width:3px;border-radius:6px;padding:0 6px;background:var(--keybg);color:var(--ink)}
+#hid{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0}
+.pop{position:absolute;font-family:var(--disp);font-weight:600;font-size:26px;color:var(--acc);pointer-events:none;animation:pop 1s forwards;white-space:nowrap}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-30px)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:spk .7s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+/* keyboard & hands */
+.kbarea{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.15fr);gap:18px;align-items:center;margin-bottom:20px}
+@media(max-width:860px){.kbarea{grid-template-columns:minmax(0,1fr)}}
+.kb{position:relative;aspect-ratio:19.25/7.75;container-type:inline-size;user-select:none}
+.kb .kh{position:absolute;inset:0}
+.kb .key{position:absolute;height:calc(100% / 7.75 - 6px);font-size:max(8px,1.45cqw);border-radius:min(9px,1cqw)}
+.kb .key.misc{background:color-mix(in oklab,var(--ink) 6%,var(--keybg));color:var(--mut);font-family:Nunito,sans-serif;font-size:max(7px,1.05cqw)}
+.kb .key.knob{border-radius:50%;background:radial-gradient(circle,var(--keyline) 0 30%,color-mix(in oklab,var(--ink) 18%,var(--keybg)) 32%)}
+.kb .key small{font-size:.8em}
+.kr{display:flex;gap:5px}
+.key{flex:1 1 0;height:clamp(30px,4.4vw,48px);border:1.5px solid var(--keyline);border-radius:9px;background:var(--keybg);display:grid;place-items:center;font-family:var(--mono);font-size:clamp(11px,1.4vw,15px);position:relative;transition:transform .07s,box-shadow .07s,background .15s;--ks:var(--keyline);box-shadow:0 4px 0 var(--ks),inset 0 1.5px 0 color-mix(in oklab,#fff 55%,transparent);line-height:1.05;text-align:center}
+.key small{display:block;font-size:.78em;opacity:.6}
+.fing .key{background:color-mix(in oklab,var(--kf) 22%,var(--keybg));border-color:color-mix(in oklab,var(--kf) 45%,var(--keyline));--ks:color-mix(in oklab,var(--kf) 60%,var(--keyline))}
+.key.from{outline:3px dashed var(--kf);outline-offset:2px;z-index:1}
+.steps{flex-wrap:wrap;border-radius:18px}
+.key.home::after{content:"";position:absolute;bottom:5px;width:30%;height:2px;border-radius:2px;background:currentColor;opacity:.6}
+.key.next{background:var(--kf);border-color:var(--ink);color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 var(--ink),0 0 0 3px color-mix(in oklab,var(--kf) 40%,transparent)}
+.key.next::before{content:"";position:absolute;inset:-5px;border-radius:13px;border:2.5px solid var(--kf);animation:ring 1.3s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.9;transform:scale(.95)}to{opacity:0;transform:scale(1.2)}}
+.key.hit{transform:translateY(4px);box-shadow:0 0 0 var(--ks)}
+.key.miss{background:var(--acc);color:#fff}
+.key .wl{font-size:.75em;font-family:Nunito,sans-serif;font-weight:700;opacity:.75}
+.hands svg{width:100%;height:auto;display:block}
+.hands .fg{fill-opacity:.22;stroke:var(--ink);stroke-opacity:.35;stroke-width:1.5;transition:fill-opacity .15s}
+.hands .fg.on{fill-opacity:1;stroke-opacity:1;stroke-width:2.5}
+.hands .palm{fill:var(--keybg);stroke:var(--ink);stroke-opacity:.35;stroke-width:1.5}
+.hands text{font:700 11px Nunito,sans-serif;fill:var(--mut)}
+.cap{font-weight:700;text-align:center;font-size:16px;min-height:2.6em;margin-top:4px}
+.cap kbd{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600;margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.fold{margin-bottom:16px}
+.fold>summary{cursor:pointer;font-family:var(--disp);font-weight:600;font-size:18px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"▸";transition:transform .15s}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold.primer>summary{font-size:19px;min-height:32px}
+.primer{background:var(--band);color:var(--bandink);border-radius:18px;padding:16px 20px;margin-bottom:28px;display:grid;gap:4px}
+.primer p{margin:0;max-width:75ch}
+/* results */
+.veil{position:fixed;inset:0;background:color-mix(in oklab,var(--ink) 45%,transparent);display:none;place-items:center;padding:16px;z-index:10;overflow:auto}
+.veil.show{display:grid}
+.veil.show .res{animation:rin .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rin{from{transform:scale(.85) translateY(24px);opacity:0}}
+.conf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:11;pointer-events:none;animation:fall var(--d) cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+.prog{display:flex;gap:3px;margin-top:4px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--f2)}
+.chart .area{opacity:.13}
+.chart.anim .ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s ease-out forwards}
+.chart.anim .area{animation:fadein 1s ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{from{opacity:0}}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.res{background:var(--card);border-radius:24px;max-width:620px;width:100%;padding:clamp(18px,4vw,32px);display:grid;gap:16px;border:3px solid var(--ink);box-shadow:0 10px 0 var(--ink)}
+.res .big{display:flex;flex-wrap:wrap;gap:12px 30px}
+.res .big .stat b{font-size:clamp(40px,8vw,60px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--band);color:var(--bandink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 22px;min-height:48px;font-weight:700;font-size:17px}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.warn{background:var(--acc);border-color:var(--acc);color:#fff}
+/* bars */
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:color-mix(in oklab,var(--ink) 7%,transparent);border-radius:7px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:7px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bar .k{font-family:var(--mono);font-weight:600}
+/* stats */
+.sv{padding-block:24px 40px;display:grid;gap:28px}
+.tiles{display:grid;gap:12px}
+.qm{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);color:var(--mut);font-size:13px;font-weight:800;cursor:help;vertical-align:middle;margin-left:6px}
+.qm:hover,.qm:focus{border-color:var(--ink);color:var(--ink);outline:none}
+.qtip{display:none;position:absolute;left:-10px;top:100%;padding-top:8px;width:min(420px,80vw);z-index:5;font:500 14px/1.5 Nunito,sans-serif;color:var(--ink);text-align:left}
+.qtip::before{content:"";position:absolute;inset:8px 0 0;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0002;z-index:-1}
+.qm:hover .qtip,.qm:focus .qtip,.qm:focus-within .qtip{display:block;padding:18px 14px 10px}
+.trow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.trow.main{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.kgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 12px;align-items:stretch}
+.kgrid .kgh{font-family:var(--disp);font-weight:600;font-size:20px;padding:0 4px 0 18px;border-left:5px solid}.kgrid .kgh.spd{border-color:var(--f3)}.kgrid .kgh.acc{border-color:var(--f2)}
+.kgrid .kgr{display:grid;align-content:center;padding-right:8px}.kgrid .kgr b{font-family:var(--disp);font-weight:600;font-size:18px}.kgrid .kgr span{color:var(--mut);font-size:13px;font-weight:700}
+.kc{background:var(--card);border:2px solid var(--line);border-left:6px solid;border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.kc.spd{border-left-color:var(--f3)}.kc.acc{border-left-color:var(--f2)}
+.kc b{font-family:var(--disp);font-weight:600;font-size:clamp(40px,6vw,60px);line-height:1}.kc b small{font-size:18px;margin-left:4px;color:var(--mut);font-weight:700}
+.kc .lvl{padding:3px 12px;border-radius:999px;background:#ffcf3f;color:#1d1b16;font-size:14px;font-weight:800}
+.kc em{flex-basis:100%;font-style:normal;font-size:14px;font-weight:700}.kc em span{color:var(--mut);font-weight:600}.kc em.up{color:var(--f2)}.kc em.dn{color:var(--acc)}
+@media(max-width:560px){.kgrid{grid-template-columns:1fr 1fr}.kgrid>div:first-child{display:none}.kgrid .kgr{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}}
+.tile.big .pair b{font-size:clamp(54px,8vw,80px);line-height:1}.tile.big .pair small{font-family:var(--body,inherit);font-size:20px;font-weight:700;margin-left:4px;color:var(--mut)}
+.tile.mid b{font-size:clamp(42px,6vw,60px)}.tile.sm{padding:10px 14px}.tile.sm b{font-size:clamp(22px,3vw,28px)}.tile.sm span,.tile.sm em{font-size:13px}
+
+.tile{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.tile b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(30px,4vw,42px);line-height:1.1}
+.tile span{font-weight:700;color:var(--mut);font-size:14px}
+.tile em{font-style:normal;font-size:14px;font-weight:700}
+.tile em.up{color:var(--f2)}.tile em.dn{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px;align-content:start;position:relative}
+.panel p{margin:0}
+.chart{width:100%;height:210px;display:block;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .bn{font-weight:700;opacity:.8}
+.chart .ax{font:12px Nunito,sans-serif;fill:var(--mut)}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .avg{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4;opacity:.55}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600;white-space:nowrap;display:none;z-index:3}
+.heat .key{background:var(--hk,var(--keybg));cursor:default}
+.heat .key[style*='--hk']{color:#1d1b16;--ks:color-mix(in oklab,var(--hk) 70%,#000)}
+.heat .key.nod{background:repeating-linear-gradient(45deg,var(--keybg) 0 5px,color-mix(in oklab,var(--ink) 6%,var(--keybg)) 5px 10px)}
+.heat .key.hot{color:#fff}
+.scale{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mut)}
+.scale i{width:160px;height:12px;border-radius:6px;background:linear-gradient(90deg,oklch(0.76 0.15 145),oklch(0.76 0.15 85),oklch(0.76 0.15 25));border:1px solid var(--keyline)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.badge{display:grid;justify-items:center;text-align:center;gap:4px;padding:10px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.badge .md{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:600;font-size:20px;background:var(--band);color:var(--bandink);border:3px solid var(--bandink)}
+.badge.lock{opacity:.45}.badge.lock .md{background:transparent;border-style:dashed;color:var(--mut);border-color:var(--mut)}
+.badge b{font-size:14px;line-height:1.2}.badge span{font-size:13px;color:var(--mut);line-height:1.25}
+.scroll{overflow-x:auto}
+.bscale{position:relative;margin:34px 0 62px}
+.proj{font-size:14px;margin:-6px 0 18px;line-height:1.5}.proj .mut{font-size:13px}
+.bscale .bands{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}
+.bscale .bands i{display:block;height:100%;background:var(--f3)}
+.bscale .bt{position:absolute;top:19px;font-size:11px;color:var(--mut);font-family:'JetBrains Mono',monospace;transform:translateX(-50%);white-space:nowrap}.bscale .bt.s{transform:none}.bscale .bt.e{transform:translateX(-100%)}
+.bscale .bt::before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:4px;background:var(--mut)}.bscale .bt.s::before{left:0}.bscale .bt.e::before{left:auto;right:0}
+@media(max-width:640px){.bscale .bl{font-size:10px!important}}
+.bscale .bl{position:absolute;top:38px;font-size:12px;color:var(--mut);font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.bscale .mk{position:absolute;bottom:22px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;display:grid;justify-items:center}
+.bscale .mk::after{content:"";width:0;height:0;border:7px solid transparent;border-top-color:var(--ink);margin-top:1px}
+.bscale .mk.b{bottom:-2px;width:3px;height:20px;background:var(--ink);border-radius:2px;opacity:.7}.bscale .mk.b::after{display:none}
+.bhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.bhead .you{font-weight:600;font-size:15px;background:#ffcf3f;color:#1d1b16;padding:4px 14px;border-radius:999px;box-shadow:0 2px 0 #b88d0e}.bhead .you b{font-weight:800}
+
+.bscale .bl.cur{color:var(--ink);font-weight:800}
+.bscale .mk{color:var(--acc)}.bscale .mk::after{border-top-color:var(--acc)!important}
+.bscale .mk::before{content:"";position:absolute;bottom:-22px;width:3px;height:20px;border-radius:2px;background:var(--acc);box-shadow:0 0 0 2px var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:30px;text-align:center;border:2px dashed var(--keyline);border-radius:18px;font-weight:600;color:var(--mut)}
+.sync{font-size:14px;color:var(--mut);font-weight:600}
+footer{padding-block:10px 30px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="32" rx="9" fill="currentColor"/><rect x="7" y="7" width="26" height="22" rx="6" fill="var(--band)"/><circle cx="15" cy="17" r="2.6" fill="currentColor"/><circle cx="25" cy="17" r="2.6" fill="currentColor"/><path d="M14 22q6 5 12 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Typing tutor</h1>
+  <nav aria-label="Views"><a href="#practice" id="navP">Practice</a><a href="#stats" id="navS">Statistics</a></nav>
+  <div class="me">
+    <div class="lvl" title="Level: earn points by typing, combos multiply them"><b id="lvlN">Lv 1</b><div class="xp"><i id="xpBar" style="width:0"></i></div></div>
+    <div class="flame" title="Days in a row you practised"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-7 1-9.5z" fill="var(--acc)"/><path d="M12 12c.6 1.8 2.5 2.6 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.2.8-2 1.4-2.5.1 1 .6 1.5 1.1 1.5-.4-1.3 0-2.6 0-3.5z" fill="var(--band)"/></svg><span id="streakN">0</span>&nbsp;day streak</div>
+    <button class="iconbtn" id="sndBtn" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  </div>
+</div></header>
+
+<main>
+<section id="vP" class="wrap">
+  <div class="setup">
+    <div class="row"><span class="lbl">What to practise</span>
+      <div class="seg" role="group" aria-label="Mode"><button id="mL" aria-pressed="true">Lessons</button><button id="mC" aria-pressed="false">My own mix</button></div>
+      <span id="durWrap" class="row"><span class="lbl" style="margin-left:12px">Length</span>
+      <div class="seg lenc" role="group" aria-label="Exercise length" id="durs"></div></span>
+    </div>
+    <div id="lessonsBox"><div class="lessons" id="lessons" aria-label="Lessons"></div><div class="row"><span class="lbl">Step</span><div class="seg steps" role="group" aria-label="Lesson step" id="steps"></div></div></div>
+    <div id="customBox" hidden class="setup" style="padding:0">
+      <div class="row" id="cats" aria-label="Character groups"></div>
+      <div class="row"><label class="lbl" for="customKeys">Only these keys</label><input type="text" id="customKeys" placeholder="e.g. qzx[];" autocomplete="off" spellcheck="false"><span class="mut" style="font-size:14px">Optional. Overrides the groups above when filled in.</span></div>
+    </div>
+    <div class="row">
+      <label class="tog"><input type="checkbox" id="optWeak"> Focus on my weak keys</label>
+      <label class="tog"><input type="checkbox" id="optFing" checked> Finger colours</label>
+      <label class="tog"><input type="checkbox" id="optHands" checked> Show hands</label>
+      <label class="tog"><input type="checkbox" id="optEnter" checked> Enter at line ends</label>
+      <label class="tog"><input type="checkbox" id="optFx" checked> Effects</label>
+    </div>
+  </div>
+
+  <div class="stage" id="stage" data-tier="0">
+    <div class="hud">
+      <div class="stat time"><b id="hT">60</b><span id="hTl">seconds</span></div>
+      <div class="stat"><b id="hW">0</b><span>words / min</span></div>
+      <div class="stat"><b id="hA">100%</b><span>accuracy</span></div>
+      <div class="stat lives" id="hLw" hidden><b id="hL"></b><span>lives</span></div>
+      <div class="stat combo" id="hCw"><b id="hC">0</b><span id="hM">combo · ×1</span></div>
+      <div class="stat"><b id="hS">0</b><span>points</span></div>
+      <div class="mascot"><div class="bubble" id="bub">Rest your fingers on the home row, then start typing.</div>
+        <svg class="kip" id="kip" data-mood="idle" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="8" width="56" height="52" rx="14" fill="var(--ink)"/>
+          <rect x="9" y="10" width="46" height="40" rx="10" fill="var(--band)"/>
+          <ellipse class="eye" cx="23" cy="27" rx="3.6" ry="4.4" fill="var(--ink)"/><ellipse class="eye" cx="41" cy="27" rx="3.6" ry="4.4" fill="var(--ink)"/>
+          <circle cx="17" cy="35" r="3" fill="var(--acc)" opacity=".35"/><circle cx="47" cy="35" r="3" fill="var(--acc)" opacity=".35"/>
+          <path class="m mi" d="M25 37h14" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <path class="m mh" d="M23 35q9 9 18 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path class="m mo" d="M24 40q8-6 16 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse class="m mw" cx="32" cy="38" rx="5" ry="6" fill="var(--ink)"/>
+        </svg></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="mtr"></i></div>
+    <div class="textbox" id="tbox" tabindex="0" aria-label="Text to type. Start typing to begin."><div class="track" id="track"></div></div>
+    <input id="hid" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+    <div class="pausemsg" id="pauseMsg" hidden><b>Paused</b><span class="mut">The timer is stopped. Press any key or Resume to carry on.</span><div><button class="btn" id="resumeBtn">Resume</button><button class="btn alt" id="stopBtn2">Stop and see results</button></div></div>
+    <span class="capsw" id="capsW" hidden>Caps Lock is on</span>
+    <div class="hint"><span>Start typing to begin the timer</span><span><kbd>Esc</kbd> pause, or new text before you start</span><span><kbd>↵</kbd> at a line end: press Enter with your right pinky</span><span>Wrong key? Just type the right one to move on.</span><span class="ctl"><button class="btn alt" id="pauseBtn" disabled>Pause</button><button class="btn alt" id="stopBtn" disabled>Stop</button></span></div>
+  </div>
+
+  <details class="fold" id="kbFold" open><summary>Keyboard and hands</summary>
+  <div class="kbarea">
+    <div><div class="kb fing" id="kb"></div>
+      <div class="legend" id="legend"></div></div>
+    <div class="hands" id="handsBox"><div id="hands"></div><div class="cap" id="cap"></div></div>
+  </div>
+  </details>
+
+  <details class="fold primer" id="primerFold"><summary>How to hold your hands</summary>
+    <p>Rest your left fingers on <b>A S D F</b> and your right fingers on <b>J K L ;</b>. Feel for the little bumps on F and J, so you can find home without looking. Each finger owns the keys of its colour, straight above and below its home key. Hit Space with a thumb, and press Shift with the little finger of the <b>other</b> hand. Keep your eyes on the text, not the keyboard; accuracy first, speed follows.</p>
+  </details>
+</section>
+
+<section id="vS" class="wrap sv" hidden>
+  <div id="sEmpty" class="empty" hidden>No rounds yet. Play a round on the Practice page and your progress shows up here.</div>
+  <div id="sBody">
+    <div style="display:grid;gap:6px;margin-bottom:16px"><h2 id="sHead">Your progress</h2><span class="sync" id="sync">Saved in this browser.</span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="panel" id="bench" style="margin-top:16px"><h3>How you compare <span class="qm" tabindex="0" aria-label="Where these levels come from">?<span class="qtip" role="tooltip">Speed levels: most adults type 30 to 60 words a minute, the average is about 52, trained typists 60 to 90, and the fastest around 120 (<a href="https://www.aalto.fi/en/news/the-traits-of-fast-typists-discovered-by-analysing-136-million-keystrokes">Aalto University study of 168,000 typists</a>). Accuracy levels are common guidance: aim for at least 95%; good touch typists reach 97 to 99%.</span></span></h3>
+      <div id="benchS"></div><div id="benchA"></div>
+</div>
+  </div>
+  <div class="grid2" id="charts">
+    <div class="panel"><h3>Speed per round</h3><p class="mut" style="font-size:14px">Words per minute, last 60 rounds. Dashed line: average of the last 10.</p><svg class="chart" id="cW"></svg><div class="tip" id="tW"></div></div>
+    <div class="panel"><h3>Accuracy per round</h3><p class="mut" style="font-size:14px">Share of keystrokes that were right, last 60 rounds.</p><svg class="chart" id="cA"></svg><div class="tip" id="tA"></div></div>
+  </div>
+  <div class="panel" id="heatP">
+    <div class="row" style="justify-content:space-between"><h3>Where your errors are</h3><div class="scale"><span>0%</span><i></i><span id="hMax">15%+</span> missed on first try</div></div>
+    <div class="kb heat" id="hkb"></div>
+    <p class="mut" style="font-size:14px">Striped keys have not come up yet. Hover a key for its numbers. Errors on capitals and shifted symbols count on the key itself.</p>
+  </div>
+  <div class="grid2 nd">
+    <div class="panel"><h3>Weakest keys</h3><div class="bars" id="weak"></div></div>
+    <div class="panel"><h3>Errors by finger</h3><div class="bars" id="fbars"></div></div>
+  </div>
+  <div class="nd"><h2 style="margin-bottom:12px">Badges</h2><div class="badges" id="badges"></div></div>
+  <div class="panel nd"><h3>Recent rounds</h3><div class="scroll"><table class="stack" id="hist"><thead><tr><th>When</th><th>Practised</th><th class="n">Length</th><th class="n">WPM</th><th class="n">Accuracy</th><th class="n">Points</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="row"><button class="btn alt" id="resetBtn">Erase all statistics</button><span id="resetAsk" hidden class="row"><b>Erase every round and badge?</b><button class="btn warn" id="resetYes">Erase</button><button class="btn alt" id="resetNo">Keep</button></span></div>
+</section>
+</main>
+
+<div class="veil" id="veil"><div class="res" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <h2 id="rTitle">Round done</h2>
+  <div class="big"><div class="stat"><b id="rW">0</b><span>words / min</span></div><div class="stat"><b id="rA">0%</b><span>accuracy</span></div><div class="stat"><b id="rS">0</b><span>points</span></div></div>
+  <div class="tags" id="rTags"></div>
+  <div><h3 style="margin-bottom:8px">Finger report</h3><div class="bars" id="rF"></div></div>
+  <p id="rTip" style="margin:0;font-weight:600"></p>
+  <div class="rlen" id="rLen"></div>
+  <div class="row"><button class="btn" id="next" hidden></button><button class="btn alt" id="optBtn" hidden></button><button class="btn" id="again">Again</button><button class="btn alt" id="toStats">See statistics</button></div>
+</div></div>
+
+<script>
+{
+/* ---------- data ---------- */
+const FT=['pinky','ring','middle','index','thumb'];
+const FNAME=['Left pinky','Left ring finger','Left middle finger','Left index finger','Left thumb','Right thumb','Right index finger','Right middle finger','Right ring finger','Right pinky'];
+const ftype=f=>f<5?f:9-f;
+const fcol=f=>`var(--f${ftype(f)})`;
+// [base, shifted, finger, width]
+const ROWS=[
+ [['`','~',0],['1','!',0],['2','@',1],['3','#',2],['4','$',3],['5','%',3],['6','^',3],['7','&',6],['8','*',7],['9','(',8],['0',')',9],['-','_',9],['=','+',9],['Backspace','',9,2]],
+ [['Tab','',0,1.5],['q','',0],['w','',1],['e','',2],['r','',3],['t','',3],['y','',6],['u','',6],['i','',7],['o','',8],['p','',9],['[','{',9],[']','}',9],['\\','|',9,1.5]],
+ [['Caps','',0,1.8],['a','',0],['s','',1],['d','',2],['f','',3],['g','',3],['h','',6],['j','',6],['k','',7],['l','',8],[';',':',9],["'",'"',9],['Enter','',9,2.2]],
+ [['ShiftL','',0,2.35],['z','',0],['x','',1],['c','',2],['v','',3],['b','',3],['n','',6],['m','',6],[',','<',7],['.','>',8],['/','?',9],['ShiftR','',9,2.75]],
+ [['sp1','',-1,3.6],['Space','',5,7],['sp2','',-1,3.6]]
+];
+const WIDE={Backspace:'⌫',Tab:'Tab',Caps:'Caps',Enter:'Enter',ShiftL:'Shift',ShiftR:'Shift',Space:'Space'};
+const CH={};const KF={};
+for(const r of ROWS)for(const [b,s,f] of r){KF[b]=f;if(b.length===1){CH[b]={k:b,sh:false};if(s)CH[s]={k:b,sh:true};if(/[a-z]/.test(b))CH[b.toUpperCase()]={k:b,sh:true};}}
+CH[' ']={k:'Space',sh:false};CH['\n']={k:'Enter',sh:false};
+const kname=c=>c===' '?'Space':c==='\n'?'Enter':c;
+const keyOf=c=>CH[c]||null;
+const fingerOf=c=>{const m=keyOf(c);return m?KF[m.k]:-1};
+
+const CATS=[
+ {id:'lower',name:'Lowercase',chars:'abcdefghijklmnopqrstuvwxyz'},
+ {id:'upper',name:'Capitals',chars:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'},
+ {id:'digits',name:'Digits',chars:'0123456789'},
+ {id:'punct',name:'Punctuation',chars:`.,;:!?'"-`},
+ {id:'sym',name:'Symbols',chars:'`~@#$%^&*()_+=[]{}<>/\\|'}
+];
+const PUNCT=CATS[3].chars,SYM=CATS[4].chars;
+const HOMEK=['a','s','d','f','','','j','k','l',';'];
+const HOMEROW='asdfghjkl;';
+const LESSONS=[
+ {name:'F and J',add:'fj',tip:'Find the bumps on F and J with your index fingers. They are your anchors: every reach starts there and comes back there.'},
+ {name:'D and K',add:'dk',tip:'Middle fingers rest on D and K, right beside the anchors.'},
+ {name:'S and L',add:'sl',tip:'Ring fingers rest on S and L.'},
+ {name:'A and ;',add:'a;',tip:'Little fingers rest on A and ;. That completes the home position.'},
+ {name:'G and H',add:'gh',tip:'Index fingers slide one key inwards from F and J to G and H, then straight back.'},
+ {name:'E and I',add:'ei',tip:'Middle fingers reach up from D and K to E and I, then return home.'},
+ {name:'R and U',add:'ru',tip:'Index fingers reach up from F and J to R and U, then return home.'},
+ {name:'T and Y',add:'ty',tip:'Index fingers reach up and inwards from F and J to T and Y.'},
+ {name:'W and O',add:'wo',tip:'Ring fingers reach up from S and L to W and O.'},
+ {name:'Q and P',add:'qp',tip:'Little fingers reach up from A and ; to Q and P.'},
+ {name:'V and M',add:'vm',tip:'Index fingers curl down from F and J to V and M.'},
+ {name:'C and comma',add:'c,',tip:'Middle fingers curl down from D and K to C and comma.'},
+ {name:'B and N',add:'bn',tip:'Index fingers curl down and inwards from F and J to B and N.'},
+ {name:'X and period',add:'x.',tip:'Ring fingers curl down from S and L to X and period.'},
+ {name:'Z and slash',add:'z/',tip:'Little fingers curl down from A and ; to Z and slash.'},
+ {name:'All letters review',add:'',review:true,tip:'Every letter you know. Accuracy only: 96% passes a round.'},
+ {name:'Real texts',add:'',texts:true,tip:'Everyday sentences, just like real writing. Keep a calm, even rhythm.'},
+ {name:'Capitals',add:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',tip:'Hold Shift with the little finger of the other hand, type the letter, let go, return home.'},
+ {name:'Real texts with capitals',add:'',texts:true,caps:true,tip:'Everyday sentences with capitals at the start. Shift with the other hand, then straight back home.'},
+ {name:'Number row',add:'0123456789',tip:'Reach two rows up with the finger that owns the letter below, then come back home.'},
+ {name:'Punctuation and symbols',add:PUNCT+SYM,tip:'Each symbol belongs to the finger of its key. Use the other hand for Shift.'}
+];
+const STD=[{n:'Learn the reach',k:'reach'},{n:'New keys + home row',k:'new'},{n:'Mix it in',k:'mix'}];
+const REV=[{n:'Accuracy',k:'prec',len:230},{n:'Weak letters',k:'prec',len:230,weak:true},{n:'Accuracy marathon',k:'prec',len:340}];
+const KTIP={text:'Real everyday text. Keep a calm, even rhythm and your eyes on the words.',new:'The new keys mixed with the home row.',mix:'Everything you have learned so far, with extra new keys.',prec:'Accuracy only, speed does not count. Take your time: 96% accuracy passes the round.'};
+const TXT=[{n:'Real texts',k:'text'}];
+const TXC=[{n:'Sentence starts',k:'text'},{n:'Names and places',k:'text',set:'names'},{n:'Full texts',k:'text',set:'all',x:1.5},{n:'Reach 40 WPM',k:'text',set:'all',x:1.5,goal:40,opt:1},{n:'Reach 50 WPM',k:'text',set:'all',x:1.5,goal:50,opt:1},{n:'Fast: 60 WPM',k:'text',set:'all',x:1.5,goal:60,opt:1}];
+const lastReq=i=>{const st=stepsOf(i);let k=st.length-1;while(k>0&&st[k].opt)k--;return k};
+const stepsOf=i=>LESSONS[i].review?REV:LESSONS[i].texts?(LESSONS[i].caps?TXC:TXT):STD;
+const NAMES=["On Monday morning Anna took the early train from Utrecht to Amsterdam. She met Pieter at the station, and together they walked along the Prinsengracht to the office.", "In July we drove through Belgium and France to the south of Spain. The roads near Lyon were busy, but the coast near Valencia was calm and warm.", "My brother Thomas lives in Groningen. Every Friday he cycles to the market on the Grote Markt and buys fresh fish, cheese and a bunch of tulips.", "The Rhine starts high in the Alps of Switzerland, flows past Basel, Cologne and Duisburg, and finally reaches the North Sea near Rotterdam.", "Last December I visited Lisbon with Sara and Ruben. We ate pastries in Belem, rode the old yellow tram and watched the sunset over the Tagus.", "Professor Jansen teaches history at Leiden University. On Wednesday afternoon she gives a lecture about the Golden Age and the ships of the East India Company.", "The concert in the Concertgebouw starts at eight on Saturday. The orchestra plays Beethoven and Mozart, and the conductor comes from Vienna.", "In April the fields near Lisse turn red, yellow and purple. Visitors from Japan, Germany and Canada come to see the flowers at Keukenhof.", "Emma and Lucas booked a cabin in Norway for the first week of August. They plan to hike near Bergen and take a boat trip along the Sognefjord.", "The library in Delft is closed on Sunday and Monday. On Tuesday it opens again at ten, and on Thursday evening there is a reading club led by Mrs. de Vries.", "Every year in November, Sinterklaas arrives by steamboat. Children all over the Netherlands sing songs and wait for gifts on the evening of December fifth.", "I wrote a letter to Aunt Marieke in Maastricht. I told her about my new job in Eindhoven, the long commute by train and the friendly team.", "The Tour de France passed through Brittany this year. Fans waited for hours near Rennes and Brest to see the riders flash past in a colourful blur.", "Our neighbour Ahmed grew up in Morocco and moved to Rotterdam as a student. He cooks a wonderful tajine and invites us every Ramadan to break the fast.", "The ferry from Den Helder to Texel takes about twenty minutes. On the island you can rent a bike, visit the lighthouse and spot seals near the Wadden Sea.", "In September the new students arrive in Nijmegen. They explore the old town, swim in the Waal on warm days and join clubs for rowing, chess and theatre.", "The meeting with the team from Berlin is moved to Thursday. Klaus and Ingrid will join by video, and Mark from London will present the new plan.", "We spent Easter with Grandma in Friesland. She lives in a small village near Leeuwarden, where the church tower leans a little and everyone knows each other.", "When I was in New York, I walked across the Brooklyn Bridge, ate a bagel in Manhattan and spent a whole afternoon in Central Park.", "The European Union has its main buildings in Brussels and Strasbourg. Ministers from Italy, Poland, Greece and Ireland meet there several times a year.", "In January the canals in Amsterdam sometimes freeze. Then people skate from the Jordaan to the Amstel, and stalls along the ice sell hot chocolate.", "Doctor Bakker works at the hospital in Zwolle. On Tuesday and Friday she sees patients, and on Wednesday she teaches young doctors from Kampen and Deventer.", "Marco bought a second hand Volvo in Haarlem. He drove it to Zandvoort on Sunday, parked near the beach and swam in the cold North Sea.", "The Olympic Games will be held in Los Angeles. Athletes from Kenya, Jamaica, Brazil and the Netherlands are already training hard for the summer.", "On Saturday I met Julia at a cafe near the Dom tower in Utrecht. We talked about books by Tolkien and Austen, and about her trip to Scotland in May.", "Last spring Lotte and Bram cycled from Haarlem to Leiden along the coast. They stopped in Noordwijk for lunch and watched the kites over the beach.", "The flight to Lisbon left Schiphol an hour late. Sofia slept most of the way, and her brother Daan read a thick book about Portugal.", "In October the Rijksmuseum opened a new exhibition. Emma and her father went on a Saturday and spent the whole morning with Vermeer.", "Every Friday Jan meets his friends Tom and Ruben at a small cafe near the Dom tower in Utrecht. They talk about football and old times.", "We took the night train from Vienna to Venice. In the morning the sun rose over the Alps, and by noon we were walking along the canals.", "Sara grew up in Groningen but moved to Rotterdam for work. She still visits her parents in the north every other weekend.", "The concert in the Concertgebouw sold out within an hour. Lucas had tickets in the third row and invited his sister Julia.", "In Edinburgh the castle sits high on a rock above the city. Mark and Lisa climbed Arthur Seat at dawn and saw the sea in the distance.", "The Rhine flows from Switzerland through Germany into the Netherlands. Near Arnhem the river is wide, slow and full of barges.", "Noah wants to visit Japan next year. He hopes to see Tokyo in the spring, when the cherry trees in Ueno Park are in full bloom.", "On King Day the streets of Amsterdam turn orange. Fleur sold her old toys at a market on the Jordaan and earned enough for an ice cream.", "My cousin Max studies music in Berlin. He plays the cello in a small orchestra that performs in churches all over Brandenburg.", "The road from Oslo to Bergen winds past lakes, fjords and snowy mountains. Ingrid drove it in one long day with her friend Sanne.", "In Paris we walked from the Louvre along the Seine to the Eiffel Tower. Thomas took photos, and Eva kept looking for a good bakery.", "Every winter Femke and her grandmother bake cookies for the whole street. Mrs Jansen next door always asks for the recipe.", "The ferry from Harwich to Hoek van Holland crosses the North Sea overnight. Peter likes to stand on deck when the Dutch coast appears.", "Milan Kuipers runs a small bike shop in Delft. On busy days his daughter Nina helps him fix flat tyres and loose chains.", "In Rome the Colosseum was crowded, so Anouk and Tim walked to Trastevere instead. They ate pasta in a tiny square near a fountain.", "The Tour de France passed through Brittany this year. Our neighbour Henk drove all the way to Brest just to see the riders go by.", "Lars and his wife Marieke opened a guesthouse on Texel. Guests come for the beaches, the sheep and the quiet roads across the island.", "Last week Dr Visser gave a talk at the university in Nijmegen. She spoke about rivers, floods and how the Dutch learned to live with water.", "The Danube runs through Budapest and splits the city in two. Buda sits on the hills, and Pest spreads out across the flat side.", "Every August Kim joins her friends at a music festival near Biddinghuizen. They camp in a field and dance until the sun comes up.", "In Copenhagen almost everyone rides a bike. Bas rented one for a week and rode to Nyhavn every morning for coffee by the water.", "The museum in Leeuwarden has a room full of old Frisian clocks. Joris says he can hear them ticking long after he leaves.", "Grandpa Willem was born in Maastricht and still speaks the local dialect. He likes to show visitors the caves under Mount Saint Peter.", "The train from Brussels to London takes just over two hours. Hanna read a novel by Agatha Christie and finished it before Kent.", "In Barcelona we visited the Sagrada Familia and the Park Guell. Ruben said Gaudi must have dreamed in colours and curves.", "On Sunday the whole family drove to the Veluwe. Iris spotted a deer near Hoge Veluwe, and Bram spent an hour looking for wild boar.", "Ellen works as a nurse in a hospital in Eindhoven. After a night shift she cycles home past the Philips factory as the sun comes up.", "Marco and Giulia met in Florence while studying art. Now they live in Antwerp and run a small gallery near the cathedral.", "The Elfstedentocht is a skating race of almost two hundred kilometres through Friesland. Old Douwe skated it once, back in his youth.", "In New York, Laura walked from Central Park down Fifth Avenue to the Empire State Building. Her feet hurt, but she loved every block.", "The children of the school in Zwolle wrote letters to a school in Ghana. A month later, Kofi and Ama sent long and funny replies.", "Erik bought an old sailing boat in Enkhuizen. Every weekend he sails across the IJsselmeer with his dog Bobby at the front.", "In Prague the old town square fills with people when the astronomical clock strikes the hour. Mila waited there with her camera ready.", "The train to Zandvoort was full of people with towels and cool bags. Sem and Lieke found two seats near the door and played cards.", "Professor de Vries teaches history in Leiden. His lectures on the Golden Age are so popular that students sit on the stairs.", "During the summer Tess works at a campsite in the Ardennes. She helps guests find the trails along the Ourthe and the Semois.", "Ahmed moved from Cairo to The Hague three years ago. He now works at the court and plays football with colleagues on Thursdays.", "On a clear day you can see Belgium from the top of the Vaalserberg. Jesse and Mila cycled up it and celebrated with a waffle.", "The Keukenhof gardens open every spring near Lisse. Millions of tulips bloom there, and Lisa says the colours look almost unreal.", "In Stockholm the old town is called Gamla Stan. Wouter and Sophie wandered its narrow streets and ate cinnamon buns by the water.", "Our friend Olivia runs a tea shop in Haarlem. She imports leaves from India, China and Kenya and knows the story of every blend."];
+const PASSAGES=["the morning train was late again, so we stood on the platform with our coffee and watched the fog lift slowly from the fields beyond the station.", "a good soup needs time. chop the onions, let them soften in a little butter, then add the carrots, the stock and a pinch of salt; after that, simply wait.", "the library on the corner opens at nine. most days there is a quiet line of students outside, each holding a laptop and a cup of tea.", "when the wind turns to the west, the sailors along the harbour check their ropes twice and look at the sky before they leave the quay.", "my grandmother kept a small notebook in her kitchen drawer. in it she wrote down every recipe, every birthday and the price of bread each year.", "please remember to water the plants on the balcony while we are away; the tomatoes need a lot, but the herbs only want a little.", "the meeting moved to thursday afternoon, so the team can finish the report first and still have time to review the numbers together.", "on a clear night, far from the city lights, you can see thousands of stars and, if you are patient, a few bright satellites drifting past.", "cycling to work takes twenty minutes along the canal. in spring the trees are full of birds, and in winter the water sometimes freezes.", "the old clock in the hall stopped at half past three many years ago. nobody has fixed it, because everyone likes the way it looks.", "she packed a small bag with a map, a warm jacket, some bread and an apple, then walked out into the hills before anyone else was awake.", "good software is written twice; once to learn what the problem really is, and once more to solve it in a clear and simple way.", "the market square fills up early on saturday. farmers bring cheese, eggs, flowers and fresh fish, and the smell of warm waffles drifts over everything.", "if you practise every day for just ten minutes, your fingers will slowly learn the way, and soon you will no longer need to look down.", "the museum has a new room for old maps. some of them show coastlines that look strange to us now, drawn by people who sailed without satellites.", "after the storm the beach was covered in shells, pieces of wood and long strands of seaweed; the children spent hours collecting the best ones.", "our neighbour plays the piano every evening at seven. we never asked him to stop, because the music makes the street feel calm and friendly.", "before you send the letter, read it once more out loud. small mistakes are easier to hear than to see, especially when you wrote them yourself.", "the bakery on the dyke sells bread with nuts and raisins. it is gone by ten, so the regular customers arrive just after the doors open.", "a quiet room, a straight back and relaxed shoulders help more than speed. keep your wrists light, rest your fingers on the home row and breathe.", "in the north the summer nights are short and bright. people sit outside until late, talking, laughing and watching the sky change colour.", "the bridge opens for ships every hour. cyclists wait patiently at the barrier, some checking their phones, others simply enjoying the view.", "learning a new skill feels slow at first. then, one day, something that was hard becomes easy, and you wonder why it ever felt difficult.", "the gardener cut back the roses in autumn, covered the beds with leaves and stored the tools in the shed until the frost was over.", "we took the ferry across the river, then followed a narrow path between the meadows until we reached a small village with a white church.", "every good story needs a problem. without one, the hero simply stays at home, drinks tea and reads the paper, which is pleasant but rather dull.", "the kettle clicked off, the cat jumped onto the windowsill and the rain kept falling softly on the roof; it was a perfect day to stay inside.", "the recipe asks for flour, sugar, two eggs, a little milk and a spoon of honey. mix it well, pour it into a tin and bake it until golden.", "along the coast, wind turbines turn slowly in the distance. on calm days they barely move; on stormy days they spin fast and hum quietly.", "a map, a compass and a bit of patience will take you further than any phone, especially in the forest where the signal often disappears.", "the old bridge over the river creaks a little in the wind, but every morning the baker crosses it with a basket of warm bread for the market.", "when the rain finally stopped, the children ran outside to jump in every puddle they could find, and the dog followed them with great joy.", "a quiet evening at home can be the best kind of rest. light a candle, open a good book, and let the busy day slowly drift away.", "the gardener knelt beside the roses and pulled the weeds one by one; she said that patience was the only real secret to a lovely garden.", "our neighbour plays the piano every sunday afternoon. the music drifts through the open window and fills the whole street with soft notes.", "the ferry left the harbour just after dawn. gulls circled above the deck, and the passengers wrapped their scarves tight against the cold.", "to make a simple salad, wash the lettuce, slice a ripe tomato and a cucumber, then add olive oil, a squeeze of lemon and some black pepper.", "the museum was almost empty on that grey tuesday, so we could stand in front of each painting for as long as we liked without any hurry.", "he fixed the bicycle chain with a small tool and a lot of patience. after that, the ride to work felt smooth, quick and almost silent.", "a thick fog rolled in from the sea and covered the town. the lighthouse blinked its slow warning, and the boats stayed safe in the bay.", "the market square was full of colour; baskets of apples, buckets of tulips, wheels of cheese and stacks of fresh bread on every table.", "she wrote a short letter by hand, folded it twice and slipped it into an envelope. it felt good to send something real through the post.", "in the forest the light falls in thin golden lines between the trees, and the only sound is the soft crunch of leaves under your boots.", "the kettle whistled, so he poured the water over the tea leaves and waited three minutes. then he sat by the window and watched the snow.", "every summer the family rents a small cabin by the lake. they swim before breakfast, fish in the afternoon and tell stories by the fire.", "a clear plan makes a hard task feel lighter. write down each step, start with the easiest one, and tick the boxes as you move along.", "the cat sleeps on the warm windowsill most of the day. now and then she opens one eye to watch a bird, then yawns and goes back to sleep.", "the city wakes up slowly on a sunday. shops open late, the streets are calm, and the smell of coffee drifts out of every small cafe.", "he learned to cook from his grandmother, who never used a recipe. she simply tasted the sauce, added a little salt, and smiled.", "the wind turbines on the hill turn slowly against the sky. from far away they look like giant white flowers dancing in the breeze.", "after a long walk along the beach, we sat on the dunes and shared a flask of hot chocolate while the sun sank into the calm sea.", "the teacher drew a large circle on the board and asked the class to guess what it was. one boy said a moon, another said a pizza.", "a good habit is like a small seed. plant it every day, water it with a little effort, and one day it will grow into something strong.", "the train rolled past fields of wheat, small farms and quiet villages. she pressed her forehead to the glass and counted the cows.", "the workshop smelled of fresh wood and oil. on the bench lay a half finished chair, a box of nails and a pencil behind a worn ruler.", "on clear nights you can see thousands of stars from the hills outside town. bring a blanket, lie on your back and simply look up.", "the soup was too hot to eat, so we blew on our spoons and talked about the trip. by the time it cooled, we had planned the whole route.", "the library keeps a shelf of books that nobody has borrowed in years. some of them hide wonderful stories that wait for a new reader.", "the storm knocked out the power for a whole evening. we lit candles, played cards at the kitchen table and laughed more than usual.", "practice does not need to be long to be useful. ten calm minutes every day will teach your fingers more than one rushed hour a week.", "the harbour was busy with fishing boats unloading their catch. men in yellow coats carried crates of fish to the waiting trucks.", "the path climbed steeply through the pine trees until it reached a wide ridge. from there we could see the valley and the river below.", "the baby laughed every time the dog sneezed, so the whole family spent the afternoon trying to make the poor dog sneeze again.", "fresh snow covered the park overnight. the first people out left neat lines of footprints, and a few children built a lopsided snowman.", "the old clock in the hall ticks loudly at night. some guests find it annoying, but for us it is the sound of being safely at home.", "she painted the kitchen a soft shade of green. with the new curtains and a few plants on the shelf, the room felt bright and fresh.", "the bus driver knows every passenger by name. he waves at the old man with the hat and waits for the girl who always runs late.", "a smooth rhythm is worth more than raw speed. type each word evenly, keep your shoulders relaxed and let the keys come to you.", "the farmer checked the sky, then the soil, then the sky again. rain would come tomorrow, he said, so the hay had to be in by tonight.", "the night market opens when the sun goes down. lanterns sway above the stalls, and the air is thick with the smell of grilled food.", "we got lost in the narrow streets of the old town, but every wrong turn led to a small square, a fountain or a cosy little shop.", "the swimming pool is quiet early in the morning. only a few swimmers glide up and down the lanes while the water is still cool.", "he keeps a small notebook in his pocket and writes down every good idea. most of them are silly, but a few have changed his life.", "the mountain hut served thick soup, dark bread and strong tea. after a long day of hiking, it tasted better than any fancy dinner.", "the orchestra tuned their instruments while the hall slowly filled. then the lights dimmed, the room fell silent, and the music began.", "our street holds a party every june. neighbours bring tables, food and music, and the children draw chalk pictures on the road.", "the river flooded the low meadows after a week of heavy rain. ducks swam where the cows had grazed, and the old fence vanished.", "a warm bath, a cup of tea and an early night can fix more problems than you would think. tomorrow always looks better after sleep.", "the shop on the corner sells everything from string to soap. the owner can find any item in seconds, even in the darkest corner.", "the kite rose high above the field, pulling hard at the string. the boy held on with both hands and shouted with pure delight.", "we planted a small apple tree in the garden last spring. this autumn it gave us exactly four apples, and each one tasted wonderful.", "the waiter balanced six plates on one arm and still managed to open the door with his foot. the whole table gave him a round of applause.", "the island has no cars, only bicycles and a few horses. life moves slowly there, and nobody seems to mind at all.", "she practised the same song on the guitar every evening for a month. at last her fingers found the chords without any thought at all.", "the queue at the post office moved slowly, but nobody complained. an old lady told jokes, and soon the whole line was laughing.", "the moon rose large and orange over the fields. owls called from the woods, and somewhere far away a dog barked twice.", "good bread needs only flour, water, salt and time. knead the dough, let it rest, shape it gently and bake it until it sounds hollow.", "the bookshop has a sleepy cat, a creaky floor and a small sofa in the back. on rainy days it is the best place in the whole town.", "the climbers left the camp before sunrise. by noon they stood on the summit, tired but happy, with the world spread out below them.", "the office was silent except for the hum of the printer and the soft tapping of keys. outside, the first leaves were turning red.", "my uncle repairs old radios in his shed. he says that every radio has a voice, and his job is simply to help it speak again.", "the tide was out, so we walked far across the wet sand to look for shells, small crabs and the strange patterns left by the waves.", "a tidy desk helps a busy mind. clear away the clutter, keep only what you need, and you will find it easier to focus on one task.", "the festival lasted three days. there was music on every corner, food from every country and a parade with giant paper dragons.", "the hedgehog came out at dusk and sniffed around the garden for beetles. we watched from the window and kept very still.", "the coach told the team to forget the score and enjoy the game. they relaxed, passed the ball well and won by a single goal.", "the painter stood by the canal with her easel and a box of colours. by lunchtime the canvas showed the water, the boats and the sky.", "he always takes the stairs instead of the lift. it is only four floors, he says, and it gives him time to think before work.", "the bakery opens at six, and by seven there is a line out the door. the cinnamon rolls are gone by eight, so you must be quick.", "the dam holds back a deep green lake. on calm days the water is so still that the mountains and the clouds appear twice.", "the class went on a trip to the zoo. the lions slept, the monkeys showed off, and the penguins waddled along like little waiters.", "slow down when the text gets hard. accuracy builds speed in the long run, while rushing only builds habits you will need to unlearn.", "the farmhouse kitchen was warm and full of noise. pots bubbled on the stove, the radio played, and three cats waited for scraps.", "the trail followed the river through a deep green valley. we crossed it twice on wobbly wooden bridges and once on slippery stones.", "the night was so quiet that we could hear the waves on the beach a mile away. the stars seemed close enough to touch.", "the repair shop fixed my watch in ten minutes. the old man smiled, wound it once and held it to his ear as if it were a shell.", "the sunflowers in the field all turn to face the sun. by evening they lean to the west, as if waving goodbye to the day.", "he practised his speech in front of the mirror until he knew every word. on the day itself he forgot half, but it still went well.", "the kitchen smelled of garlic, lemon and fresh herbs. a pot of pasta boiled on the stove, and someone was setting the table.", "the castle on the hill is mostly ruins now, but you can still climb the tower and imagine the guards looking out for danger.", "the wind blew the leaves into great piles along the fence. the children jumped into them again and again until it grew dark.", "a short walk after lunch helps the body and the mind. get some fresh air, stretch your legs and come back with a clearer head.", "the canal boats move so slowly that ducks overtake them. people wave from the towpath, and the captains wave cheerfully back.", "the old map was torn and faded, but the river, the forest and the little church were still clear enough to follow.", "we woke to the sound of rain on the tent. nobody wanted to move, so we stayed in our sleeping bags and told stories till noon.", "the student read the same page three times before it made sense. then, all at once, the idea clicked and she smiled."];
+const LENK=k=>['reach','new','prec','text'].includes(k)?k:'time';
+const DEFLEN={reach:120,new:140,prec:240,text:400,time:60};
+const LADDER={chars:[60,80,100,120,140,170,200,240,280,340,400,500,600,800,1000],time:[15,30,45,60,90,120,180,300]};
+const getLen=k=>{const v=(P.lens||{})[k];return typeof v==='number'?v:k==='time'&&P.dur?P.dur:DEFLEN[k]};
+const fmtLen=k=>{const v=getLen(k);return k==='time'?(v<60?v+' seconds':v===60?'1 minute':(v/60)+' minutes'):v+' characters'};
+function stepLen(k,dir){const lad=k==='time'?LADDER.time:LADDER.chars,v=getLen(k);let i=lad.findIndex(x=>x>=v);if(i<0)i=lad.length-1;if(lad[i]!==v&&dir<0)i--;else i+=dir;i=Math.max(0,Math.min(lad.length-1,i));P.lens={...(P.lens||{}),[k]:lad[i]};savePrefs()}
+const curStep=()=>{const st=stepsOf(P.lesson);if(!(P.step<st.length))P.step=0;return st[P.step]};
+const curKind=()=>P.mode==='lesson'?curStep().k:'free';
+const roundDur=()=>curKind()==='sprint'?30:getLen('time');
+function sprintTarget(){const r=store.sessions.filter(s=>s.acc>=85&&s.wpm>0).slice(-8);const a=r.length?r.reduce((x,s)=>x+s.wpm,0)/r.length:12;return Math.max(12,Math.round(a*(P.step>=2?1.12:1.04)))}
+{let acc='',n=0,late=false;for(const l of LESSONS){l.id=l.review?'R':l.texts?(l.caps?'TC':'T'):String(n++);l.late=late;if(l.review)late=true;l.prev=acc;let a='';for(const c of l.add)if(!acc.includes(c)&&!a.includes(c))a+=c;l.add=a;acc+=a;l.keys=acc;}}
+const anchorOf=c=>{const f=fingerOf(c);return f>=0?HOMEK[f]:''};
+const stepPassed=(i,k)=>store.sessions.some(s=>s.sig==='M'+LESSONS[i].id+'.'+k&&(s.pass??s.acc>=90));
+const DURS=[30,60,120];
+const WORDS=`a as ask asks add adds all alas fall falls flask flasks salad lad lads dad dads sad gas glass hall half has had hash flag flags shall slash dash lass sass jak lakes ask fad gaff dhal
+the of and to in is it you that he was for on are with as his they be at one have this from or had by hot word but what some we can out other were all there when up use your how said an each she which do their time if will way about many then them write would like so these her long make thing see him two has look more day could go come did number sound no most people my over know water than call first who may down side been now find any new work part take get place made live where after back little only round man year came show every good me give our under name very through just form sentence great think say help low line differ turn cause much mean before move right boy old too same tell does set three want air well also play small end put home read hand port large spell add even land here must big high such follow act why ask men change went light kind off need house picture try us again animal point mother world near build self earth father head stand own page should country found answer school grow study still learn plant cover food sun four between state keep eye never last let thought city tree cross farm hard start might story saw far sea draw left late run while press close night real life few north open seem together next white children begin got walk example ease paper group always music those both mark often letter until mile river car feet care second book carry took science eat room friend began idea fish mountain stop once base hear horse cut sure watch color face wood main enough plain girl usual young ready above ever red list though feel talk bird soon body dog family direct pose leave song measure door product black short numeral class wind question happen complete ship area half rock order fire south problem piece told knew pass since top whole king space heard best hour better true during hundred five remember step early hold west ground interest reach fast verb sing listen six table travel less morning ten simple several vowel toward war lay against pattern slow center love person money serve appear road map rain rule govern pull cold notice voice unit power town fine certain fly fall lead cry dark machine note wait plan figure star box noun field rest correct able pound done beauty drive stood contain front teach week final gave green oh quick develop ocean warm free minute strong special mind behind clear tail produce fact street inch multiply nothing course stay wheel full force blue object decide surface deep moon island foot system busy test record boat common gold possible plane stead dry wonder laugh thousand ago ran check game shape equate miss brought heat snow tire bring yes distant fill east paint language among jazz quiz zebra puzzle jolly fizz squad equip ajax kayak`.split(/\s+/);
+
+/* ---------- storage ---------- */
+const LS='typingtutor.v1';
+const DEF={mode:'lesson',lesson:0,step:0,cats:['lower'],custom:'',dur:60,weak:false,fing:true,hands:true,sound:true,fx:true,enter:true};
+let store={sessions:[],prefs:{...DEF}};
+try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o)store={sessions:Array.isArray(o.sessions)?o.sessions:[],prefs:{...DEF,...(o.prefs||{})}}}catch(e){}
+const P=store.prefs;if(!(P.lesson<LESSONS.length))P.lesson=0;
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+let cloud=null,syncState='local';
+const setSync=s=>{syncState=s;const el=document.getElementById('sync');el.textContent=s==='cloud'?'Synced to your Claude account, so it follows you to other devices.':s==='wait'?'Connecting to your account…':'Saved in this browser only.'};
+let prefTimer=null,prefBusy=false,prefAgain=false;
+function savePrefs(){saveLocal();if(!cloud)return;clearTimeout(prefTimer);prefTimer=setTimeout(pushPrefs,800)}
+async function pushPrefs(){if(prefBusy){prefAgain=true;return}prefBusy=true;try{await cloud.db.doc(cloud.base+'/prefs').set({...P,cats:[...P.cats]})}catch(e){}prefBusy=false;if(prefAgain){prefAgain=false;pushPrefs()}}
+const sessDoc=id=>cloud.db.doc(cloud.base+'/lists/sessions/'+id);
+async function pushSession(s){if(!cloud)return;try{await sessDoc(s.id).set(s)}catch(e){}}
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  setSync('wait');const to=setTimeout(()=>{if(!cloud)setSync('local')},10000);
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user){clearTimeout(to);setSync('local');return}
+    const uid=await user.id();if(!uid){clearTimeout(to);setSync('local');return}
+    const base='data/users/'+uid;
+    const snap=await db.collection(base+'/lists/sessions').get();
+    const remote=snap.docs.map(d=>d.data());
+    const have=new Map(store.sessions.map(s=>[s.id,s]));
+    const rids=new Set();
+    for(const r of remote){if(r&&r.id){rids.add(r.id);if(!have.has(r.id))store.sessions.push({...r})}}
+    store.sessions.sort((a,b)=>a.t-b.t);
+    const ps=await db.doc(base+'/prefs').get();
+    cloud={db,base};clearTimeout(to);
+    if(ps.exists){Object.assign(P,DEF,ps.data());P.cats=[...(P.cats||['lower'])]}else pushPrefs();
+    saveLocal();setSync('cloud');
+    applyPrefsUI();newText();refreshHeader();if(view==='stats')renderStats();
+    if(!(snap.metadata&&snap.metadata.fromCache))for(const s of store.sessions)if(!rids.has(s.id))await pushSession(s);
+  }catch(e){clearTimeout(to);setSync('local')}
+})();
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const fmtDay=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const STAR='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.8l6-.7z"/></svg>';
+
+function aggKeys(list){const a={};for(const s of list)for(const k of (s.keys||[])){const o=a[k.c]||(a[k.c]={n:0,e:0});o.n+=k.n;o.e+=k.e}return a}
+function aggByKey(list){ // per physical key
+  const a={};for(const [c,o] of Object.entries(aggKeys(list))){const m=keyOf(c);if(!m)continue;const r=a[m.k]||(a[m.k]={n:0,e:0});r.n+=o.n;r.e+=o.e}return a}
+function aggByFinger(list){const f=Array.from({length:10},()=>({n:0,e:0}));for(const [c,o] of Object.entries(aggKeys(list))){const i=fingerOf(c);if(i<0)continue;f[i].n+=o.n;f[i].e+=o.e}return f}
+function dayStreak(){const days=new Set(store.sessions.map(s=>dkey(s.t)));let d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+const totalXP=()=>store.sessions.reduce((a,s)=>a+(s.score||0),0);
+const levelOf=xp=>{const l=Math.floor(Math.sqrt(xp/100));return{l:l+1,lo:100*l*l,hi:100*(l+1)*(l+1)}};
+function refreshHeader(){const x=totalXP(),L=levelOf(x);$('lvlN').textContent='Lv '+L.l;$('xpBar').style.width=Math.round(100*(x-L.lo)/(L.hi-L.lo))+'%';$('streakN').textContent=dayStreak()}
+
+/* ---------- character set & text generation ---------- */
+function allowed(){
+  let s;
+  if(P.mode==='lesson'){const L=LESSONS[P.lesson],N=L.add;
+    const K=curStep().k;
+    if(K==='reach')s=N+[...N].map(anchorOf).join('')+(P.lesson<4?L.prev:'');
+    else if(K==='new')s=N+[...L.prev].filter(c=>HOMEROW.includes(c)).join('');
+    else s=L.keys;s=[...new Set(s)].filter(c=>CH[c]&&c!==' ').join('')}
+  else{const c=(P.custom||'').replace(/\s/g,'');s=c?[...new Set(c)].filter(x=>CH[x]).join(''):CATS.filter(c=>P.cats.includes(c.id)).map(c=>c.chars).join('')}
+  return s||'asdfjkl;';
+}
+function setLabel(){
+  if(P.mode==='lesson')return (LESSONS[P.lesson].review?'Review':LESSONS[P.lesson].texts?'Practice':'Lesson '+(P.lesson+1))+': '+LESSONS[P.lesson].name+' · '+curStep().n;
+  const c=(P.custom||'').replace(/\s/g,'');if(c)return 'Keys: '+c;
+  return CATS.filter(x=>P.cats.includes(x.id)).map(x=>x.name).join(', ');
+}
+const isFixed=()=>['reach','new','prec','text'].includes(curKind());
+const setSig=()=>P.mode==='lesson'?'M'+LESSONS[P.lesson].id+'.'+P.step:'C:'+((P.custom||'').replace(/\s/g,'')||P.cats.slice().sort().join('+'));
+let G=null;
+const BAD=/(nig|kike|fag|cunt|fuck|chink|spic|rape|slut|whore|coon|dyke|gook|twat|wank|shit|cock|dick|kkk|^(jap|tit|tits|kys|ass)$)/i;
+/* Remember which passages were used lately (by their opening words) so real texts don't repeat until most of the pool has been seen. */
+const pkey=t=>t.slice(0,28).toLowerCase();
+function seenList(){try{return JSON.parse(localStorage.getItem('typingtutor.seen')||'[]')}catch(e){return []}}
+function markSeen(ts){const L=seenList().filter(k=>!ts.some(t=>pkey(t)===k));for(const t of ts)L.push(pkey(t));try{localStorage.setItem('typingtutor.seen',JSON.stringify(L.slice(-400)))}catch(e){}}
+function freshFirst(pool){const L=seenList(),pos=new Map(L.map((k,i)=>[k,i]));const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const fresh=sh(pool.filter(t=>!pos.has(pkey(t)))),old=pool.filter(t=>pos.has(pkey(t))).sort((a,b)=>pos.get(pkey(a))-pos.get(pkey(b)));return [...fresh,...old]}
+function buildGen(){
+  const S=new Set(allowed());
+  const base=[...new Set([...S].filter(c=>/[a-z]/i.test(c)).map(c=>c.toLowerCase()))];
+  const D=[...S].filter(c=>/[0-9]/.test(c)),Pn=[...S].filter(c=>PUNCT.includes(c)),Y=[...S].filter(c=>SYM.includes(c));
+  const HARD=P.mode==='lesson'&&!!curStep().weak;const KIND=curKind(),WEAK=P.weak||KIND==='prec'||KIND==='sprint';const agg=WEAK?aggKeys(store.sessions):{};
+  const NEW=new Set(P.mode==='lesson'?[...LESSONS[P.lesson].add]:[]);const boost=c=>(NEW.has(c)||NEW.has(c.toUpperCase()))?2.5:1;
+  const w=c=>boost(c)*wk(c);const wk=c=>{if(!WEAK)return 1;let n=0,e=0;for(const v of [c,c.toUpperCase()]){const o=agg[v];if(o){n+=o.n;e+=o.e}}return n<8?1.4:1+(HARD?40:12)*e/n};
+  const bset=new Set(base);
+  const real=WORDS.filter(x=>x&&[...x].every(c=>bset.has(c)));
+  const realW=real.map(x=>[...x].reduce((a,c)=>a+w(c),0)/x.length);
+  const pick=(arr,wf)=>{const ws=arr.map(wf),t=ws.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]};
+  const pickReal=()=>{if(!WEAK&&!NEW.size)return rnd(real);const ws=realW.map(v=>v*v),t=ws.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<real.length;i++){r-=ws[i];if(r<=0)return real[i]}return rnd(real)};
+  const pseudo=(set,lo,hi)=>{let n=lo+Math.floor(Math.random()*(hi-lo+1)),o='';for(let i=0;i<n;i++)o+=pick(set,w);return o};
+  const realShare=HARD?.45:KIND==='sprint'?.95:KIND==='prec'?.8:real.length>=25?.8:real.length>=6?.45:0;
+  const word=()=>Math.random()<realShare?pickReal():pseudo(base,2,base.length<4?4:6);
+  const caseIt=x=>{
+    const lo=[...x].every(c=>S.has(c)),up=x.toUpperCase();
+    const canUp=c=>S.has(c.toUpperCase());
+    if(!lo){return [...x].map(c=>S.has(c)?c:c.toUpperCase()).join('')}
+    if(canUp(x[0])&&base.some(c=>S.has(c.toUpperCase()))&&Math.random()<(NEW.has('A')?.55:.3))return x[0].toUpperCase()+x.slice(1);
+    return x;
+  };
+  const pairs={'(':')','[':']','{':'}','<':'>'};
+  const token=()=>{
+    if(!base.length){const pool=[...D,...Pn,...Y];return pseudo(pool,2,5)}
+    if(D.length&&Math.random()<(base.length?.18:1))return pseudo(D,1,4)+(Pn.length&&Math.random()<.2?pick(Pn.filter(c=>'.,'.includes(c)).length?Pn.filter(c=>'.,'.includes(c)):Pn,()=>1):'');
+    let t=caseIt(word());
+    if(Pn.length&&Math.random()<.3*(WEAK&&KIND!=='free'?.45:1)){
+      const q=Pn.filter(c=>c==="'"||c==='"');const end=Pn.filter(c=>!q.includes(c)&&c!=='-');
+      const r=Math.random();
+      if(q.length&&r<.2){const c=pick(q,w);t=c+t+c}
+      else if(Pn.includes('-')&&r<.35)t=t+'-'+caseIt(word());
+      else if(end.length)t=t+pick(end,w);
+      else t=t+pick(Pn,w);
+    }
+    if(Y.length&&Math.random()<.32*(WEAK&&KIND!=='free'?.3:1)){
+      const s=pick(Y,w);
+      if(pairs[s]&&Y.includes(pairs[s]))t=s+t+pairs[s];
+      else if(Object.values(pairs).includes(s)){const o=Object.keys(pairs).find(k=>pairs[k]===s);t=(Y.includes(o)?o:'')+t+s}
+      else if('#@$~'.includes(s))t=s+t;
+      else if('%'.includes(s))t=t+s;
+      else t=t+s+caseIt(word());
+    }
+    return t;
+  };
+  const Sarr=[...S],Narr=[...NEW].filter(c=>S.has(c));
+  const drill0=()=>{const c=pick(Narr,wk);let h=anchorOf(c);
+    if(!h||h===c||!S.has(h)){const hs=Sarr.filter(x=>HOMEROW.includes(x)&&x!==c);h=hs.length?rnd(hs):c}
+    const o=Narr.filter(x=>x!==c&&anchorOf(x)!==anchorOf(c));const c2=o.length&&Math.random()<.3?rnd(o):c;
+    return rnd([[h,c,h],[h,c,c,h],[c,h,c],[h,h,c,c],[c,c,h],[h,c,h,c2]]).join('').replace(/^(.)/,m=>m)};
+  const pairs1={'(':')','[':']','{':'}','<':'>'};
+  const drill1=()=>{
+    if(P.mode==='lesson'&&LESSONS[P.lesson].late){const wd=rnd(WORDS.filter(x=>x.length>1));
+      if(NEW.has('A'))return Math.random()<.15?wd.toUpperCase():wd[0].toUpperCase()+wd.slice(1);
+      if(NEW.has('5'))return Math.random()<.6?pseudo(Narr,2,4):wd;
+      const c=pick(Narr,wk);if(pairs1[c])return c+wd+pairs1[c];const cl=Object.keys(pairs1).find(k=>pairs1[k]===c);if(cl)return cl+wd+c;
+      return '#@$~'.includes(c)?c+wd:Math.random()<.5?wd+c:wd+c+rnd(WORDS.filter(x=>x.length<5))}
+    const fit=real.filter(x=>[...x].some(c=>NEW.has(c)));
+    if(fit.length>=4&&Math.random()<.5)return caseIt(rnd(fit));
+    let t='';const n=2+Math.floor(Math.random()*4);for(let i=0;i<n;i++)t+=pick(Sarr,c=>NEW.has(c)?3:1);
+    if(![...t].some(c=>NEW.has(c)))t=t.slice(0,-1)+rnd(Narr);return t};
+  const clean=f=>()=>{let t=f(),i=0;while(BAD.test(t)&&i++<20)t=f();return t};
+  const wrap=toks=>{if(P.enter===false)return toks.join(' ');const L=G.L||40,lines=[];let cur='';for(const t of toks){if(cur&&cur.length+1+t.length>L){lines.push(cur);cur=t}else cur=cur?cur+' '+t:t}if(cur)lines.push(cur);return lines.join('\n')};
+  let last='';
+  G={fixed(){const LEN=getLen(LENK(KIND));
+    if(KIND==='text'){const capT=!!LESSONS[P.lesson].caps,set=curStep().set;const base=[...PASSAGES].map(t=>capT?t.replace(/(^|\.\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase()):t);const pool=freshFirst((set==='names'?NAMES:set==='all'?[...NAMES,...base]:base).slice());const LENX=Math.round(LEN*(curStep().x||1));let toks=[],n=0;const used=[];for(const t of pool){if(n>=LENX)break;const w=t.split(' ');toks.push(...w);n+=t.length+1;used.push(t)}markSeen(used);let c=0,cut=toks.length;for(let i=0;i<toks.length;i++){c+=toks[i].length+1;if(c>=LENX&&/[.;]$/.test(toks[i])){cut=i+1;break}}return wrap(toks.slice(0,cut))}
+    if(KIND==='prec')return this.gen(Math.round(LEN*(curStep().len>300?1.5:1)));if(!Narr.length)return this.gen(LEN);const f=clean(KIND==='reach'?drill0:drill1),out=[];let tl=0;while(tl<LEN){let t=f();if(t===out[out.length-1])t=f();out.push(t);tl+=t.length+1}return wrap(out)},
+    gen(n){const out=[];let len=0;const tk=clean(token);while(len<n){let t=tk();if(t===last)t=tk();last=t;out.push(t);len+=t.length+1}return wrap(out)}};
+}
+
+/* ---------- UI build ---------- */
+// Keychron K15 Max (ANSI, 90 keys) positions in key units, from Keychron's QMK firmware
+const K15=[["knob",0,0,1],["Esc",1.5,0,1],["F1",2.75,0,1],["F2",3.75,0,1],["F3",4.75,0,1],["F4",5.75,0.25,1],["F5",7,0.5,1],["F6",8,0.75,1],["F7",9.75,0.75,1],["F8",10.75,0.5,1],["F9",12,0.25,1],["F10",13,0,1],["F11",14,0,1],["F12",15,0,1],["Ins",16.5,0,1],["Del",18,0,1],["M1",0.5,1.25,1],["`",2,1.25,1],["1",3,1.25,1],["2",4,1.25,1],["3",5,1.5,1],["4",6,1.75,1],["5",7,2,1],["6",8,2,1],["7",9.5,2,1],["8",10.5,2,1],["9",11.5,1.75,1],["0",12.5,1.5,1],["-",13.5,1.25,1],["=",14.5,1.25,1],["Backspace",15.5,1.25,2],["PgUp",18,1.25,1],["M2",0.25,2.25,1],["Tab",1.75,2.25,1.5],["q",3.25,2.25,1],["w",4.25,2.25,1],["e",5.25,2.5,1],["r",6.25,2.75,1],["t",7.25,3,1],["y",9.25,3.25,1],["u",10.25,3,1],["i",11.25,2.75,1],["o",12.25,2.5,1],["p",13,2.25,1],["[",14.25,2.25,1],["]",15.25,2.25,1],["\\",16.25,2.25,1.5],["PgDn",18,2.25,1],["M3",0.25,3.25,1],["Caps",1.5,3.25,1.75],["a",3.25,3.25,1],["s",4.25,3.5,1],["d",5.25,3.5,1],["f",6.25,3.75,1],["g",7.25,4,1],["h",9.75,4,1],["j",10.5,4,1],["k",11.5,3.75,1],["l",12.5,3.5,1],[";",13.75,3.25,1],["'",14.75,3.25,1],["Enter",15.75,3.25,2.25],["Home",18.25,3.25,1],["M4",0,4.25,1],["ShiftL",1.25,4.25,2.25],["z",3.5,4.25,1],["x",4.75,4.5,1],["c",5.5,4.75,1],["v",6.5,4.75,1],["b",7.5,5,1],["b2",9,5.25,1],["n",10,5,1],["m",11,4.75,1],[",",12,4.5,1],[".",13,4.5,1],["/",14,4.25,1],["ShiftR",15,4.25,1.75],["\u2191",17.25,4.5,1],["M5",0,5.25,1],["Ctrl",1.25,5.25,1.25],["Win",2.5,5.25,1.25],["Alt",4.5,5.5,1.25],["Space",5.75,5.75,2.25],["Fn",7.75,6.25,1],["Space2",9.25,6,2.75],["AltR",12,5.75,1],["CtrlR",13,5.5,1],["\u2190",16.25,5.5,1],["\u2193",17.25,5.5,1],["\u2192",18.25,5.5,1]];
+const ALIAS={b2:"b",Space2:"Space"};const KW=19.25,KH=7.6;
+const SHIFTED={};for(const r of ROWS)for(const [b,s2] of r)if(s2)SHIFTED[b]=s2;
+const MISC={knob:'',ShiftL:'Shift',ShiftR:'Shift',Ctrl:'Ctrl',CtrlR:'Ctrl',AltR:'Alt',Backspace:'⌫'};
+const ROWY=[0,1.25,2.25,3.25,4.25,5.25],ROWI=[0,16,32,48,63,78,90],TH=7;
+const sideOf=(id,x)=>/^(knob|M\d|Ins|Del|PgUp|PgDn|Home|[←↑↓→]|Fn|Esc|F\d+)$/.test(id)?'':x<9?'l':'r';
+function kbHTML(heat){
+  const g={l:[],r:[],'':[]};
+  K15.forEach(([id,x,y,w],i)=>{const row=ROWI.findIndex(v=>v>i)-1,sd=sideOf(id,x);if(sd)y=ROWY[row];if(id==='Fn'){x=8.15;y=6.3;w=.95}g[sd].push(keyHTML(id,x,y,w))});
+  const grp=(sd,deg,px)=>`<div class="kh" style="transform-origin:${(px/KW*100).toFixed(2)}% ${(4.6/KH*100).toFixed(2)}%;transform:rotate(${deg}deg)">${g[sd].join('')}</div>`;
+  return grp('l',TH,1.25)+grp('r',-TH,16.4)+g[''].join('');
+}
+function keyHTML(id,x,y,w){{
+    const b=ALIAS[id]||id,f=id==='Space'?4:id==='b2'?6:KF[b];
+    const pos=`left:${(x/KW*100).toFixed(3)}%;top:${(y/KH*100).toFixed(3)}%;width:calc(${(w/KW*100).toFixed(3)}% - 4px)`;
+    if(f===undefined||f<0){const t=id in MISC?MISC[id]:id;return `<div class="key misc${id==='knob'?' knob':''}" data-k="${esc(id)}" style="${pos}"><span class="wl">${esc(t)}</span></div>`}
+    const s2=SHIFTED[b];
+    const lab=WIDE[b]?`<span class="wl">${WIDE[b]}</span>`:/[a-z]/.test(b)?esc(b.toUpperCase()):(s2?`<span><small>${esc(s2)}</small>${esc(b)}</span>`:esc(b));
+    return `<div class="key${(b==='f'||b==='j')?' home':''}" data-k="${esc(id)}" style="${pos};--kf:${fcol(f)}">${lab}</div>`}
+}
+$('kb').innerHTML=kbHTML();$('hkb').innerHTML=kbHTML(true);
+const KEL={};for(const el of $('kb').querySelectorAll('.key'))KEL[el.dataset.k]=el;
+$('legend').innerHTML=FT.map((n,i)=>`<span><i style="background:var(--f${i})"></i>${i===4?'Thumbs':n[0].toUpperCase()+n.slice(1)}</span>`).join('');
+// hands
+(function(){
+  const F=[[8,44,20],[31,22,20],[54,14,21],[78,26,21]];
+  const hand=(side)=>{
+    const id=j=>side?9-j:j;
+    let g=F.map(([x,y,wd],j)=>`<rect class="fg" data-f="${id(j)}" x="${x}" y="${y}" width="${wd}" height="${96-y}" rx="${wd/2}" fill="var(--f${j})"/>`).join('');
+    g+=`<rect class="palm" x="6" y="78" width="96" height="50" rx="22"/>`;
+    g+=`<rect class="fg" data-f="${id(4)}" x="88" y="62" width="21" height="52" rx="10.5" transform="rotate(38 98 112)" fill="var(--f4)"/>`;
+    g+=`<text x="54" y="108" text-anchor="middle">${side?'Right':'Left'}</text>`;
+    return side?`<g transform="translate(300 0) scale(-1 1)">${g.replace(/<text([^>]*)>(\w+)<\/text>/,'<text$1 transform="translate(108 0) scale(-1 1)">$2</text>')}</g>`:`<g>${g}</g>`;
+  };
+  $('hands').innerHTML=`<svg viewBox="0 0 300 136" role="img" aria-label="Your hands, the finger to use lights up">${hand(0)}${hand(1)}</svg>`;
+})();
+const FEL=[...$('hands').querySelectorAll('.fg')];
+
+function applyPrefsUI(){
+  $('mL').setAttribute('aria-pressed',P.mode==='lesson');$('mC').setAttribute('aria-pressed',P.mode!=='lesson');
+  $('lessonsBox').hidden=P.mode!=='lesson';$('customBox').hidden=P.mode==='lesson';
+  {const k=LENK(curKind());$('durs').innerHTML=`<button data-a="-1" aria-label="Shorter">−</button><span>${fmtLen(k)}</span><button data-a="1" aria-label="Longer">+</button>`}
+  curStep();$('steps').innerHTML=stepsOf(P.lesson).map((st,k)=>`<button data-s="${k}" aria-pressed="${P.step===k}">${stepPassed(P.lesson,k)?'✓ ':(k+1)+'. '}${st.n}${st.opt?' <small style="opacity:.7">optional</small>':''}</button>`).join('');
+  const best={},idx={};LESSONS.forEach((l,i)=>idx[l.id]=i);for(const s of store.sessions){const mm=/^M(\w+)\.(\d)$/.exec(s.sig||'');if(!mm||!(mm[1] in idx))continue;const i=idx[mm[1]];if(+mm[2]!==lastReq(i))continue;const st=s.acc>=96&&s.wpm>=25?3:s.acc>=92?2:1;best[i]=Math.max(best[i]||0,st)}
+  $('lessons').innerHTML=LESSONS.map((l,i)=>`<button class="lesson" data-l="${i}" aria-pressed="${P.mode==='lesson'&&P.lesson===i}"><span class="n">${l.review?'Review':l.texts?'Practice':'Lesson '+(i+1)}</span><b>${esc(l.name)}</b><code>${l.review?'accuracy, all letters':l.texts?(l.caps?'sentences with capitals':'everyday sentences'):'+ '+esc(l.add.length>12?l.add.slice(0,11)+'…':l.add)}</code><span class="stars" aria-label="${best[i]||0} of 3 stars">${[1,2,3].map(k=>`<span class="${(best[i]||0)>=k?'':'off'}">${STAR}</span>`).join('')}</span><span class="prog" title="Steps passed">${stepsOf(i).filter(x=>!x.opt).map((_,k)=>`<i class="${stepPassed(i,k)?'on':''}"></i>`).join('')}</span></button>`).join('');
+  $('cats').innerHTML=CATS.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${P.cats.includes(c.id)}">${c.name}<small>${esc(c.chars.length>10?c.chars.slice(0,4)+'…'+c.chars.slice(-2):c.chars)}</small></button>`).join('');
+  $('customKeys').value=P.custom||'';
+  $('kbFold').open=P.kbOpen!==false;$('primerFold').open=!!P.primerOpen;$('optEnter').checked=P.enter!==false;$('optFx').checked=P.fx!==false;document.documentElement.classList.toggle('calm',P.fx===false);$('optWeak').checked=!!P.weak;$('optFing').checked=!!P.fing;$('optHands').checked=!!P.hands;
+  $('kb').classList.toggle('fing',!!P.fing);$('handsBox').hidden=!P.hands;
+  $('sndBtn').setAttribute('aria-pressed',!!P.sound);
+}
+$('mL').onclick=()=>{P.mode='lesson';changed()};$('mC').onclick=()=>{P.mode='custom';changed()};
+$('durs').onclick=e=>{const b=e.target.closest('button');if(!b)return;stepLen(LENK(curKind()),+b.dataset.a);changed()};
+$('lessons').onclick=e=>{const b=e.target.closest('.lesson');if(!b)return;P.lesson=+b.dataset.l;P.mode='lesson';P.step=stepsOf(P.lesson).map((_,k)=>k).find(k=>!stepPassed(P.lesson,k))??0;changed()};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.step=+b.dataset.s;changed()};
+$('cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.c;const on=P.cats.includes(id);if(on&&P.cats.length===1){say('Keep at least one group switched on.');return}P.cats=on?P.cats.filter(x=>x!==id):[...P.cats,id];changed()};
+let ckT;$('customKeys').oninput=e=>{clearTimeout(ckT);ckT=setTimeout(()=>{P.custom=e.target.value;savePrefs();newText()},400)};
+$('optWeak').onchange=e=>{P.weak=e.target.checked;changed()};
+$('optFing').onchange=e=>{P.fing=e.target.checked;savePrefs();applyPrefsUI()};
+$('optHands').onchange=e=>{P.hands=e.target.checked;savePrefs();applyPrefsUI()};
+$('optEnter').onchange=e=>{P.enter=e.target.checked;changed()};
+$('optFx').onchange=e=>{P.fx=e.target.checked;savePrefs();applyPrefsUI()};
+const fxOn=()=>P.fx!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const [id,key] of [['kbFold','kbOpen'],['primerFold','primerOpen']])$(id).addEventListener('toggle',e=>{if(P[key]===$(id).open)return;P[key]=$(id).open;savePrefs()});
+$('sndBtn').onclick=()=>{P.sound=!P.sound;savePrefs();applyPrefsUI()};
+function changed(){savePrefs();applyPrefsUI();newText()}
+
+/* ---------- sound ---------- */
+let AC=null;
+function beep(f,d,type='triangle',v=.05,when=0){if(!P.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const sTick=()=>beep(900+Math.random()*120,.03,'triangle',.025);
+const sErr=()=>beep(150,.12,'square',.04);
+const sWin=(n=3)=>[523,659,784,1047].slice(0,n+1).forEach((f,i)=>beep(f,.16,'triangle',.06,i*.08));
+
+/* ---------- typing engine ---------- */
+let R=null,timer=null,view='practice';
+const track=$('track'),tbox=$('tbox');
+let spans=[],caret=null;
+function setTier(){const c=R?R.combo:0,t=Math.min(4,Math.floor(c/25));$('stage').dataset.tier=t;$('mtr').style.transform=`scaleX(${t>=4?1:(c%25)/25})`}
+function accTarget(){if(P.mode!=='lesson')return 95;const k=curKind();return k==='prec'?96:k==='sprint'?85:k==='text'&&curStep().goal?95:90}
+function hudCol(el,v,t,band){const c=el.parentElement.classList;c.remove('ok','near','low');c.add(v>=t?'ok':v>=t-band?'near':'low')}
+function say(t){$('bub').textContent=t}
+function mood(m){const k=$('kip');k.dataset.mood='idle';void k.offsetWidth;k.dataset.mood=m}
+function newText(){
+  clearInterval(timer);buildGen();
+  G.L=lineLen();
+  R={st:'idle',kind:curKind(),lives:0,target:curKind()==='sprint'?sprintTarget():(P.mode==='lesson'&&curStep().goal)||0,fixed:isFixed(),text:isFixed()?G.fixed():G.gen(260),pos:0,correct:0,wrong:0,combo:0,best:0,score:0,keys:{},touched:false,lastY:0,errRun:0};
+  $('stage').classList.remove('paused');$('pauseMsg').hidden=true;ctlUI();
+  track.innerHTML='<div id="caret"></div>';caret=$('caret');spans=[];addSpans(R.text);tbox.classList.add('idle');setTier();
+  track.style.transform='translateY(0)';
+  $('hLw').hidden=true;$('hL').textContent='♥♥♥';{const S=store.sessions.slice(-10);R.wT=R.target||(S.length>=3?Math.round(S.reduce((a,x)=>a+x.wpm,0)/S.length):0);R.aT=accTarget()}
+  $('hW').nextElementSibling.textContent=R.target?'words / min · goal '+R.target:R.wT?'words / min · your avg '+R.wT:'words / min';
+  $('hA').nextElementSibling.textContent='accuracy · target '+R.aT+'%';for(const id of ['hW','hA'])$(id).parentElement.classList.remove('ok','near','low');
+  $('hT').textContent=R.fixed?0:roundDur();$('hTl').textContent=R.fixed?'seconds, untimed drill':'seconds';$('hW').textContent='0';$('hA').textContent='100%';$('hC').textContent='0';$('hM').textContent='combo · ×1';$('hS').textContent='0';
+  say(P.mode==='lesson'?curStep().n+': '+(R.kind==='reach'?LESSONS[P.lesson].tip:R.kind==='text'&&R.target?`Goal: ${R.target} words a minute with at least 95% accuracy. Your speed turns green once you are above it.`:R.kind==='sprint'?`30 seconds to beat ${R.target} words a minute. Keep moving, small slips are fine.`:(curStep().weak?'Your weakest letters come up much more often. ':'')+KTIP[R.kind]):'Your own mix: '+setLabel()+'. Start typing when ready.');mood('idle');
+  markCur();
+}
+function addSpans(str){const fr=document.createDocumentFragment();for(const c of str){const s=document.createElement('span');if(c==='\n'){s.textContent='↵\n';s.className='nl'}else s.textContent=c;fr.appendChild(s);spans.push(s)}track.appendChild(fr)}
+function markCur(){
+  const s=spans[R.pos];if(!s)return;
+  const f=fingerOf(R.text[R.pos]);const cf=f>=0?fcol(f):'var(--f3)';s.style.setProperty('--cf',cf);
+  caret.classList.remove('err');caret.style.setProperty('--cf',cf);const lh0=s.offsetHeight;caret.style.width=Math.max(s.offsetWidth,lh0*.45)+'px';caret.style.height=(lh0+6)+'px';caret.style.transform=`translate(${s.offsetLeft}px,${s.offsetTop-3}px)`;
+  const y=s.offsetTop;if(y!==R.lastY){R.lastY=y;const lh=parseFloat(getComputedStyle(tbox).lineHeight)||40;track.style.transform=`translateY(${-Math.max(0,Math.floor(y/lh)-1)*lh}px)`}
+  showNext(R.text[R.pos]);
+}
+let lit=[],froms=[];
+function showNext(c){
+  for(const el of lit)el.classList.remove('next');lit=[];FEL.forEach(e=>e.classList.remove('on'));
+  const m=keyOf(c);if(!m){$('cap').textContent='';return}
+  const f=KF[m.k];const ks=[m.k];const fs=c===' '?[4,5]:[f];if(m.k==='b'){ks.push('b2');fs.push(6)}if(m.k==='Space')ks.push('Space2');
+  let shift='';
+  if(m.sh){const sk=f<5?'ShiftR':'ShiftL';ks.push(sk);fs.push(f<5?9:0);shift=` + <kbd>Shift</kbd> with your ${f<5?'right':'left'} pinky`}
+  for(const k of ks){const el=KEL[k];if(el){el.classList.add('next');lit.push(el)}}
+  for(const el of FEL)if(fs.includes(+el.dataset.f))el.classList.add('on');
+  for(const el of froms)el.classList.remove('from');froms=[];
+  const lab=kname(c);
+  if(R&&R.st==='idle'){for(const k of 'asdfjkl;'){const el=KEL[k];el.classList.add('from');froms.push(el)}
+    $('cap').innerHTML=`Home position: <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> and <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>, thumbs on Space. Then type <kbd>${esc(lab)}</kbd> with your ${c===' '?'thumb':FNAME[f].toLowerCase()}${shift}.`;return}
+  const h=HOMEK[f]||'';let reach='';
+  if(h&&h!==m.k){const el=KEL[h];if(el){el.classList.add('from');froms.push(el)}reach=`, reach from <kbd>${esc(h.toUpperCase())}</kbd> and back`}
+  $('cap').innerHTML=`<kbd>${esc(lab)}</kbd> ${c===' '?'either thumb, on either space bar':FNAME[f].toLowerCase()}${reach}${shift}${m.k==='b'?', or the right-hand B with your right index finger':''}`;
+}
+function flashKey(c,cls){const m=keyOf(c);const el=m&&KEL[m.k];if(!el)return;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),cls==='miss'?220:90)}
+function start(){R.st='run';tbox.classList.remove('idle');R.t0=performance.now();showNext(R.text[R.pos]);timer=setInterval(tick,100);ctlUI();mood('happy');say(rnd(['Here we go!','Eyes on the text!','Smooth and steady.']))}
+function tick(){
+  if(R.lastKey&&performance.now()-R.lastKey>IDLE_MS){autoPause();return}
+  const el=(performance.now()-R.t0)/1000,left=Math.max(0,roundDur()-el);
+  $('hT').textContent=R.fixed?Math.floor(el):Math.ceil(left);
+  const lw=Math.round(R.correct/5/(el/60));$('hW').textContent=el<3?'…':lw;if(R.wT&&el>=3)hudCol($('hW'),lw,R.wT,R.wT*.1);
+  const tot=R.correct+R.wrong;const ac=tot?100*R.correct/tot:100;$('hA').textContent=Math.round(ac)+'%';if(tot)hudCol($('hA'),ac,R.aT,2);
+  if(left<=0&&!R.fixed)finish();
+}
+function handle(ch){
+  if(view!=='practice'||$('veil').classList.contains('show'))return;
+  if(!R||R.st==='done')return;
+  if(ch==='\r')ch='\n';
+  if(R.st==='paused'){resume();return}
+  if(R.st==='idle')start();
+  R.lastKey=performance.now();
+  const exp=R.text[R.pos],s=spans[R.pos];
+  if(!R.touched){R.touched=true;const k=R.keys[exp]||(R.keys[exp]={n:0,e:0});k.n++;if(ch!==exp)k.e++}
+  if(ch===exp){
+    R.correct++;R.combo++;R.errRun=0;if(R.combo>R.best)R.best=R.combo;
+    const mult=Math.min(5,1+Math.floor(R.combo/25));R.score+=mult;
+    s.classList.remove('cur','bad');s.classList.add(s.dataset.err?'fx':'d');
+    R.pos++;R.touched=false;sTick();flashKey(exp,'hit');
+    if(R.fixed&&R.pos>=R.text.length){finish();return}
+    if(!R.fixed&&R.text.length-R.pos<120){const more=(P.enter===false?' ':'\n')+G.gen(160);R.text+=more;addSpans(more)}
+    setTier();$('hC').textContent=R.combo;$('hM').textContent='combo · ×'+mult;$('hS').textContent=R.score;
+    if(R.combo%25===0){milestone(mult)}
+    else if(R.combo===10)mood('happy');
+    markCur();
+  }else{
+    R.wrong++;R.combo=0;R.errRun++;s.dataset.err=1;s.classList.add('bad');
+    setTier();$('hC').textContent='0';$('hM').textContent='combo · ×1';
+    sErr();flashKey(ch,'miss');mood('oops');
+    caret.classList.remove('err');void caret.offsetWidth;caret.classList.add('err');
+    if(false){R.lives--;$('hL').textContent='♥'.repeat(Math.max(0,R.lives))+'♡'.repeat(3-Math.max(0,R.lives));if(R.lives<=0){R.failed=true;finish();return}}
+    const f=fingerOf(exp);
+    if(f>=0){const lab=kname(exp);const sh=keyOf(exp).sh?`, with ${f<5?'right':'left'} Shift`:'';say(R.errRun>=3?'Slow down a little, accuracy first. '+`"${lab}" is your ${exp===' '?'thumb':FNAME[f].toLowerCase()}${sh}.`:`"${lab}" is your ${exp===' '?'thumb':FNAME[f].toLowerCase()}${sh}.`)}
+  }
+}
+function milestone(mult){
+  mood('wow');sWin(Math.min(3,mult));
+  const msgs=['Nice rhythm!','On fire!','Unstoppable!','Keyboard wizard!','Legendary!'];
+  say(R.combo+' in a row. '+msgs[Math.min(msgs.length-1,Math.floor(R.combo/25)-1)]);
+  const w=$('hCw');w.classList.remove('bump');void w.offsetWidth;w.classList.add('bump');
+  if(!fxOn())return;
+  const st=$('stage').getBoundingClientRect(),c=(spans[R.pos-1]||spans[0]).getBoundingClientRect();
+  const x=c.left-st.left,y=c.top-st.top;
+  const p=document.createElement('div');p.className='pop';p.textContent=mult>1?'×'+mult+'!':R.combo+'!';p.style.left=x+'px';p.style.top=(y-30)+'px';$('stage').appendChild(p);setTimeout(()=>p.remove(),1000);
+  for(let i=0;i<16;i++){const d=document.createElement('i');d.className='spark';const a=Math.random()*Math.PI*2,r=40+Math.random()*60;d.style.cssText=`left:${x}px;top:${y+10}px;background:var(--f${i%4});--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;$('stage').appendChild(d);setTimeout(()=>d.remove(),720)}
+}
+let doneAt=0;
+function finish(){
+  clearInterval(timer);if(R.st==='paused'){R.t0+=performance.now()-R.pAt;$('stage').classList.remove('paused');$('pauseMsg').hidden=true}R.st='done';doneAt=performance.now();ctlUI();
+  const dur=R.fixed||R.stopped?Math.max(1,Math.round((performance.now()-(R.t0||performance.now()))/1000)):roundDur();
+  const tot=R.correct+R.wrong,wpm=Math.round(R.correct/5/(dur/60)),accp=tot?Math.round(1000*R.correct/tot)/10:0;
+  const prev=store.sessions.slice(),xp0=totalXP(),lv0=levelOf(xp0).l,badges0=new Set(earned(prev));
+  const sig=setSig();const pb=prev.filter(s=>s.sig===sig).reduce((m,s)=>Math.max(m,s.wpm),0);const pbAll=prev.reduce((m,s)=>Math.max(m,s.wpm),0);
+  const s={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),dur,sig,label:setLabel(),wpm,acc:accp,chars:R.correct,errs:R.wrong,score:R.score,combo:R.best,...(P.mode==='lesson'?{pass:R.stopped?false:R.kind==='text'&&R.target?(R.correct/5/(dur/60))>=R.target&&(R.correct/Math.max(1,R.correct+R.wrong))>=.95:R.kind==='prec'?(R.correct/Math.max(1,R.correct+R.wrong))>=.96:R.kind==='sprint'?(R.correct/5/(dur/60))>=R.target&&(R.correct/Math.max(1,R.correct+R.wrong))>=.85:(R.correct/Math.max(1,R.correct+R.wrong))>=.9}:{}),...(R.target?{target:R.target}:{}),keys:Object.entries(R.keys).map(([c,o])=>({c,n:o.n,e:o.e}))};
+  if(tot>0&&!(R.stopped&&tot<20)){store.sessions.push(s);saveLocal();pushSession(s)}
+  refreshHeader();applyPrefsUI();
+  countUp($('rW'),wpm,'',0);countUp($('rA'),accp,'%',accp%1?1:0);countUp($('rS'),R.score,'',0);
+  const tags=[];
+  if(tot===0)tags.push('No keys typed this time');
+  if(tot&&wpm>pbAll&&prev.length)tags.push('New personal best!');else if(tot&&wpm>pb&&prev.some(x=>x.sig===sig))tags.push('Best for this practice set');
+  if(accp===100&&R.correct>=50)tags.push('Flawless');
+  if(tot>=20){tags.push('Speed: '+band(SPD,wpm).n);tags.push('Accuracy: '+band(ACC,accp).n)}
+  tags.push('Longest combo '+R.best);
+  const lv1=levelOf(totalXP()).l;if(lv1>lv0)tags.push('Level up! Now level '+lv1);
+  for(const b of earned(store.sessions))if(!badges0.has(b))tags.push('Badge: '+BADGES.find(x=>x.id===b).name);
+  $('rTags').innerHTML=tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  $('rTitle').textContent=accp>=97&&wpm>=pbAll&&tot?'Brilliant round!':accp>=92?'Nice work!':tot?'Round done, keep going!':'Round done';
+  const fa=aggByFinger([s]);
+  $('rF').innerHTML=fingerBars(fa,true)||'<p class="mut" style="margin:0">Type a few keys to get a finger report.</p>';
+  const worst=fa.map((o,i)=>({i,r:o.n>=4?o.e/o.n:0})).sort((a,b)=>b.r-a.r)[0];
+  $('rTip').textContent=worst&&worst.r>0.06?`Tip: your ${FNAME[worst.i].toLowerCase()} slipped most. Try the next round a bit slower and watch the hands guide.`:'Tip: try a longer round or switch on "Focus on my weak keys" to target trouble spots.';
+    NX=null;OPTN=null;
+  if(P.mode==='lesson'&&tot){const passed=!!s.pass,lr=lastReq(P.lesson),stA=stepsOf(P.lesson);
+    if(passed){if(P.step<lr||(P.step>lr&&P.step<stA.length-1))NX={lesson:P.lesson,step:P.step+1};else NX=P.lesson<LESSONS.length-1?{lesson:P.lesson+1,step:0}:null;if(P.step===lr&&stA[lr+1])OPTN={lesson:P.lesson,step:lr+1}}
+    const last=NX&&NX.lesson===P.lesson?P.step+1:P.step;
+    if(R.kind==='prec')$('rTitle').textContent=passed?'Steady hands!':'Almost there';if(R.kind==='sprint')$('rTitle').textContent=passed?'Lightning fingers!':'So close!';
+    $('rTip').textContent=!passed&&R.kind==='text'&&R.target?(accp<95?`Keep accuracy at 95% or better while you speed up (you had ${accp}%). Fast and sloppy does not count.`:`You reached ${wpm} of ${R.target} words a minute at ${accp}%. Relax your hands, read a word ahead and keep a steady rhythm.`):!passed&&R.kind==='prec'?`You need 96% accuracy to pass (you had ${accp}%). Slow down, keep your eyes on the text, and make every key count.`:!passed&&R.kind==='sprint'?(accp<85?`Speed is the goal, but keep accuracy above 85% (you had ${accp}%).`:`You reached ${wpm} of ${R.target} words a minute. Push the pace, small slips are allowed.`):passed?(P.step<last?`Step passed. Next: ${stepsOf(P.lesson)[P.step+1].n}.`:NX?`${LESSONS[P.lesson].name} done. Next: ${LESSONS[P.lesson+1].name}.`:'You finished every lesson. Keep polishing with My own mix and weak-key focus.'):`Aim for 90% accuracy to pass this step. Slow down, keep your fingers on the home row, and reach out and back.`}
+  if(R.stopped){$('rTitle').textContent='Stopped early';if(tot<20)tags.unshift('Too short to save');$('rTags').innerHTML=tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');if(P.mode==='lesson'&&tot)$('rTip').textContent='You stopped early, so this round does not count toward passing the step. Press Enter to try it again.'}
+  if(OPTN)$('rTip').textContent+=` Optional: try the speed goals (${stepsOf(OPTN.lesson).filter(x=>x.opt).map(x=>x.goal).join(', ')} WPM) first.`;
+  $('optBtn').hidden=!OPTN;if(OPTN)$('optBtn').textContent='Optional: '+stepsOf(OPTN.lesson)[OPTN.step].n;
+  if(R.target)tags.unshift(wpm>=R.target?`Goal ${R.target} WPM beaten`:`Goal ${R.target} WPM`);$('rTags').innerHTML=tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  $('next').hidden=!NX;$('next').textContent=NX?(NX.step?'Next step: '+stepsOf(NX.lesson)[NX.step].n:LESSONS[NX.lesson].review?'Start the review':'Next lesson'):'';
+  $('again').classList.toggle('alt',!!NX);
+  R.lenKey=LENK(R.kind);renderRLen(false);
+  $('veil').classList.add('show');(NX?$('next'):$('again')).focus();
+  const party=tags.some(t=>/best|Level|Badge|beaten/.test(t))||(P.mode==='lesson'&&tot&&s.pass);
+  if(party){mood('wow');sWin(3);confetti()}else mood('happy');
+}
+function renderRLen(changedIt){const k=R.lenKey;$('rLen').innerHTML=`<span><b>${changedIt?'Next time':'Length'}:</b> ${fmtLen(k)}</span><span style="flex:1"></span><button class="btn alt" data-a="-1">Shorter</button><button class="btn alt" data-a="0">${changedIt?'OK':'Keep'}</button><button class="btn alt" data-a="1">Longer</button>`}
+$('rLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.a;if(a)stepLen(R.lenKey,a);renderRLen(true);applyPrefsUI();(NX?$('next'):$('again')).focus()};
+function countUp(el,to,suf,dec){if(!fxOn()){el.textContent=to+suf;return}const t0=performance.now(),D=700;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function confetti(){if(!fxOn())return;const fr=document.createDocumentFragment(),els=[];for(let i=0;i<46;i++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:var(--f${i%4});--x:${(Math.random()-.5)*30}vw;--r:${(Math.random()-.5)*900}deg;--d:${1.2+Math.random()*.9}s;animation-delay:${Math.random()*.25}s`;fr.appendChild(d);els.push(d)}document.body.appendChild(fr);setTimeout(()=>els.forEach(e=>e.remove()),2600)}
+function fingerBars(fa,compact){
+  const rows=fa.map((o,i)=>({i,...o})).filter(o=>o.n>0);if(!rows.length)return '';
+  const mx=Math.max(.1,...rows.map(o=>o.e/o.n));
+  return rows.map(o=>{const r=o.e/o.n;return `<div class="bar"><span>${FNAME[o.i].replace(' finger','')}</span><span class="tr"><i style="width:${Math.max(2,100*r/mx)}%;background:${fcol(o.i)}"></i></span><span class="v">${(100*r).toFixed(1)}%</span></div>`}).join('');
+}
+let NX=null,OPTN=null;$('optBtn').onclick=()=>{NX=OPTN;goNext()};function goNext(){if(!NX)return;P.lesson=NX.lesson;P.step=NX.step;P.mode='lesson';closeRes();changed();const b=document.querySelector('.lesson[aria-pressed=true]');b&&b.scrollIntoView({block:'nearest',inline:'center'})}
+$('next').onclick=goNext;
+$('again').onclick=()=>{closeRes();newText()};
+$('toStats').onclick=()=>{closeRes();newText();location.hash='stats'};
+function closeRes(){$('veil').classList.remove('show');focusType()}
+function focusType(){if(view==='practice'){try{$('hid').focus({preventScroll:true})}catch(e){}}}
+
+/* ---------- pause and stop ---------- */
+function ctlUI(){const st=R?R.st:'idle';$('pauseBtn').disabled=$('stopBtn').disabled=!(st==='run'||st==='paused');$('pauseBtn').textContent=st==='paused'?'Resume':'Pause'}
+function pause(){if(!R||R.st!=='run')return;R.st='paused';R.pAt=performance.now();clearInterval(timer);$('stage').classList.add('paused');$('pauseMsg').hidden=false;ctlUI();say('Paused. Shake out your hands, then carry on.');mood('idle')}
+function resume(){if(!R||R.st!=='paused')return;R.t0+=performance.now()-R.pAt;R.lastKey=performance.now();R.st='run';timer=setInterval(tick,100);$('stage').classList.remove('paused');$('pauseMsg').hidden=true;ctlUI();say('And go!');focusType()}
+const IDLE_MS=3000;
+/* No key for 3 s: pause, and take the idle gap (beyond 1 s of normal thinking time) off the clock. */
+function autoPause(){if(!R||R.st!=='run')return;const back=R.lastKey+1000;pause();R.pAt=Math.min(R.pAt,back);tick2();say('Paused automatically after 3 seconds without typing. Press any key to carry on.')}
+function tick2(){const el=(R.pAt-R.t0)/1000;$('hT').textContent=R.fixed?Math.floor(el):Math.ceil(Math.max(0,roundDur()-el))}
+function stopRound(){if(!R||!(R.st==='run'||R.st==='paused'))return;R.stopped=true;finish()}
+$('pauseBtn').onclick=()=>{R&&R.st==='paused'?resume():pause()};$('resumeBtn').onclick=resume;$('stopBtn').onclick=$('stopBtn2').onclick=stopRound;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});window.addEventListener('blur',pause);
+
+/* ---------- input ---------- */
+let dead=false,deadAt=0,composing=false;
+function capsCheck(e){try{$('capsW').hidden=!(view==='practice'&&e.getModifierState&&e.getModifierState('CapsLock'))}catch(x){}}
+document.addEventListener('keyup',capsCheck);
+document.addEventListener('keydown',e=>{
+  capsCheck(e);
+  if($('veil').classList.contains('show')){
+    if(e.key==='Enter'&&performance.now()-doneAt>500){e.preventDefault();if(NX)goNext();else{closeRes();newText()}}
+    else if(e.key==='Escape'){e.preventDefault();closeRes();newText()}
+    return;
+  }
+  if(view!=='practice')return;
+  const t=e.target;if(t&&t.id!=='hid'&&(t.tagName==='INPUT'&&t.type==='text'))return;
+  if(e.metaKey||(e.ctrlKey&&!e.altKey)||(e.altKey&&!e.ctrlKey&&e.key.length!==1))return;
+  if(e.key==='Escape'){e.preventDefault();if(R&&R.st==='run')pause();else if(R&&R.st==='paused')resume();else{newText();focusType()}return}
+  if(R&&R.st==='paused'&&(e.key.length===1||e.key==='Enter')){e.preventDefault();resume();return}
+  if(e.key==='Dead'||e.isComposing||e.keyCode===229){dead=true;deadAt=performance.now();if(t.id!=='hid')focusType();return}
+  if(dead){dead=false;if(performance.now()-deadAt<3000&&document.activeElement===hid)return}
+  if(e.key==='Enter'){if(R&&R.text[R.pos]==='\n'||R&&R.st==='run'&&P.enter!==false){if(t.tagName==='BUTTON'&&R.st==='idle')return;e.preventDefault();if(t.id!=='hid')focusType();handle('\n')}return}
+  if(e.key.length===1){
+    if(t&&t.id!=='hid'&&t!==tbox&&e.key===' '&&R.st==='idle'&&(t.tagName==='BUTTON'||t.tagName==='INPUT'))return;
+    e.preventDefault();if(t.id!=='hid')focusType();handle(e.key);
+  }
+});
+const hid=$('hid');
+function drain(){const v=hid.value;hid.value='';for(const c of v)handle(c)}
+hid.addEventListener('input',e=>{if(e.isComposing)return;drain()});
+hid.addEventListener('compositionstart',()=>{composing=true});
+hid.addEventListener('compositionend',()=>{composing=false;setTimeout(drain,0)});
+hid.addEventListener('keyup',()=>{if(!composing&&hid.value)drain()});
+tbox.addEventListener('click',focusType);tbox.addEventListener('focus',focusType);
+
+/* ---------- badges ---------- */
+const BADGES=[
+ {id:'first',g:'1',name:'First steps',d:'Finish a round',f:(S)=>S.length>0},
+ {id:'w30',g:'30',name:'Cruising',d:'Reach 30 WPM',f:S=>S.some(s=>s.wpm>=30)},
+ {id:'w50',g:'50',name:'Speedy',d:'Reach 50 WPM',f:S=>S.some(s=>s.wpm>=50)},
+ {id:'w70',g:'70',name:'Blazing',d:'Reach 70 WPM',f:S=>S.some(s=>s.wpm>=70)},
+ {id:'perfect',g:'100',name:'Flawless',d:'100% accuracy over 50+ characters',f:S=>S.some(s=>s.acc===100&&s.chars>=50)},
+ {id:'c100',g:'×5',name:'Combo master',d:'100 correct keys in a row',f:S=>S.some(s=>s.combo>=100)},
+ {id:'home',g:'asdf',name:'Home sweet home',d:'3 stars on lesson 4, the full home row',f:S=>S.some(s=>s.sig==='M3.2'&&s.acc>=96&&s.wpm>=25)},
+ {id:'review',g:'a–z',name:'Letter master',d:'Pass all three review rounds',f:S=>[0,1,2].every(k=>S.some(s=>s.sig==='MR.'+k&&s.pass))},
+ {id:'grad',g:'18',name:'Graduate',d:'Pass the last lesson at 90%+',f:S=>S.some(s=>s.sig==='M17.2'&&s.acc>=90)},
+ {id:'sym',g:'#&',name:'Symbol tamer',d:'95%+ on a round with symbols',f:S=>S.some(s=>s.acc>=95&&(s.keys||[]).filter(k=>SYM.includes(k.c)).reduce((a,k)=>a+k.n,0)>=15)},
+ {id:'d3',g:'3d',name:'Habit forming',d:'Practise 3 days in a row',f:()=>maxStreak()>=3},
+ {id:'d7',g:'7d',name:'Week warrior',d:'Practise 7 days in a row',f:()=>maxStreak()>=7},
+ {id:'m30',g:'30m',name:'Half an hour',d:'30 minutes practised in total',f:S=>S.reduce((a,s)=>a+s.dur,0)>=1800},
+ {id:'m120',g:'2h',name:'Dedicated',d:'2 hours practised in total',f:S=>S.reduce((a,s)=>a+s.dur,0)>=7200}
+];
+function maxStreak(){const ds=[...new Set(store.sessions.map(s=>dkey(s.t)))].map(k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getTime()}).sort((a,b)=>a-b);let best=0,run=0,prev=null;for(const t of ds){run=prev!==null&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t}return best}
+function earned(S){return BADGES.filter(b=>b.f(S)).map(b=>b.id)}
+
+/* ---------- statistics ---------- */
+function renderStats(){
+  const S=store.sessions;const has=S.length>0;
+  $('sEmpty').hidden=has;for(const id of ['charts','heatP'])$(id).hidden=!has;
+  document.querySelectorAll('#vS .nd').forEach(e=>e.hidden=!has);
+  if(!has){$('tiles').innerHTML='';$('sHead').textContent='Your progress';return}
+  const last=S.slice(-10),prev=S.slice(-20,-10);
+  const avg=(a,k)=>a.length?a.reduce((x,s)=>x+s[k],0)/a.length:0;
+  const aw=avg(last,'wpm'),pw=avg(prev,'wpm'),aa=avg(last,'acc'),pa=avg(prev,'acc');
+  const best=S.reduce((m,s)=>s.wpm>m.wpm?s:m,S[0]);
+  const mins=Math.round(S.reduce((a,s)=>a+s.dur,0)/60);
+  const ch=(a,b,u)=>prev.length?`<em class="${a>=b?'up':'dn'}">${a>=b?'▲':'▼'} ${Math.abs(a-b).toFixed(1)}${u} vs previous 10</em>`:'<em class="mut">Need 20 rounds to compare</em>';
+  $('sHead').textContent=prev.length?(aw>=pw?`You're ${(aw-pw).toFixed(1)} WPM faster than ten rounds ago`:`Speed dipped ${(pw-aw).toFixed(1)} WPM; accuracy first, it comes back`):`${S.length} round${S.length>1?'s':''} in, keep going`;
+  const L0=S[S.length-1],dW=L0.wpm-aw,dA=L0.acc-aa,dt=new Date(L0.t);
+  const dl=(d,u,vs)=>`<em class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}${u} <span>${vs}</span></em>`;
+  const cell=(v,unit,lv,delta,cls)=>`<div class="kc ${cls}"><b>${v}<small>${unit}</small></b><span class="lvl">${esc(lv)}</span>${delta}</div>`;
+  const T=(cls,arr)=>`<div class="trow">${arr.map(([v,l,c])=>`<div class="tile ${cls}"><span>${l}</span><b>${v}</b>${c}</div>`).join('')}</div>`;
+  $('tiles').innerHTML=`<div class="kgrid">
+    <div></div><div class="kgh spd">Speed</div><div class="kgh acc">Accuracy</div>
+    <div class="kgr"><b>Last round</b><span>${esc(dt.toLocaleDateString(undefined,{day:'numeric',month:'short'}))}, ${esc(dt.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}))}</span></div>
+    ${cell(L0.wpm,'WPM',band(SPD,L0.wpm).n,dl(dW,'','vs your average'),'spd')}${cell(L0.acc.toFixed(1),'%',band(ACC,L0.acc).n,dl(dA,' pts','vs your average'),'acc')}
+    <div class="kgr"><b>Your average</b><span>last ${last.length} rounds</span></div>
+    ${cell(Math.round(aw),'WPM',band(SPD,aw).n,prev.length?dl(aw-pw,'','vs previous 10'):'<em class="mut">Need 20 rounds to compare</em>','spd')}${cell(aa.toFixed(1),'%',band(ACC,aa).n,prev.length?dl(aa-pa,' pts','vs previous 10'):'<em class="mut">Need 20 rounds to compare</em>','acc')}
+  </div>`+T('sm',[
+    [best.wpm,'Best speed, WPM',`<em class="mut">${fmtDay(best.t)}</em>`],
+    [mins<60?mins+' min':(mins/60).toFixed(1)+' h','Time practised',`<em class="mut">${S.length} round${S.length>1?'s':''}</em>`],
+    [dayStreak(),'Day streak',`<em class="mut">Longest ${maxStreak()}</em>`],
+    ['Lv '+levelOf(totalXP()).l,'Level',`<em class="mut">${totalXP()} points</em>`]]);
+  drawCharts(true);
+  benchScale($('benchS'),'Speed',SPD,0,150,aw,Math.round(aw)+' WPM',project(S,'wpm',aw,SPD,' WPM'));
+  benchScale($('benchA'),'Accuracy',ACC,85,100,aa,aa.toFixed(1)+'%',project(S,'acc',aa,ACC,'%'));
+  // heatmap
+  const bk=aggByKey(S);const rates=Object.values(bk).filter(o=>o.n>=5).map(o=>o.e/o.n);const mx=Math.max(.05,Math.min(.25,Math.max(0,...rates)));
+  $('hMax').textContent=Math.round(mx*100)+'%+';
+  for(const el of $('hkb').querySelectorAll('.key:not(.misc)')){const o=bk[ALIAS[el.dataset.k]||el.dataset.k];el.classList.remove('nod','hot');el.style.removeProperty('--hk');
+    if(!o||o.n<1){if(!WIDE[el.dataset.k]||el.dataset.k==='Space'||el.dataset.k==='Enter')el.classList.add('nod');el.title='';continue}
+    const r=o.e/o.n,p=Math.min(1,r/mx);el.style.setProperty('--hk',`oklch(0.76 0.15 ${Math.round(145-120*p)})`);
+    el.title=`${ALIAS[el.dataset.k]||el.dataset.k}: ${(100*r).toFixed(1)}% missed, ${o.n} times typed`}
+  // weakest keys (per character)
+  const ak=Object.entries(aggKeys(S)).filter(([c,o])=>o.n>=5).map(([c,o])=>({c,n:o.n,r:o.e/o.n})).sort((a,b)=>b.r-a.r).slice(0,8);
+  const wm=Math.max(.05,...ak.map(o=>o.r));
+  $('weak').innerHTML=ak.length?ak.map(o=>{const f=fingerOf(o.c);return `<div class="bar"><span class="k">${esc(kname(o.c))} <small class="mut" style="font-family:Nunito">${f>=0?FNAME[f].replace(' finger','').toLowerCase():''}</small></span><span class="tr"><i style="width:${Math.max(2,100*o.r/wm)}%;background:${f>=0?fcol(f):'var(--acc)'}"></i></span><span class="v">${(100*o.r).toFixed(1)}%</span></div>`}).join('')+'<p class="mut" style="font-size:14px">Share of times the key was missed on the first try (keys typed at least 5 times). Switch on "Focus on my weak keys" to drill these.</p>':'<p class="mut">Play a little more to see your weakest keys.</p>';
+  $('fbars').innerHTML=fingerBars(aggByFinger(S))+'<p class="mut" style="font-size:14px">Share of first tries missed for keys each finger owns.</p>';
+  const got=new Set(earned(S));
+  $('badges').innerHTML=BADGES.map(b=>`<div class="badge${got.has(b.id)?'':' lock'}"><div class="md">${esc(b.g)}</div><b>${b.name}</b><span>${b.d}</span></div>`).join('');
+  $('hist').tBodies[0].innerHTML=S.slice(-30).reverse().map(s=>`<tr><td>${esc(new Date(s.t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(s.label||'')}</td><td class="n">${s.dur<60?s.dur+' s':s.dur/60+' min'}</td><td class="n">${s.wpm}</td><td class="n">${s.acc}%</td><td class="n">${s.score}</td></tr>`).join('');
+}
+const SPD=[{a:0,b:30,n:'Beginner'},{a:30,b:40,n:'Learning'},{a:40,b:60,n:'Average'},{a:60,b:80,n:'Fast'},{a:80,b:120,n:'Very fast'},{a:120,b:150,n:'Exceptional'}];
+const ACC=[{a:85,b:92,n:'Slow down'},{a:92,b:95,n:'Getting there'},{a:95,b:97,n:'Solid'},{a:97,b:99,n:'Touch typist'},{a:99,b:100,n:'Excellent'}];
+const band=(B,v)=>B.find(x=>v<x.b)||B[B.length-1];
+const fmtMin=m=>m<60?Math.max(5,Math.round(m/5)*5)+' min':m<600?(Math.round(m/60*2)/2).toString().replace('.5','½')+' h':Math.round(m/60)+' h';
+/* Learning-curve projection: fit value = a + b·ln(1 + practice minutes) on recent rounds, solve for the next band's lower edge. */
+function project(S,k,cur,B,u){
+  const nx=B.find(x=>x.a>cur);if(!nx)return `<div class="proj"><b>Top level reached.</b> Nothing above this one.</div>`;
+  const head=`Next: <b>${esc(nx.n)}</b> at ${nx.a}${u}`;
+  if(S.length<8)return `<div class="proj">${head}. <span class="mut">A projection appears after 8 rounds (${S.length} so far).</span></div>`;
+  let cum=0;const pts=S.map(s=>{cum+=s.dur/60;return [Math.log(1+cum),s[k]]}).slice(-40);
+  const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n;
+  let sxy=0,sxx=0;for(const [x,y] of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2}
+  const b=sxx?sxy/sxx:0,a=my-b*mx;
+  if(b<=0.05)return `<div class="proj">${head}. <span class="mut">No upward trend in your last ${n} rounds yet, so no projection. Steady practice usually turns this around.</span></div>`;
+  const need=Math.max(0,Math.exp((nx.a-a)/b)-1-cum);
+  const now=Date.now(),rec=S.filter(s=>now-s.t<14*864e5),days=new Set(rec.map(s=>dkey(s.t))).size;
+  const perDay=days?rec.reduce((t,s)=>t+s.dur,0)/60/days:0;
+  let when='';
+  if(need>6000)return `<div class="proj">${head}. <span class="mut">At your current trend that is more than 100 hours of practice away; it should come closer as your curve settles.</span></div>`;
+  if(need<10)return `<div class="proj">${head}. Projection: <b>very close</b>, likely within the next few rounds.</div>`;
+  if(perDay>=1){const d=Math.ceil(need/perDay);when=` That is about <b>${d} practice day${d>1?'s':''}</b> at your usual ${fmtMin(perDay)} a day.`}
+  return `<div class="proj">${head}. Projection: about <b>${fmtMin(need)}</b> more practice.${when} <span class="mut">Estimated from your trend over the last ${n} rounds.</span></div>`;
+}
+function benchScale(el,title,B,lo,hi,v,txt,proj){
+  const pc=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
+  const cur=band(B,v),unit=title=='Accuracy'?'%':'';
+  el.innerHTML=`<div class="bhead"><span>${title}</span><span class="you">Your level: <b>${esc(cur.n)}</b> · ${txt} <span style="font-weight:500;opacity:.75">(10-round avg)</span></span></div><div class="bscale"><div class="bands">${B.map((x,i)=>`<i class="${x===cur?'cur':''}" style="flex:${x.b-x.a} 1 0;opacity:${(.18+.82*i/(B.length-1)).toFixed(2)}" title="${esc(x.n)}: ${x.a} to ${x.b}"></i>`).join('')}</div>${[...B.map(x=>x.a),B[B.length-1].b].map((v,i,a)=>`<span class="bt${i?i==a.length-1?' e':'':' s'}" style="left:${pc(v)}%">${v}${unit}${i==a.length-1&&unit!='%'?'+':''}</span>`).join('')}${B.map(x=>`<span class="bl${x===cur?' cur':''}" style="left:${pc((x.a+x.b)/2)}%">${esc(x.n)}</span>`).join('')}<span class="mk" style="left:${pc(v)}%">You · ${txt}</span></div>${proj||''}`;
+}
+function drawCharts(anim){for(const c of [$('cW'),$('cA')])c.classList.toggle('anim',!!anim);
+  const S=store.sessions.slice(-60);
+  line($('cW'),$('tW'),S,'wpm',v=>v+' WPM','var(--f3)',SPD);
+  line($('cA'),$('tA'),S,'acc',v=>v+'%','var(--f2)',ACC);
+}
+function line(svg,tip,S,k,fmt,col,B){
+  const W=svg.clientWidth||600,H=210,pl=36,pr=10,pt=10,pb=26;
+  if(!S.length){svg.innerHTML='';return}
+  const vals=S.map(s=>s[k]);let lo=Math.min(...vals),hi=Math.max(...vals);
+  if(k==='acc'){lo=Math.max(0,100-8*Math.ceil((100-Math.min(lo,99))/8));hi=100}else{lo=0;hi=Math.max(20,Math.ceil(hi*1.1/20)*20)}
+  const x=i=>pl+(S.length<2?(W-pl-pr)/2:i*(W-pl-pr)/(S.length-1)),y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo||1));
+  let g='';if(B)B.forEach((bd,i)=>{const a=Math.max(lo,bd.a),b2=Math.min(hi,bd.b);if(b2<=a)return;const y1=y(b2),y2=y(a);g+=`<rect x="${pl}" y="${y1}" width="${W-pl-pr}" height="${y2-y1}" fill="var(--ink)" opacity="${i%2?.06:.025}"/>`;if(y2-y1>=13)g+=`<text class="ax bn" x="${W-pr-6}" y="${(y1+y2)/2+4}" text-anchor="end">${esc(bd.n)}</text>`});
+  for(let j=0;j<=4;j++){const v=lo+(hi-lo)*j/4,yy=y(v);g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/><text class="ax" x="${pl-6}" y="${yy+4}" text-anchor="end">${Math.round(v)}</text>`}
+  g+=`<text class="ax" x="${pl}" y="${H-6}">${fmtDay(S[0].t)}</text><text class="ax" x="${W-pr}" y="${H-6}" text-anchor="end">${fmtDay(S[S.length-1].t)}</text>`;
+  const dl=vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  if(S.length>1)g+=`<path class="area" fill="${col}" d="${dl}L${x(S.length-1)} ${H-pb}L${x(0)} ${H-pb}Z"/>`;
+  g+=`<path class="ln" stroke="${col}" d="${dl}"/>`;
+  const l10=vals.slice(-10),a10=l10.reduce((a,b)=>a+b,0)/l10.length;
+  if(S.length>=3)g+=`<path class="avg" d="M${x(Math.max(0,S.length-10))} ${y(a10)}H${x(S.length-1)}"/>`;
+  const li=S.length-1;g+=`<circle cx="${x(li)}" cy="${y(vals[li])}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`;
+  g+=`<line id="${svg.id}h" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".4" visibility="hidden"/><circle id="${svg.id}d" r="5" fill="${col}" stroke="var(--card)" stroke-width="2" visibility="hidden"/>`;
+  g+=`<rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;const ln=svg.querySelector('.ln');try{svg.style.setProperty('--len',Math.ceil(ln.getTotalLength()))}catch(e){}
+  const hl=svg.querySelector('#'+svg.id+'h'),dt=svg.querySelector('#'+svg.id+'d');
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(S.length-1,Math.round(S.length<2?0:(px-pl)/((W-pl-pr)/(S.length-1)))));
+    hl.setAttribute('x1',x(i));hl.setAttribute('x2',x(i));hl.setAttribute('visibility','visible');dt.setAttribute('cx',x(i));dt.setAttribute('cy',y(vals[i]));dt.setAttribute('visibility','visible');
+    tip.textContent=`${fmtDay(S[i].t)} · ${fmt(vals[i])} · ${S[i].label||''}`;tip.style.display='block';
+    const pr2=svg.parentElement.getBoundingClientRect();let lx=r.left-pr2.left+x(i)*r.width/W+12;if(lx+tip.offsetWidth>pr2.width-8)lx=lx-tip.offsetWidth-24;tip.style.left=Math.max(4,lx)+'px';tip.style.top=(r.top-pr2.top+y(vals[i])*r.height/H-40)+'px'};
+  svg.onpointerleave=()=>{hl.setAttribute('visibility','hidden');dt.setAttribute('visibility','hidden');tip.style.display='none'};
+}
+/* Re-wrap untouched text when the practice box changes width (e.g. text built while the practice view was hidden). */
+function lineLen(){const m=document.createElement('span');m.textContent='MMMMMMMMMM';track.appendChild(m);const cw=m.offsetWidth/10||14;m.remove();return Math.max(14,Math.min(60,Math.floor(tbox.clientWidth/cw)-2))}
+new ResizeObserver(()=>{if(!tbox.clientWidth||!R||R.st!=='idle'||P.enter===false)return;if(lineLen()!==G.L)newText()}).observe(tbox);
+let roW=0;const ro=new ResizeObserver(()=>{const w=$('charts').clientWidth;if(w===roW)return;const first=!roW;roW=w;if(!first&&view==='stats'&&store.sessions.length)drawCharts()});ro.observe($('charts'));
+$('resetBtn').onclick=()=>{$('resetAsk').hidden=false;$('resetBtn').hidden=true};
+$('resetNo').onclick=()=>{$('resetAsk').hidden=true;$('resetBtn').hidden=false};
+$('resetYes').onclick=async()=>{const old=store.sessions;store.sessions=[];saveLocal();$('resetAsk').hidden=true;$('resetBtn').hidden=false;refreshHeader();applyPrefsUI();renderStats();
+  if(cloud)for(const s of old){try{await sessDoc(s.id).delete()}catch(e){}}};
+
+/* ---------- routing ---------- */
+function route(){
+  view=location.hash==='#stats'?'stats':'practice';
+  $('vP').hidden=view!=='practice';$('vS').hidden=view!=='stats';
+  $('navP').toggleAttribute('aria-current',view==='practice');$('navS').toggleAttribute('aria-current',view==='stats');
+  if(view==='practice'){$('navP').setAttribute('aria-current','page');if(R&&R.st==='run'){}markCur&&R&&markCur();focusType()}
+  else{$('navS').setAttribute('aria-current','page');if(R&&R.st==='run'){clearInterval(timer);newText()}renderStats()}
+}
+window.addEventListener('hashchange',route);
+applyPrefsUI();refreshHeader();newText();route();
+}
+</script>
+</body>
+</html>
