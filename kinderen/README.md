@@ -31,3 +31,4 @@ Vanaf 7 jaar gaan nieuwe letters pas open als de vorige erin zitten: van de laat
 - **Herhaallevel**: een korte test. Bij 90% goed is het klaar; wie de letters al heel goed kent, mag de test overslaan.
 - **Niveau** staat los van leeftijd en is te kiezen op de kaart en op de ouderpagina. Bekende letters blijven bekend.
 - **Groeibladen** (vanaf 7 jaar): het kind wordt vergeleken met zijn eigen eerdere rondes. Een nieuwe letter of een verbetering geeft een blad aan de plant, een verbetering ook een extra ster.
+- **Letteroverzicht** op de kaart: een klein toetsenbord waarop bekende letters oplichten, met de telling "14 van de 26". De letters van het huidige level hebben een streepjesrand. Bij *Letters zoeken* lichten gevonden letters op, zonder telling.
