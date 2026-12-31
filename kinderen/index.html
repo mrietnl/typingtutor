@@ -89,7 +89,7 @@ input[type=text],textarea,select{border:3px solid #cfdcd8;border-radius:14px;bac
 .emo{font-size:clamp(80px,17vh,140px);line-height:1.15}.many{font-size:clamp(34px,6vh,54px);max-width:8em;text-align:center;line-height:1.3}
 .wd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .wd span{background:var(--paper);border-radius:14px;min-width:62px;padding:4px 10px;font:700 clamp(36px,7vw,56px)/1.25 var(--read);text-align:center;border:5px solid transparent}
-.wd .now{border-color:var(--sun)}.wd .ok{background:#bdeed8;color:#07543e}
+.wd .now{border-color:var(--c,var(--sun))}.wd .ok{background:#bdeed8;color:#07543e}
 #lines{background:var(--paper);border-radius:22px;padding:16px clamp(16px,3vw,34px);width:min(1000px,100%);font-size:clamp(23px,3.3vw,36px);line-height:1.5;min-height:2.6em}
 #lines p{white-space:pre-wrap;letter-spacing:.05em}#lines p+p{color:var(--mut);opacity:.75}
 #lines .ok{color:var(--ok)}#lines .er{color:var(--coral);text-decoration:underline}
@@ -100,14 +100,21 @@ input[type=text],textarea,select{border:3px solid #cfdcd8;border-radius:14px;bac
 .shake{animation:sh .25s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .pop{animation:pp .3s}@keyframes pp{50%{transform:scale(1.13)}}
 #kbw{display:grid;grid-template-columns:150px minmax(0,820px) 150px;justify-content:center;align-items:end;gap:14px;padding:4px 16px 16px}
-#kbw .hd{width:150px}#kbw.nohands{grid-template-columns:minmax(0,860px)}#kbw.nohands .hd{display:none}
-#cap{text-align:center;color:#fff;font:700 18px/1.3 var(--disp);min-height:26px;padding:0 16px 6px}
+#kbw .hd{width:100%}#kbw.nohands{grid-template-columns:minmax(0,860px)}#kbw.nohands .hd{display:none}
+#cap{text-align:center;color:#fff;font:700 18px/1.3 var(--disp);min-height:46px;padding:0 16px 6px}
+.wv{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border:4px solid var(--c);border-radius:99px;padding:3px 16px 3px 5px;font:700 19px/1.2 var(--disp);margin:0 4px}
+.wv kbd{background:var(--c);border-radius:99px;min-width:32px;padding:3px 8px;text-align:center;font:inherit}
+.wie{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.wie .wv{font-size:16px;border-width:3px;margin:0}
+.vk{background:color-mix(in srgb,var(--c) 38%,#fff);border-radius:7px;padding:0 6px;white-space:nowrap}
+.hd g{transition:transform .15s}.hd g.aan,.twohands g.aan{transform:translateY(-9px)}.hd text,.twohands text{font:700 17px var(--disp);fill:#fff;text-anchor:middle}g.aan text{fill:var(--ink)}
+.twee rect[data-f]{fill:var(--h);opacity:1}.twee g text{display:none}.twee div{transition:opacity .2s}.twohands.twee div{width:clamp(80px,17vh,140px)}.twee .uit{opacity:.25}
+@media(min-width:1240px){#kbw:not(.nohands){grid-template-columns:200px minmax(0,820px) 200px}}
 #kb{background:var(--kb);border-radius:18px;padding:9px;display:grid;gap:5px}
 #kb .r{display:flex;gap:5px}
 #kb button{flex:1 1 0;border:0;border-radius:9px;height:clamp(34px,5.6vh,52px);padding:0;font:700 clamp(15px,2.2vw,22px)/1 var(--disp);background:color-mix(in srgb,var(--c) 30%,#fff);color:var(--ink);border-bottom:4px solid var(--c);position:relative}
 #kb button small{position:absolute;top:3px;right:5px;font-size:13px}
 #kb button.dim{opacity:.34}
-#kb button.hit{background:var(--sun);border-color:#c98f00;opacity:1;box-shadow:0 0 0 4px #fff;z-index:1}
+#kb button.hit{background:var(--c);border-color:#0b2b3a66;transform:scale(1.07);opacity:1;box-shadow:0 0 0 4px #fff;z-index:1}
 #kb button.bad{background:#ffd0c5}
 #kb .home::after{content:"";position:absolute;bottom:4px;left:35%;right:35%;height:3px;border-radius:3px;background:var(--ink)}
 #hid{position:absolute;opacity:0;width:1px;height:1px;min-height:0;border:0;padding:0;top:40%;left:50%;font-size:16px}
@@ -127,7 +134,11 @@ input[type=text],textarea,select{border:3px solid #cfdcd8;border-radius:14px;bac
 .how div>svg{width:84px;height:62px}.how .st svg{width:30px;height:30px}
 .same{font:700 clamp(54px,10vh,90px)/1.1 var(--read);color:#fff}
 #kb.les-kb button{transition:opacity .3s}#kb button.off{opacity:0;pointer-events:none}
-.wait3{width:200px;height:16px;border-radius:9px;background:#ffffff38;overflow:hidden}.wait3 i{display:block;height:100%;background:var(--sun);animation:w3 3s linear both;transform-origin:left}@keyframes w3{from{transform:scaleX(0)}}
+.wait3{width:200px;height:16px;border-radius:9px;background:#ffffff38;overflow:hidden}.wait3 i{display:block;height:100%;background:var(--sun);animation:w3 3s linear both;transform-origin:left}@keyframes w3{from{transform:scaleX(0)}}.nagel{display:none}.kaal .nagel{display:inline}.kaal g text{display:none}
+#play.donker{background:#04070d}#play.donker #deco{visibility:hidden}#play.donker .okto svg{filter:brightness(.4)}#play.donker #kb{background:#0a1018}#play .okto svg{transition:filter .4s}
+.stand svg{width:min(330px,80vw);height:auto;display:block}
+.bals{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px 14px;width:100%}.bal{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:8px;align-items:center}.bal b{font:800 20px/1.2 var(--disp);background:color-mix(in srgb,var(--c) 38%,#fff);border-radius:8px;text-align:center}.bal i{height:14px;border-radius:9px;background:#0b2b3a1f;overflow:hidden}.bal u{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .8s}.bal em{font-style:normal;font-weight:700;color:var(--ok)}
+#kb.plat button{background:#e9eef0;border-color:#a9b8be}#kb.plat button.gev,#kb button.gev{background:var(--c);border-color:#0b2b3a66;opacity:1;transform:scale(1.07);box-shadow:0 0 0 4px #fff;z-index:1}#kb.plat .home::after{display:none}#kb .streep::after{content:"";position:absolute;bottom:4px;left:32%;right:32%;height:4px;border-radius:3px;background:var(--ink)}
 .les-kb.wijs button.hit::before{content:"👇";position:absolute;left:0;right:0;top:-38px;font-size:36px;line-height:1;text-align:center;animation:bob .7s ease-in-out infinite alternate;pointer-events:none}@keyframes bob{to{transform:translateY(-9px)}}
 .hop{animation:hop .45s}@keyframes hop{40%{transform:translateY(-22px) rotate(-4deg)}}
 /* thema's */
@@ -153,6 +164,8 @@ body.wereld #path .nd .o{background:color-mix(in srgb,var(--m3) 62%,#fff)}body.w
 #res .card{width:min(520px,100%);text-align:center;display:grid;gap:13px;justify-items:center}
 #res .cre svg{width:210px;height:164px}#res .st svg{width:62px;height:62px}
 .nums{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}.nums b{display:block;font:800 36px/1 var(--disp)}
+.groei{display:flex;align-items:center;gap:12px;background:#e6f6e4;border-radius:16px;padding:8px 16px 8px 8px;text-align:left}.groei>div{display:grid;gap:3px}.groei>div>b{font:800 21px/1.2 var(--disp)}.plant{width:62px;height:80px;flex:none}
+.pl{display:flex;align-items:center;gap:10px}.al{font:700 14px/1.2 var(--disp);background:#e6f6e4;color:var(--ink);border-radius:10px;padding:3px 9px}
 .fact{background:#e2f6f4;border-radius:16px;padding:10px 16px}
 /* ouders */
 #par{background:var(--paper);min-height:calc(100% - 64px);padding:26px max(16px,5vw) 60px}
@@ -164,8 +177,9 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;p
 .keys{display:flex;flex-wrap:wrap;gap:8px}.keys span{background:#ffe3a0;border-radius:12px;padding:6px 14px;font-size:20px;font-weight:700}
 .ck{display:flex;gap:12px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;accent-color:var(--sea);flex:none}
 @media(max-width:1240px){#deco{display:none}}
-@media(max-width:860px){#map{grid-template-columns:minmax(0,1fr)}#lv{position:static}#kbw{grid-template-columns:minmax(0,820px)}#kbw .hd{display:none}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.duo{grid-template-columns:minmax(0,1fr)}.ages{grid-template-columns:minmax(0,1fr)}#kb{padding:6px}#kb,#kb .r{gap:3px}#kbw{padding-inline:8px}.les{gap:14px}.okto{width:96px}.how{gap:6px}.how div{padding:8px 6px;font-size:14px}.how div>svg{width:60px}.how .st svg{width:22px;height:22px}.slots{gap:8px}.slots i{width:48px;height:48px}.wd span{min-width:40px}.nd{width:118px}.nd .o{width:94px;height:94px}.nd .o svg{width:70px}#prog{margin:0 24px}.boat{width:66px}}
+@media(max-width:860px){#map{grid-template-columns:minmax(0,1fr)}#lv{position:static}#kbw:not(.nohands){grid-template-columns:repeat(2,minmax(0,410px));gap:6px 14px}#kbw #kb{order:3;grid-column:1/-1}#kbw .hd{width:104px}#kbw #hL{justify-self:end}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px) and (max-height:620px){#kbw .hd{display:none}}
+@media(max-width:620px){.wv{font-size:16px}.wie .wv{font-size:14px}.vk{white-space:normal}.duo{grid-template-columns:minmax(0,1fr)}.ages{grid-template-columns:minmax(0,1fr)}#kb{padding:6px}#kb,#kb .r{gap:3px}#kbw{padding-inline:8px}.les{gap:14px}.okto{width:96px}.how{gap:6px}.how div{padding:8px 6px;font-size:14px}.how div>svg{width:60px}.how .st svg{width:22px;height:22px}.slots{gap:8px}.slots i{width:48px;height:48px}.wd span{min-width:40px}.nd{width:118px}.nd .o{width:94px;height:94px}.nd .o svg{width:70px}#prog{margin:0 24px}.boat{width:66px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -174,6 +188,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;p
 <button class="sm" id="snd" aria-pressed="true">Geluid aan</button>
 <button class="sm" id="own" hidden>Eigen woorden</button>
 <button class="sm" id="les" hidden>Uitleg</button>
+<button class="sm" id="nvB" hidden>Niveau</button>
 <button class="sm" id="thB" hidden>Thema</button>
 <button class="sm" id="who">Wissel van speler</button>
 <button class="sm" id="toPar">Voor ouders</button></header>
@@ -186,7 +201,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;p
     <div class="duo"><label class="fl" for="nm">Hoe heet je?<input type="text" id="nm" maxlength="20" autocomplete="off" placeholder="Je voornaam"></label>
     <div class="fl"><span>Kies je kleur</span><div class="row cols" id="cols"></div></div></div>
     <div class="fl"><span>Hoe oud ben je?</span><div class="ages" id="ages"></div></div>
-    <div class="fl"><span>Kies je thema</span><div class="ths" id="ths"></div><div><button type="button" class="sm" id="thA">Alle thema's bekijken</button></div></div>
+    <div class="fl"><span>Kies je thema</span><div class="ths" id="ths"></div></div>
     <div class="row"><button class="big" id="go">Duiken maar!</button><button type="button" class="sm" id="back" hidden>Terug</button></div>
   </form>
 </main>
@@ -254,6 +269,8 @@ c:[['Thuisrij','asdfjkl'],['e i r u','eiru'],['t n g h','tngh'],['o w y','owy'],
  {n:'Cijfers',add:'1234567890',parts:[['Leren: 1 tot 0','drill'],['Zinnen met cijfers','nums'],['Bubbels','bubble','nums']]},
  {n:'Op tempo',pace:1,parts:[['15 woorden per minuut','story',15],['20 woorden per minuut','story',20],['25 woorden per minuut','story',25],['30 woorden per minuut','story',30]]}])
 };
+/* id blijft het oude nummer, zodat bewaarde sterren blijven kloppen; een herhaallevel heet h2, h5, ... */
+for(const [a,na] of [['a',[]],['b',[2,5,8,11]],['c',[2,4,6]]])LEVELS[a]=LEVELS[a].flatMap((l,i)=>{l.id=String(i);return na.includes(i)?[l,{n:'Herhaling',id:'h'+i,rev:1,parts:[['Korte test','review'],[P3[2],'bubble']]}]:[l]});
 
 /* ---------- Woorden ---------- */
 const PICS='kat🐱 hond🐶 vis🐟 maan🌙 zon☀️ ster⭐ boom🌳 roos🌹 kip🐔 koe🐮 uil🦉 aap🐵 beer🐻 leeuw🦁 muis🐭 eend🦆 slak🐌 bij🐝 spin🕷️ appel🍎 peer🍐 banaan🍌 kers🍒 kaas🧀 ei🥚 brood🍞 taart🎂 ijs🍦 pizza🍕 auto🚗 bus🚌 trein🚂 fiets🚲 boot⛵ bal⚽ sok🧦 jas🧥 pet🧢 schoen👟 hoed🎩 huis🏠 bed🛏️ stoel🪑 deur🚪 boek📖 pen🖊️ bel🔔 cactus🌵 clown🤡 cadeau🎁 foto📷 vuur🔥 wolk☁️ regen🌧️ paard🐴 varken🐷 schaap🐑 robot🤖 raket🚀 hart❤️ tent⛺ tand🦷 neus👃 oor👂 oog👁️ hand✋ voet🦶 druif🍇 wortel🥕 jojo🪀 walvis🐳 haai🦈 krab🦀 schelp🐚 dolfijn🐬 egel🦔 vos🦊 zebra🦓 giraf🦒 panda🐼 konijn🐰 taxi🚕 baby👶 drum🥁 gitaar🎸 kikker🐸 tijger🐯 sneeuw❄️ berg⛰️ quiz❓ boxer🥊'
@@ -844,12 +861,17 @@ function push(k){
   cloud.doc(cloud.base+'/'+k.id).set(JSON.parse(JSON.stringify(k))).then(()=>{sync='account'},()=>{sync='fout'}).then(()=>{q.busy=false;if(q.again){q.again=false;push(k)}});
 }
 function save(k){k.at=Date.now();local();push(k)}
+/* k.age is het niveau: welke route het kind speelt. k.oud is de leeftijd, als die daarvan afwijkt. */
+const leeft=k=>['a','b','c'].includes(k.oud)?k.oud:k.age;
+const NIV={a:['Letters zoeken','Met een vinger letters, woordjes en cijfers vinden.'],b:['Tien vingers','Alle letters leren met tien vingers.'],c:['Blind typen','Ook hoofdletters, leestekens, verhalen, cijfers en tempo.']};
 const lesOf=k=>typeof k.les==='string'?k.les:'';   // leeftijden waarvoor de uitleg al is gezien
 function merge(a,b){ // zelfde kind op twee apparaten
   if(a.gone||b.gone)return{id:a.id,gone:true,at:Math.max(a.at||0,b.at||0)};
   const n=(b.at||0)>(a.at||0)?b:a,r=Math.max(a.reset||0,b.reset||0),o={...n,reset:r,stars:{}};
   for(const x of [a,b])if((x.reset||0)===r)for(const [p,s] of Object.entries(x.stars||{}))o.stars[p]=Math.max(o.stars[p]||0,s);
   const m=new Map();for(const s of [...(a.ses||[]),...(b.ses||[])])if(s.t>r)m.set(s.id,s);
+  overzetten(o);{const v=[a,b].filter(x=>(x.reset||0)===r&&typeof x.vast==='string').map(x=>x.vast).join('')+(typeof n.vast==='string'&&(n.reset||0)<r?'':o.vast);o.vast=[...new Set(v)].join('')}
+  if((n.reset||0)<r)o.let={};
   const le=lesOf(a)+lesOf(b);if(le)o.les=[...new Set(le)].join('');
   o.ses=[...m.values()].sort((x,y)=>x.t-y.t).slice(-300);return o;
 }
@@ -923,12 +945,22 @@ function drawKb(){
   $('kbw').classList.toggle('nohands',a);
   if(!a){$('hL').innerHTML=hand(0);$('hR').innerHTML=hand(1)}
 }
-function hand(r){
-  const F=[[6,46,42],[34,22,64],[62,12,74],[90,24,62]];
-  const bar=(x,y,h,i)=>`<rect data-f="${i}" x="${x}" y="${y}" width="24" height="${h}" rx="12" fill="var(--f${Math.min(i,9-i)})" opacity=".45"/>`;
-  return `<svg viewBox="0 0 150 160" style="width:100%;display:block${r?';transform:scaleX(-1)':''}" aria-hidden="true"><path d="M8 84q0-8 8-8h90q8 0 8 8v26q0 38-38 38H46Q8 148 8 110z" fill="#f7e7cf" opacity=".28"/>${F.map(([x,y,h],i)=>bar(x,y,h,r?9-i:i)).join('')}<rect data-f="${r?5:4}" x="108" y="88" width="24" height="56" rx="12" transform="rotate(38 120 116)" fill="var(--f4)" opacity=".45"/></svg>`;
+/* vingernamen: linkerwijsvinger, rechterpink, ... */
+const vinger=f=>(f<5?'linker':'rechter')+FN[f];
+const vkl=f=>`--c:var(--f${Math.min(f,9-f)})`;
+const V=f=>`<b class="vk" style="${vkl(f)}">${vinger(f)}</b>`;
+const pil=(k,f,t)=>`<span class="wv" style="${vkl(f)}"><kbd>${esc(k)}</kbd>${t||vinger(f)}</span>`;
+const THUIS=['A','S','D','F','','','J','K','L',';'];
+function hand(r){ // elke vinger draagt de letter waar hij rust, of de letter die hij nu typt
+  const F=[[6,46,42],[34,22,64],[62,12,74],[90,24,62]],tx=(x,y,t,q='')=>`<text ${q} x="${r?-x:x}" y="${y}" ${r?'transform="scale(-1 1)"':''}>${t}</text>`;
+  const bar=([x,y,h],i)=>`<g data-g="${i}"><rect data-f="${i}" x="${x}" y="${y}" width="24" height="${h}" rx="12" fill="var(--f${Math.min(i,9-i)})" opacity=".45"/><rect class="nagel" x="${x+5}" y="${y+4}" width="14" height="14" rx="6" fill="#fff" opacity=".75"/>${tx(x+12,y+20,THUIS[i],`data-t="${i}"`)}</g>`;
+  return `<svg viewBox="0 0 150 160" style="width:100%;display:block${r?';transform:scaleX(-1)':''}" aria-hidden="true">${F.map((a,i)=>bar(a,r?9-i:i)).join('')}<path d="M8 84q0-8 8-8h90q8 0 8 8v26q0 38-38 38H46Q8 148 8 110z" fill="#7d9aa6"/><rect data-f="${r?5:4}" x="108" y="88" width="24" height="56" rx="12" transform="rotate(38 120 116)" fill="var(--f4)" opacity=".45"/><rect class="nagel" x="113" y="92" width="14" height="14" rx="6" transform="rotate(38 120 116)" fill="#fff" opacity=".75"/>${tx(58,118,r?'rechts':'links')}</svg>`;
 }
-const fingers=s=>{for(const e of document.querySelectorAll('[data-f]')){const on=s.includes(+e.dataset.f);e.setAttribute('opacity',on?1:.35);e.setAttribute('stroke',on?'#fff':'none');e.setAttribute('stroke-width',5)}};
+const fingers=(s,L={})=>{
+  for(const e of document.querySelectorAll('[data-f]')){const on=s.includes(+e.dataset.f);e.setAttribute('opacity',on?1:.35);e.setAttribute('stroke',on?'#fff':'none');e.setAttribute('stroke-width',4)}
+  for(const e of document.querySelectorAll('[data-g]'))e.classList.toggle('aan',s.includes(+e.dataset.g));
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=L[e.dataset.t]||THUIS[e.dataset.t];
+};
 let hintT=null;
 function hint(c){ // wijst de volgende toets aan
   clearTimeout(hintT);for(const k in KE)KE[k].classList.remove('hit');
@@ -941,10 +973,10 @@ function hint(c){ // wijst de volgende toets aan
   }
   if(!m){$('cap').textContent='';fingers([]);return}
   const f=FI[m.k],on=[m.k],fs=c===' '?[4,5]:[f];
-  let txt=c===' '?'Duim op de spatiebalk':(f<5?'Linkerhand: ':'Rechterhand: ')+FN[f];
-  if(m.s){const s=f<5?'ShiftR':'ShiftL';on.push(s);fs.push(FI[s]);txt+=', en houd Shift vast met je '+(f<5?'rechterpink':'linkerpink')}
+  const L={[f]:c.toUpperCase()};let txt=c===' '?pil('spatie',4,'met je duim'):pil(c,f);
+  if(m.s){const s=f<5?'ShiftR':'ShiftL',p=FI[s];on.push(s);fs.push(p);L[p]='⇧';txt=pil('Shift',p,vinger(p)+' houdt vast')+pil(c,f)}
   for(const k of on)if(KE[k])KE[k].classList.add('hit');
-  fingers(fs);$('cap').textContent=txt;
+  fingers(fs,L);$('cap').innerHTML=txt;
 }
 $('kb').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const k=b.dataset.k;
   if(k.length>1){tapShift=!tapShift;return}
@@ -954,11 +986,11 @@ let tapShift=false;
 /* ---------- Opgaven maken ---------- */
 const lvls=()=>LEVELS[K.age];
 const learned=i=>new Set(lvls().slice(0,i+1).map(l=>l.add||'').join(''));
-const needDigits=()=>{const l=lvls()[R?R.lv:0];return !!(l&&/[1!]/.test(l.add||''))||!!(R&&R.own&&/[0-9]/.test(R.own))};
+const needDigits=()=>{const l=lvls()[R?R.lv:0];return !!(l&&/[1!]/.test(l.add||''))||!!(R&&R.text&&/[0-9!@#$%^&*()]/.test(R.text))||!!(R&&R.own&&/[0-9]/.test(R.own))};
 const weak=()=>{const m={};for(const s of (K.ses||[]).slice(-12))for(const [c,n] of Object.entries(s.err||{}))m[c]=(m[c]||0)+n;return m};
-function wordPool(i){const S=learned(i),lang=K.age==='c'&&i>=6;return [...new Set([...thema.words,...WORDS,...(lang?thema.long.concat(LONG):[])])].filter(w=>[...w].every(c=>S.has(c)))}
-function pickWords(i,n){
-  const N=new Set(lvls()[i].add||''),pool=wordPool(i),bad=weak(),out=[];
+function wordPool(i){const S=learned(i),lang=K.age==='c'&&S.has('q');return [...new Set([...thema.words,...WORDS,...(lang?thema.long.concat(LONG):[])])].filter(w=>[...w].every(c=>S.has(c)))}
+function pickWords(i,n,doel){
+  const N=new Set(doel||lvls()[i].add||learned(i)),pool=wordPool(i),bad=weak(),out=[];
   const fresh=pool.filter(w=>[...w].some(c=>N.has(c)));
   if(pool.length<6){const L=[...learned(i)],nw=[...N];while(out.length<n){let w=rnd(nw);const k=1+Math.floor(Math.random()*2);for(let j=0;j<k;j++)w+=rnd(L);out.push(rnd([w,[...w].reverse().join('')]))}return out}
   const eigen=new Set([...thema.words,...thema.long]),score=w=>(eigen.has(w)?3:1)+[...w].reduce((a,c)=>a+Math.min(3,bad[c]||0),0)/w.length;
@@ -966,8 +998,8 @@ function pickWords(i,n){
   while(out.length<n){const P=fresh.length&&Math.random()<.7?fresh:pool;let w=draw(P),t=0;while(out.slice(-4).includes(w)&&t++<12)w=draw(P);out.push(w)}
   return out;
 }
-function drill(i,n){
-  const l=lvls()[i],N=l.shift?shuf(l.add).slice(0,8):[...l.add],out=[];
+function drill(i,n,doel){
+  const l=lvls()[i],N=doel&&!l.shift?[...doel]:l.shift?shuf(l.add).slice(0,8):[...l.add],out=[];
   const homeKeys=N.every(c=>'asdfjkl'.includes(c));
   while(out.join(' ').length<n)for(const c of shuf(N)){
     if(homeKeys){const o=rnd(N.filter(x=>x!==c).concat(i?[...learned(i)].filter(x=>x!==c):[]).concat(N.length>1?[]:['f']));out.push(rnd([c+c+c,c+o+c,c+o,o+c+c]))}
@@ -986,8 +1018,8 @@ const firstName=()=>{const n=plain(K.name||'').toLowerCase().replace(/[^a-z ]/g,
 /* ---------- Een ronde ---------- */
 let K=null,R=null,view='start',sel=0;
 function startPart(lv,pt,own){
-  const l=own?null:lvls()[lv],p=own?['Eigen woorden','own']:l.parts[pt],kind=p[1],b=K.age==='b';
-  R={lv,pt,own,kind,p,ok:0,bad:0,err:{},hit:{},ms:0,last:0,pos:0,i:0,wrong:false,done:false};
+  const l=own?null:lvls()[lv],p=own?['Eigen woorden','own']:pt<0?['Extra oefenen','extra']:l.parts[pt],kind=p[1],b=K.age==='b';
+  R={lv,pt,own,kind,p,ok:0,bad:0,err:{},hit:{},ms:0,last:0,pos:0,i:0,wrong:false,done:false,eerst:!own&&doneLv(lv)};
   let tip='';
   if(kind==='hunt'){
     const nm=firstName();let L=l.name?[...(nm||'mamapapa')]:[...l.add];
@@ -1004,8 +1036,15 @@ function startPart(lv,pt,own){
     const n=b?12:16;R.items=(p[2]==='names'?shuf(NAMES):p[2]==='marks'?shuf(isZee()?MARKS:MARKS.filter(w=>w!=='Duik!')):p[2]==='nums'?shuf(NUMW):pickWords(lv,n)).slice(0,n);
     tip=thema.pop[1];
   }else{
-    const len=b?90:150;let t='';
-    if(kind==='drill'){t=drill(lv,b?70:110);tip=b&&!lv?'Leg je wijsvingers op F en J. Voel je de streepjes?':'Leg je vingers op de thuisrij en ga na elke letter weer terug.'}
+    const len=kind==='review'?b?60:100:b?90:150;let t='';
+    if(kind==='drill'){t=drill(lv,b?70:110);tip=b&&!lv?'Leg je wijsvingers op F en J. Voel je de streepjes?':'Leg je vingers op de thuisrij en ga na elke letter weer terug.';if(!l.shift&&l.add.length<=7)R.wie=[...l.add]}
+    else if(kind==='review'){const w=pickWords(lv,60);while(w.join(' ').length>len+10)w.pop();t=w.join(' ');tip='Korte test: alle letters die je al kent. Bij 90% goed ben je klaar.'}
+    else if(kind==='extra'){ // korte ronde met alleen de letters die er nog niet in zitten, om en om losse letters en woorden
+      const D=mist(l),doel=D.length?D:letters(l);K.xn=(+K.xn||0)+1;
+      if(l.shift||K.xn%2||doel.some(c=>!/[a-z]/.test(c)))t=drill(lv,60,doel);
+      else{const w=pickWords(lv,30,doel);while(w.join(' ').length>50)w.pop();t=drill(lv,20,doel)+' '+w.join(' ')}
+      tip='Even extra oefenen. Vul het balkje!';if(!l.shift&&doel.length<=7)R.wie=doel;
+    }
     else if(kind==='words'){const w=pickWords(lv,40);while(w.join(' ').length>len)w.pop();t=w.join(' ');tip='Kijk naar het scherm, niet naar je vingers.'}
     else if(kind==='names'){t=shuf(NAMES).slice(0,20).join(' ');tip='Shift doe je met je andere hand.'}
     else if(kind==='phrase'){t=fresh(thema.phr,'p')(4).join('\n');tip='Rustig aan. Goed is belangrijker dan snel.'}
@@ -1023,11 +1062,13 @@ function startPart(lv,pt,own){
   focusIn();
 }
 function kbUI(){
+  if(R&&R.kind==='proef'){$('kb').classList.remove('plat','les-kb','wijs');$('play').classList.remove('donker');$('stop').textContent='Stoppen';$('kbT').hidden=$('kbw').hidden=$('cap').hidden=true;return}
+  if(!(R&&R.kind==='les'))$('kb').classList.remove('plat'),$('play').classList.remove('donker');
   const L=!!(R&&R.kind==='les');$('stop').textContent=L?'Uitleg overslaan':'Stoppen';$('kb').classList.toggle('les-kb',L);$('kb').classList.toggle('wijs',L&&K.age==='a');
-  if(L){$('kbT').hidden=!R.i;$('kbT').textContent='Vorige';$('kbw').hidden=$('cap').hidden=R.steps[R.i].keys==null;return}
+  if(L){$('kbT').hidden=!R.i&&K.age==='a';$('kbT').textContent=R.i?'Vorige':'Ik kan al typen';$('kbw').hidden=$('cap').hidden=R.steps[R.i].keys==null;return}
   const h=!!K.noKb;$('kbT').hidden=K.age==='a';$('kbT').textContent=h?'Toetsenbord tonen':'Toetsenbord weg';$('kbw').hidden=$('cap').hidden=h&&K.age!=='a'}
-$('kbT').onclick=()=>{if(R&&R.kind==='les'){R.i--;lesDraw();focusIn();return}K.noKb=!K.noKb;save(K);kbUI();focusIn()};
-const tipH=()=>`<p id="tip">${esc(R.tip)}</p>`;
+$('kbT').onclick=()=>{if(R&&R.kind==='les'){if(!R.i){proef();return}R.i--;lesDraw();focusIn();return}K.noKb=!K.noKb;save(K);kbUI();focusIn()};
+const tipH=()=>`<p id="tip">${esc(R.tip)}</p>`+(R.wie?`<div class="wie">${R.wie.map(c=>pil(c.toUpperCase(),FI[KEYOF[c].k])).join('')}</div>`:'');
 function draw(){
   const s=$('stage');
   if(R.lines){
@@ -1049,6 +1090,7 @@ const same=(a,b)=>K.age==='c'?a===b:plain(a).toLowerCase()===plain(b).toLowerCas
 function count(exp,ok){
   const n=performance.now();if(R.last)R.ms+=Math.min(3000,n-R.last);R.last=n;   // langer stil dan 3 s telt niet mee
   const c=exp.toLowerCase();
+  if(ok)beurt(K.age==='c'?exp:c,!R.wrong);
   if(ok){R.ok++;R.hit[c]=(R.hit[c]||0)+1;sGood()}else{R.bad++;R.err[c]=(R.err[c]||0)+1;sBad()}
 }
 function badKey(ch){const m=KEYOF[ch],e=m&&KE[m.k];if(e){e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),250)}}
@@ -1079,58 +1121,75 @@ const HID=8;
 function lesSteps(){
   const nm=K.name?' '+esc(K.name):'',L=(firstName()||'m')[0],age=K.age;
   const oth=[...'mpskat'].filter(c=>c!==L),dier=thema.items[HID][0].toLowerCase(),Z=isZee(),ik='Ik ben '+thema.g;
+  const W=(f,t)=>`<b class="vk" style="${vkl(f)}">${t}</b>`;
   const nice=n=>({any:n,tick:1,keys:null});
-  const hands=`<div class="twohands"><div>${hand(0)}</div><div>${hand(1)}</div></div>`;
+  const hands=`<div class="twohands kaal"><div>${hand(0)}</div><div>${hand(1)}</div></div>`;
   const posture={...nice(3),t:'Eerst goed zitten. Zet je voeten plat op de grond. Gelukt? Druk op een letter.',each:[`Nu je rug recht, ${Z?'als de mast van een schip':thema.rug}. Gelukt? Druk op een letter.`,'Laat je schouders zakken en maak je handen los. Gelukt? Druk op een letter.',`Perfect, ${Z?'kapitein':thema.chef}!`]};
-  const names={...nice(5),pic:hands,finger:1,t:'Kijk eens naar je handen. Elke vinger krijgt een eigen kleur. Druk steeds op een letter, dan stel ik ze voor.',each:['Dit zijn je pinken. Klein, maar sterk!','Dit zijn je ringvingers.','Dit zijn je middelvingers. De langste van allemaal.','Dit zijn je wijsvingers. Die gaan het hardst werken.','En je duimen! Die doen samen de spatiebalk.']};
+  const names={...nice(5),pic:hands,finger:1,t:'Elke vinger krijgt een eigen kleur. Druk steeds op een letter, dan stel ik ze voor.',each:[`Roze zijn je ${W(0,'pinken')}. Klein, maar sterk!`,`Oranje zijn je ${W(1,'ringvingers')}, naast je pinken.`,`Groen zijn je ${W(2,'middelvingers')}. De langste van allemaal.`,`Blauw zijn je ${W(3,'wijsvingers')}. Daar wijs je mee.`,`En je ${W(4,'duimen')}! Die doen samen de spatiebalk.`]};
+  const zones={any:5,tick:1,keys:'*',zone:1,t:'Elke toets heeft een vaste vinger. De kleur van de toets is de kleur van de vinger. Druk op een letter, dan laat ik het zien.',each:[`Je ${W(0,'pinken')} doen de buitenkant: links Q, A en Z, rechts de P. En Shift!`,`Je ${W(1,'ringvingers')}: links W, S en X, rechts O en L.`,`Je ${W(2,'middelvingers')}: links E, D en C, rechts I en K.`,`Je ${W(3,'wijsvingers')} doen het meeste. Zij hebben elk twee rijtjes naast elkaar!`,`Je ${W(4,'duimen')} doen alleen de spatiebalk. Altijd dezelfde vinger, dan hoef je nooit te zoeken!`]};
   const reveal={any:3,sil:1,keys:null,t:age==='a'?(Z?'Wie zit daar?':'Wat is dat?')+' Druk op een letter!':`Er zit ${Z?'iemand':'iets'} verstopt in het donker. Druk op letters om licht te maken!`,ok:Z?(age==='a'?`Een ${dier}! Bij elke duik zit een dier.`:`Een ${dier}! Aan het eind van elke duik vind je zo een zeedier.`):`Een ${dier}! Aan het eind van elk level vind je ${thema.it}.`};
   const how=(a,b)=>`<div class="how"><div>${boat(K.color)}${a}</div><div>${starH(3)}${b}</div><div>${creature(HID)}${Z?'Alles gedaan? Dan zie je welk zeedier er zit.':`Alles gedaan? Dan vind je ${thema.it}.`}</div></div>`;
+  const donker={t:'O nee, het licht gaat uit! Je ziet je toetsen niet meer. Kijk omhoog en voel met je wijsvingers. Waar zitten de streepjes? Druk op de F en dan op de J.',seq:'fj',keys:'',blind:1,donker:1,ok:'Het licht is weer aan! Daar zijn de streepjes dus voor: je ogen blijven op het scherm, en je wijsvingers voelen zelf de weg naar huis.'};
+  /* de getekende handen zijn de handen van de speler, van bovenaf gezien */
+  const handen={any:5,tick:1,keys:null,pic:hands,wijs:[[0,1,2,3,4],[5,6,7,8,9],[4,5],[3],[]],t:'Dit zijn jouw handen, van bovenaf gezien! Leg ze naast je toetsenbord, met je handpalmen naar beneden, net als op het scherm. Klaar? Druk op een letter.',each:['Deze hand is je linkerhand. Die ligt links, net als bij jou. Wiebel maar met je vingers! Druk dan op een letter.','En dit is je rechterhand. Wiebel maar! Druk dan op een letter.','Dit zijn je duimen. Ze wijzen naar elkaar toe. Bij jou ook? Druk op een letter.',`Nu gaat er één vinger omhoog: je ${V(3)}. Til die van jou ook eens op! Druk dan op een letter.`,'Zo werkt het straks ook. Gaat er op het scherm een vinger omhoog? Dan gebruik jij diezelfde vinger.']};
   if(age==='a')return[
    {t:`Hoi${nm}! ${ik}. Druk maar op een letter!`,any:5,keys:'*',ok:(Z?'Blub blub!':thema.snd)+' Dat kun jij goed!'},
-   {t:'Kijk, één toets. Druk erop!',seq:L,keys:L},
+   {t:'Kijk, één toets. Druk erop met je wijsvinger!',pic:'<div class="emo" style="font-size:64px">☝️</div>',seq:L,keys:L},
    {t:'Klein of groot, het is dezelfde letter. Druk maar!',pic:`<div class="same">${L} = ${L.toUpperCase()}</div>`,seq:L,keys:L},
    {t:'Nu zijn er drie toetsen. Zoek de letters!',seq:oth[0]+L,keys:L+oth[0]+oth[1]},
    {t:'Nog meer toetsen!',seq:oth[2]+oth[1]+oth[0],keys:L+oth.join('')},
    {t:'Daar zijn ze allemaal! Zoek maar.',seq:'boe',keys:'*',ok:'Boe! Haha, ik schrik me een hoedje!'},
-   {t:'Grapje! Druk nu op een foute toets.',oops:1,seq:'o',keys:'*',t2:'Oeps! Dat geeft niks. Druk nu op de gele toets.',same:'Die was goed! Druk nu op een foute.'},
-   {t:'Weet je het niet? Wacht maar. De toets wordt vanzelf geel.',seq:'z',keys:'*',slow:3},
+   {t:'Voel eens aan je toetsen. Twee toetsen hebben een streepje. Zoek ze!',find:'fj',keys:'*',een:'Ja, een streepje! Nu de andere nog.',h:['Daar voel ik geen streepje. Zoek verder!','Kijk, nu zie je de streepjes ook hier.'],ok:'Goed gevoeld! Dat zijn de F en de J.'},
+   {...donker,t:'O nee, het licht gaat uit! Voel de streepjes en druk op de F en de J.',ok:'Het licht is weer aan! Met de streepjes vind je de weg in het donker.'},
+   {...handen,any:2,each:[`Deze hand is links. Wiebel maar met je linkerhand!`,`En deze hand is rechts. Wiebel maar!`],t:'Kijk, dit zijn jouw handen! Leg ze maar naast elkaar, net als hier. Druk dan op een letter.'},
+   {t:'Oranje toetsen druk je met links. Gele toetsen druk je met rechts.',twee:1,pic:`<div class="twohands twee" id="twee"><div style="--h:#ff7a59">${hand(0)}</div><div style="--h:#ffc933">${hand(1)}</div></div>`,seq:'skal',keys:'*'},
+   {t:'Grapje! Druk nu op een foute toets.',oops:1,seq:'o',keys:'*',t2:'Oeps! Dat geeft niks. Druk nu op de toets met het handje.',same:'Die was goed! Druk nu op een foute.'},
+   {t:'Weet je het niet? Wacht maar. De toets licht vanzelf op.',seq:'z',keys:'*',slow:3},
    {t:'Nu een heel woord!',pic:`<div class="emo" style="font-size:70px">${Z?'🐟':thema.w3[1]}</div>`,seq:Z?'vis':thema.w3[0],keys:'*',ok:(Z?'Vis':thema.w3[0][0].toUpperCase()+thema.w3[0].slice(1))+'! Je kunt een woord typen!'},
    reveal,
    {t:Z?'Klaar! Nu mag jij duiken!':'Klaar! Nu mag jij beginnen!',btn:Z?'Duiken!':'Beginnen!',pic:`<div class="cre" style="width:170px">${boat(K.color)}</div>`}];
-  const space={t:'Dit is de spatiebalk, voor de ruimte tussen woorden. Druk erop met je duim en kijk wat ik doe!',seq:'   ',jump:1,keys:'asdfjkl; ',ok:'Joehoe! Springen maar!'};
+  const space={t:'De spatiebalk maakt de ruimte tussen woorden. Druk erop met je duim en kijk wat ik doe!',seq:'   ',jump:1,keys:'asdfjkl; ',ok:'Joehoe! Springen maar!'};
+  /* ontdekken: de speler zoekt het antwoord eerst zelf, op het eigen toetsenbord */
+  const zoekAbc={t:'Voordat we typen, gaan we op onderzoek uit. Kijk eens goed naar je eigen toetsenbord. Waar zitten de letters A, B en C? Zoek ze en druk erop!',find:'abc',keys:'*',h:['Dat is een andere letter. Kijk nog eens goed!','Tip: eentje zit helemaal links, de andere twee zitten op de onderste rij.'],ok:'Gevonden! Zie je dat? De letters staan niet op de volgorde van het abc, maar door elkaar. Daarom leren we waar ze zitten.'};
+  const zoekStreep={t:'Er is iets geks met twee letters op je toetsenbord. Kijk goed, en voel zachtjes met je vingertoppen. Welke twee letters zijn anders? Druk erop!',find:'fj',keys:'*',een:'Ja, daar zit een streepje op! Er is nog zo\'n letter. Zoek verder!',h:['Die is net als de andere. Voel eens op de middelste rij.','Tip: er zit er één links en één rechts. Je voelt een klein streepje of bobbeltje.','Kijk, op het scherm zie je nu de streepjes.'],ok:'De F en de J! Die streepjes zijn net deurbellen. Zo voelen je wijsvingers waar ze thuis zijn.'};
+  const stand={any:3,tick:1,keys:null,pic:`<div class="stand"><svg viewBox="0 0 260 130" aria-hidden="true"><rect x="96" y="106" width="150" height="20" rx="6" fill="#0b2b3a"/>${[0,1,2,3,4].map(i=>`<rect x="${101+i*29}" y="99" width="24" height="14" rx="4" fill="#fffdf4"/>`).join('')}<circle cx="158" cy="74" r="25" fill="#ffc933" opacity=".55" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M0 74L88 62" stroke="#d8432a" stroke-width="34"/><path d="M60 66L112 48" stroke="#ffd0a8" stroke-width="30" stroke-linecap="round"/><path d="M112 44Q168 16 190 50L196 88" fill="none" stroke="#ffd0a8" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 56Q124 72 128 88" fill="none" stroke="#f0b98c" stroke-width="16" stroke-linecap="round"/><path d="M44 124V92M38 98l6-7 6 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,t:'Nu de stand van je handen. Maak je vingers een beetje rond, alsof je een bal vasthoudt. Gelukt? Druk op een letter.',each:['Til je polsen een klein stukje op, zodat er een muisje onderdoor kan. Gelukt? Druk op een letter.','Laat je duimen losjes boven de spatiebalk hangen. Gelukt? Druk op een letter.','Mooi! Met ronde vingers en losse polsen kun je overal goed bij, en worden je handen niet moe.']};
+  const zoekLang={t:'Nog een raadsel. Welke toets is veel langer dan alle andere? Zoek hem en druk erop!',find:' ',keys:'asdfjkl;',h:['Die is maar klein. Zoek een heel lange!','Tip: kijk helemaal onderaan.'],ok:'De spatiebalk! Die is zo lang, dat je duimen er altijd bij kunnen.'};
+  const zoekGH={t:'Kijk naar het midden van de thuisrij. Daar liggen twee letters waar geen vinger op rust. Welke zijn dat? Druk erop!',find:'gh',keys:'asdfjkl;',h:['Daar rust al een vinger. Kijk tussen F en J.','Tip: ze zitten precies tussen de F en de J.'],een:'Goed gezien! Er is er nog één, vlak ernaast.',ok:'De G en de H! Je wijsvingers doen die erbij. Zij schuiven even opzij en gaan weer terug.'};
   const oops={t:'Durf je dit? Druk expres op een foute toets!',oops:1,seq:'f',keys:'*',t2:'Oeps! Zie je, er gaat niets stuk. Druk gewoon op de goede toets en ga verder.',same:'Haha, die was juist goed! Kies nu een foute.',ok:'Zo los je elke fout op.'};
   const blind=q=>({t:'De spiekproef! Ik verstop het toetsenbord. Kijk naar het scherm en voel met je vingers.',seq:q,keys:'',blind:1,ok:'Zonder spieken! Je vingers weten de weg al.'});
   if(age==='b')return[
    {t:`Hoi${nm}! ${ik} en ik leer je typen. ${Z?'Maak eens bubbels: druk op vijf letters!':'Druk eens op vijf letters!'}`,any:5,keys:null,ok:Z?'Blub blub blub! Wat een bubbels!':thema.snd+' Dat gaat al goed!'},
-   posture,names,
-   {t:'We bouwen samen een toetsenbord. Dit is de F. Voel je het streepje? Druk er drie keer op met je linker wijsvinger.',seq:'fff',keys:'f',ok:'De F is van je linker wijsvinger.'},
-   {t:'En dit is de J. Ook met een streepje! Druk er drie keer op met je rechter wijsvinger.',seq:'jjj',keys:'fj',ok:'Zo vind je altijd de weg, ook in het donker.'},
+   posture,zoekAbc,zoekStreep,donker,handen,names,
+   {t:`We bouwen samen een toetsenbord. We beginnen bij de F, met het streepje. Druk er drie keer op met je ${V(3)}.`,seq:'fff',keys:'f',ok:`De F is van je ${V(3)}.`},
+   {t:`En dit is de J, met het andere streepje. Druk er drie keer op met je ${V(6)}.`,seq:'jjj',keys:'fj',ok:'Zo vind je altijd de weg, ook in het donker.'},
    {t:'Laat je wijsvingers op F en J liggen. Nu om de beurt!',seq:'fjjfj',keys:'fj'},
-   {t:'Kijk, er groeien toetsen bij! Je middelvingers wonen op D en K.',seq:'dkkd',keys:'fjdk'},
-   {t:'Je ringvingers wonen op S en L.',seq:'slls',keys:'fjdksl'},
-   {t:'Je linkerpink woont op de A. Je rechterpink rust op de puntkomma.',seq:'aaa',keys:'fjdksla;'},
+   {t:`Er groeien toetsen bij! Op de D woont je ${V(2)}, op de K je ${V(7)}.`,seq:'dkkd',keys:'fjdk'},
+   {t:`Op de S woont je ${V(1)}, op de L je ${V(8)}.`,seq:'slls',keys:'fjdksl'},
+   {t:`Op de A woont je ${V(0)}. Je ${V(9)} rust op de puntkomma.`,seq:'aaa',keys:'fjdksla;'},
+   stand,
    {t:Z?'Acht vingers op acht toetsen, en ik heb acht armen! Dit heet de thuisrij. Kijk naar mijn armen als je typt.':'Acht vingers op acht toetsen! Dit heet de thuisrij. Kijk naar mijn vingers als je typt.',seq:'asdfjkl',keys:'fjdksla;',ok:Z?'Al mijn armen dansen mee!':'Al mijn vingers dansen mee!'},
-   space,
-   {t:'Nu gaat een vinger op reis. Van D omhoog naar de E, en meteen weer naar huis.',seq:'dedded',keys:'asdfjkl; e',ok:'Goede reis, en weer veilig thuis!'},
-   {t:'Aan de andere kant: van K omhoog naar de I, en terug.',seq:'kikkik',keys:'asdfjkl; ei'},
+   zoekGH,zoekLang,space,zones,
+   {t:`Nu gaat één vinger op reis: je ${V(2)} gaat van D naar E en weer naar huis. De rest blijft liggen.`,seq:'dedded',keys:'asdfjkl; e',ok:'Goede reis, en weer veilig thuis!'},
+   {t:`Aan de andere kant gaat je ${V(7)} van K omhoog naar de I, en terug.`,seq:'kikkik',keys:'asdfjkl; ei'},
    oops,blind('fjdk'),
    {t:'Je kent genoeg letters voor je eerste woord. Daar gaan we!',seq:'lief',keys:'*',ok:'Lief! Je hebt je eerste woord getypt!'},
    reveal,
-   {t:Z?'Je bent klaar om te duiken! Zo werkt het:':'Je bent er klaar voor! Zo werkt het:',btn:Z?'Naar de duikkaart':'Naar de kaart',pic:how(Z?'Elke duik heeft drie spelletjes.':'Elk level heeft drie spelletjes.','Rustig typen geeft de meeste sterren. Snel hoeft niet.')}];
+   {t:Z?'Je bent klaar om te duiken! Zo werkt het:':'Je bent er klaar voor! Zo werkt het:',btn:Z?'Naar de duikkaart':'Naar de kaart',pic:how('Speel de spelletjes en maak de balkjes van je letters vol.','Rustig typen geeft de meeste sterren. Snel hoeft niet.')}];
   return[
    {t:`Hoi${nm}! ${ik}. Straks typ jij zonder naar je handen te kijken. Druk op drie letters om te starten.`,any:3,keys:null,ok:Z?'Motor aan. We gaan!':thema.snd+' We gaan!'},
-   posture,names,
-   {t:'Voel de streepjes op F en J. Daar liggen je wijsvingers, altijd. Zo vind je zonder kijken je plek.',seq:'fjfj',keys:'fj'},
-   {t:'De andere vingers liggen ernaast: D en K, S en L, en je pink op de A.',seq:'dksla',keys:'fjdksla;'},
+   posture,zoekAbc,zoekStreep,donker,handen,names,
+   {t:`Leg je wijsvingers op de streepjes. Je ${V(3)} ligt altijd op F, je ${V(6)} op J. Zo vind je zonder kijken je plek.`,seq:'fjfj',keys:'fj'},
+   {t:`De rest ligt ernaast: je ${W(2,'middelvingers')} op D en K, je ${W(1,'ringvingers')} op S en L, je ${V(0)} op A.`,seq:'dksla',keys:'fjdksla;'},
+   stand,
    {t:'Dit is de thuisrij. Acht toetsen, acht vingers'+(Z?', en acht armen bij mij':'')+'. Typ hem eens helemaal.',seq:'asdfjkl',keys:'fjdksla;',ok:'Hier komen je vingers steeds terug.'},
-   space,
-   {t:'Voor andere letters maakt één vinger een klein uitstapje. Daarna gaat hij meteen terug.',seq:'dedkik',keys:'asdfjkl; ei',ok:'Heen en terug. Dat is het hele geheim.'},
-   {t:'Elke toets heeft de kleur van zijn vinger. Gebruik steeds de vinger die oplicht.',seq:'frfjuj',keys:'*'},
-   {t:'Een hoofdletter doe je met twee handen. De ene pink houdt Shift vast, de andere hand typt de letter.',seq:'FJ',strict:1,keys:'*',ok:'Links typen, rechts Shift. En andersom.'},
+   zoekGH,zoekLang,space,zones,
+   {t:'Alleen de vinger die typt, beweegt. Hij maakt een klein uitstapje en gaat meteen terug. De rest blijft op de thuisrij.',seq:'dedkik',keys:'asdfjkl; ei',ok:'Heen en terug. Dat is het hele geheim.'},
+   {t:`Je wijsvingers gaan ook op pad: je ${V(3)} van F naar R, je ${V(6)} van J naar U.`,seq:'frfjuj',keys:'*'},
+   {t:'Een hoofdletter doe je met twee handen. Typt je linkerhand de letter? Dan houdt je rechterpink Shift vast. En andersom.',seq:'FJ',strict:1,keys:'*',ok:'Shift is altijd voor de pink van je andere hand.'},
    oops,blind('fjdksl'),
    {t:'Je eerste woord. Ogen op het scherm!',seq:Z?'duik':thema.wc,keys:'*',ok:'Dat was je eerste woord!'},
    reveal,
-   {t:Z?'Je bent klaar voor de diepte. Zo werkt het:':'Je bent er klaar voor. Zo werkt het:',btn:Z?'Naar de duikkaart':'Naar de kaart',pic:how(Z?'Speel alle delen van een duik om verder te komen.':'Speel alle delen van een level om verder te komen.','Bij 90% goed krijg je een ster, bij 97% drie. Snelheid komt later.')}];
+   {t:Z?'Je bent klaar voor de diepte. Zo werkt het:':'Je bent er klaar voor. Zo werkt het:',btn:Z?'Naar de duikkaart':'Naar de kaart',pic:how('Speel alle delen en maak de balkjes van je letters vol. Dan ga je verder.','Bij 90% goed krijg je een ster, bij 97% drie. Snelheid komt later.')}];
 }
 function les(){
   R={kind:'les',lv:0,pt:0,i:0,steps:[],tok:0,done:false,last:0,slow:0};R.steps=lesSteps();
@@ -1144,27 +1203,29 @@ function lesDraw(){
   $('me').style.left=100*R.i/(R.steps.length-1)+'%';kbUI();
   let h=s.pic||'';
   if(s.sil)h+=`<div class="sil" id="sil">${creature(HID)}</div>`;
+  if(s.find)h+=`<div class="slots">${'<i></i>'.repeat(s.find.length)}</div>`;
   if(s.any)h+=`<div class="slots">${'<i></i>'.repeat(s.any)}</div>`;
-  if(s.seq)h+=`<div class="wd" id="tgt">${[...s.seq].map(c=>`<span>${c===' '?'␣':esc(c)}</span>`).join('')}</div>`;
+  if(s.seq)h+=`<div class="wd" id="tgt">${[...s.seq].map(c=>`<span style="${K.age==='a'?'':vkl(FI[KEYOF[c].k])}">${c===' '?'␣':esc(c)}</span>`).join('')}</div>`;
   if(s.slow)h+='<div class="wait3"><i></i></div>';
   if(s.btn)h+=`<button class="big" id="lN">${s.btn}</button>`;
   $('stage').innerHTML=`<div class="les"><div class="okto" id="okto">${okto()}</div><div class="say" id="say" role="status">${s.t}</div></div><div id="ond">${h}</div>`;
-  lesKeys(s.keys||'');lesMark();
+  R.got='';$('kb').classList.toggle('plat',!!s.find);$('play').classList.toggle('donker',!!s.donker);lesKeys(s.keys||'');lesMark();
   if(s.btn){$('lN').onclick=lesNext;setTimeout(()=>{if(R&&R.tok===tok&&R.kind==='les'){R.hold=false;$('lN').focus({preventScroll:true})}},700)}
 }
 function lesKeys(v){ // het toetsenbord groeit mee met de uitleg
-  for(const k in KE){const on=v==='*'||v.includes(k)&&k.length===1,e=KE[k];if(on&&e.classList.contains('off'))redo(e,'pop');e.classList.toggle('off',!on)}
+  for(const k in KE){const on=v==='*'||v.includes(k)&&k.length===1,e=KE[k];if(on&&e.classList.contains('off'))redo(e,'pop');e.classList.toggle('off',!on);e.classList.remove('dim','gev','streep')}
 }
 function lesMark(){
   const s=R.steps[R.i];hint('');$('cap').textContent='';fingers([]);
-  if(!s.seq)return;
+  if(!s.seq||R.n>=s.seq.length&&!s.twee)return;
   [...$('tgt').children].forEach((e,i)=>e.className=i<R.n?'ok':i===R.n?'now':'');
+  if(s.twee)[...$('twee').children].forEach((e,i)=>e.className=R.n<s.seq.length&&i!==(FI[s.seq[R.n]]<5?0:1)?'uit':'');
   if((s.oops&&!R.oops)||(s.blind&&R.miss<2))return;
   hint(s.seq[R.n]);
 }
 function lesGood(t){
-  const s=R.steps[R.i],tok=R.tok;R.hold=true;hint('');sWin();lesHop();t=t||s.ok||rnd(YAY());lesSay(t);
-  setTimeout(()=>{if(R&&R.kind==='les'&&R.tok===tok)lesNext()},900+t.length*(K.age==='c'?35:50));
+  const s=R.steps[R.i],tok=R.tok;R.hold=true;hint('');$('play').classList.remove('donker');sWin();lesHop();t=t||s.ok||rnd(YAY());lesSay(t);
+  setTimeout(()=>{if(R&&R.kind==='les'&&R.tok===tok)lesNext()},900+t.replace(/<[^>]*>/g,'').length*(K.age==='c'?35:50));
 }
 function lesNext(){if(!R||R.kind!=='les')return;if(++R.i>=R.steps.length)return lesEnd();lesDraw();focusIn()}
 function lesEnd(){const d=lesOf(K);if(!d.includes(K.age)){K.les=d+K.age;save(K)}sel=cur();show('map')}
@@ -1172,11 +1233,27 @@ function lesKey(ch){
   const s=R.steps[R.i];if(R.hold)return;R.last=1;
   if(s.btn){if(ch===' ')lesNext();return}
   const arm=c=>{const m=KEYOF[c],e=m&&document.querySelector(`[data-arm="${FI[m.k]}"]`);if(e){e.classList.add('on');setTimeout(()=>e.classList.remove('on'),450)}};
+  if(s.find){
+    const c=ch===' '?' ':plain(ch).toLowerCase(),e=KE[c];
+    if(R.got.includes(c))return;
+    if(!s.find.includes(c)){
+      if(ch===' '&&K.age==='a')return;
+      sBad();badKey(ch);redo(document.querySelector('.slots'),'shake');lesSay(s.h[Math.min(R.miss++,s.h.length-1)]);
+      if(s.find==='fj'&&R.miss>=s.h.length)for(const k of 'fj')KE[k].classList.add('streep');   // na de laatste tip helpt het scherm mee
+      return;
+    }
+    const i=document.querySelectorAll('.slots i')[R.got.length];i.className='on pop';i.textContent=c===' '?'␣':c.toUpperCase();
+    R.got+=c;sPop();arm(c);if(e){e.classList.remove('off');e.classList.add('gev');if(s.find==='fj')e.classList.add('streep')}
+    if(R.got.length>=s.find.length)return lesGood();
+    lesSay(s.een||'Goed gevonden! Zoek de volgende.');return;
+  }
   if(s.any){
     if(ch===' ')return;
     const e=document.querySelectorAll('.slots i')[R.n++];e.className='on pop';e.textContent=s.tick?'✓':ch;sPop();arm(ch);
     if(s.sil)$('sil').className='sil '+(R.n>=s.any?'see':'half');
-    if(s.finger)fingers([R.n-1,10-R.n]);
+    if(s.wijs)fingers(s.wijs[R.n-1]);
+    if(s.finger||s.zone)fingers([R.n-1,10-R.n]);
+    if(s.zone)for(const k in KE)KE[k].classList.toggle('dim',Math.min(FI[k],9-FI[k])!==R.n-1);
     if(R.n>=s.any)return lesGood(s.each&&s.each[R.n-1]);
     if(s.each)lesSay(s.each[R.n-1]);
     return;
@@ -1192,7 +1269,7 @@ function lesKey(ch){
     R.miss++;sBad();badKey(ch);redo($('tgt'),'shake');
     if(s.strict&&ch.toUpperCase()===exp)lesSay('Bijna! Houd Shift vast terwijl je de letter typt.');
     else if(s.blind&&R.miss>=2){lesSay('Even spieken mag. Voel de streepjes op F en J en probeer het nog eens.');lesKeys('asdfjkl; ');lesMark()}
-    else if(R.miss>=2&&!s.slow)lesSay(K.age==='a'?'Kijk, de gele toets!':'Geeft niks. Zoek de gele toets op het toetsenbord.');
+    else if(R.miss>=2&&!s.slow)lesSay(K.age==='a'?'Kijk, de toets met het handje!':'Geeft niks. Kijk welke vinger omhoog komt en welke toets oplicht.');
     return;
   }
   R.n++;sGood();arm(exp);if(s.jump)lesHop();
@@ -1215,8 +1292,8 @@ function spawn(){
 }
 function loop(t){
   if(!R||R.kind!=='bubble'||R.done||view!=='play')return;
-  const dt=Math.min(60,t-(R.t||t))/1000;R.t=t;const g=$('game'),max=K.age==='b'?3:4,v=calm()?0:g.clientHeight/(K.age==='b'?24:16);
-  if(R.on.length<max&&R.q.length&&t>R.next){spawn();R.next=t+(K.age==='b'?2400:1500);aim()}
+  const dt=Math.min(60,t-(R.t||t))/1000;R.t=t;const g=$('game'),jong=leeft(K)!=='c',max=jong?3:4,v=calm()?0:g.clientHeight/(jong?24:16);
+  if(R.on.length<max&&R.q.length&&t>R.next){spawn();R.next=t+(jong?2400:1500);aim()}
   for(const b of R.on){b.y-=v*dt;if(b.y<-60){b.y=g.clientHeight;b.x=Math.min(b.x,g.clientWidth-b.el.offsetWidth-10)}b.el.style.transform=`translate(${Math.max(4,b.x+(calm()?0:Math.sin(t/900+b.ph)*8))}px,${b.y}px)`}
   raf=requestAnimationFrame(loop);
 }
@@ -1239,38 +1316,162 @@ function pop(ch){
 setInterval(()=>{if(R&&!R.done&&R.wpmGoal&&view==='play'&&R.last){const ms=R.ms+Math.min(3000,performance.now()-R.last);$('ghost').style.left=Math.min(100,100*(ms/60000*R.wpmGoal*5)/R.total)+'%'}},250);
 
 /* ---------- Uitslag ---------- */
-const pid=(l,p)=>K.age+l+'.'+p;
-const doneLv=i=>lvls()[i].parts.every((_,p)=>K.stars[pid(i,p)]>0);
-const isOpen=i=>K.all||i===0||doneLv(i-1);
+const pid=(l,p)=>K.age+lvls()[l].id+'.'+(p<0?'x':p);
+/* Bij een herhaallevel telt alleen de test; de bubbels zijn voor de lol.
+   K.stars['b3.v'] betekent: dit level mocht worden overgeslagen, want de letters gingen al vlot. */
+const starsLv=i=>lvls()[i].rev?K.stars[pid(i,0)]>0:lvls()[i].parts.every((_,p)=>K.stars[pid(i,p)]>0);
+const vrij=i=>K.stars[K.age+lvls()[i].id+'.v']>0;
+const doneLv=i=>(starsLv(i)||vrij(i))&&!mist(lvls()[i]).length;
+/* Een letter zit erin als de laatste 20 keer minstens 18 keer in een keer goed ging. Cijfers: 9 van 10.
+   K.let bewaart per letter de laatste beurten (1 goed, 0 fout), K.vast de letters die erin zitten. */
+const sleutel=c=>/[A-Z]/.test(c)?'⇧':c;                          // hoofdletters tellen samen: het gaat om Shift
+const nodig=c=>/\d/.test(c)?10:20;
+const letters=l=>K.age==='a'||!l.add?[]:l.shift?['⇧']:[...l.add];
+const vast=c=>String(K.vast||'').includes(c);
+const mist=l=>letters(l).filter(c=>!vast(c));
+const beurten=c=>{const v=K.let&&typeof K.let==='object'&&K.let[c];return typeof v==='string'?v:''};
+const vol=c=>{if(vast(c))return 1;const v=beurten(c);return Math.min(.95,(v.match(/1/g)||[]).length/(nodig(c)*.9))};
+function beurt(exp,ok){
+  if(K.age==='a'||exp===' ')return;const c=sleutel(exp),m=nodig(c),v=(beurten(c)+(ok?1:0)).slice(-m);
+  if(!K.let||typeof K.let!=='object')K.let={};K.let[c]=v;
+  if(R&&R.pr){const q=R.pr[c]||(R.pr[c]=[0,0]);q[0]++;if(ok)q[1]++}
+  if(!vast(c)&&v.length>=m&&(v.match(/1/g)||[]).length>=m*.9){K.vast=String(K.vast||'')+c;if(R)R.nieuw=(R.nieuw||'')+c}
+}
+function overzetten(k){ // wie al verder was, houdt alles wat open was
+  if(typeof k.vast==='string')return;const S=k.stars||{};let v='';
+  for(const a of ['b','c'])LEVELS[a].forEach((l,i)=>{
+    if(l.rev){const w=LEVELS[a][i-1];if(w.parts.every((_,p)=>S[a+w.id+'.'+p]>0))l.parts.forEach((_,p)=>{S[a+l.id+'.'+p]=S[a+l.id+'.'+p]||1});return}
+    if(l.add&&l.parts.every((_,p)=>S[a+l.id+'.'+p]>0))v+=l.shift?'⇧':l.add});
+  k.stars=S;k.vast=[...new Set(v)].join('');
+}
+const balkjes=l=>{const L=letters(l);return L.length?`<div class="bals">${L.map(c=>{const f=c==='⇧'?0:FI[KEYOF[c].k],p=Math.round(100*vol(c));return `<div class="bal" style="${vkl(f)}" role="img" aria-label="${c==='⇧'?'Hoofdletters':esc(c)}: ${p}%"><b>${c==='⇧'?'Aa':esc(c.toUpperCase())}</b><i><u style="width:${p}%"></u></i>${vast(c)?'<em>✓</em>':'<em></em>'}</div>`}).join('')}</div>`:''};
+const MEDAL='<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M34 2h14l6 30H44zM66 2H52l-6 30h10z" fill="#d8432a"/><circle cx="50" cy="50" r="26" fill="#c98f00"/><circle cx="50" cy="50" r="21" fill="#ffc933"/><path d="M50 36l4.200 9 9.800 1.200-7.200 6.700 1.900 9.700-8.700-4.800-8.700 4.800 1.900-9.700-7.200-6.700 9.800-1.200z" fill="#fff"/></svg>';
+const dier=i=>{const l=lvls()[i];return l.rev?MEDAL:creature(+l.id)};
+const isOpen=i=>K.all||doneLv(i)||lvls().slice(0,i).every((_,j)=>doneLv(j));
+const goedDeel=c=>{const v=beurten(c);return v.length>=10?(v.match(/1/g)||[]).length/v.length:0};
+const magOver=i=>!!lvls()[i].rev&&!doneLv(i)&&isOpen(i)&&[...learned(i)].every(c=>goedDeel(c)>=.95);   // de test overslaan
+function openBekend(k){ // levels met alleen letters die er al in zitten, hoeven niet nog een keer
+  if(k.age==='a')return;const V=String(k.vast||''),ken=l=>(l.shift?['⇧']:[...l.add]).every(c=>V.includes(c));let alles=true;k.stars=k.stars||{};
+  for(const l of LEVELS[k.age]){if(l.add)alles=alles&&ken(l);if(l.rev?alles:l.add&&ken(l))k.stars[k.age+l.id+'.v']=1}
+}
+function zetNiveau(k,a){if(!NIV[a]||a===k.age)return;k.oud=leeft(k);k.age=a;overzetten(k);openBekend(k)}
+const alles=()=>lvls().every((_,i)=>doneLv(i));
+
+/* ---------- Beloning voor vooruitgang ----------
+   Een ronde wordt vergeleken met eerdere rondes van hetzelfde kind, nooit met een ander.
+   K.stars.groei telt de groeiblaadjes; daar staat het, omdat sterren al goed samengaan tussen apparaten. */
+const soort=s=>{if(s.k)return s.k;const m=/^([abc])(h?\d+)\.(\d+)$/.exec(s.p||''),l=m&&LEVELS[m[1]].find(x=>x.id===m[2]),p=l&&l.parts[m[3]];return p?p[1]:s.p==='eigen'?'own':''};
+function groei(s,eerder){
+  if(K.age==='a')return[];
+  const out=[],zelfde=eerder.filter(x=>soort(x)===s.k&&String(x.p||'')[0]===s.p[0]).slice(-5),gem=f=>zelfde.reduce((a,x)=>a+x[f],0)/zelfde.length;
+  const vorig=eerder.filter(x=>x.p===s.p).pop();
+  if(!s.own&&vorig&&vorig.n===0&&s.n>0)out.push('Vorige keer lukte dit nog niet. Nu wel!');
+  if(zelfde.length>=2&&s.acc>=gem('acc')+3&&s.acc>Math.max(...zelfde.map(x=>x.acc)))out.push(`Je typte nauwkeuriger: <b>${s.acc}%</b> goed. Eerst was dat ${Math.round(gem('acc'))}%.`);
+  if(K.age==='c'&&s.acc>=90&&s.sec>=10){
+    const best=zelfde.length>=2?Math.max(...eerder.filter(x=>soort(x)===s.k&&x.acc>=90).map(x=>x.wpm),0):0;
+    if(best&&s.wpm>best)out.push(`Eigen record: <b>${s.wpm}</b> woorden per minuut! Je oude record was ${best}.`);
+    else if(zelfde.length>=2&&s.wpm>=gem('wpm')*1.1&&s.wpm>=gem('wpm')+1&&s.wpm>Math.max(...zelfde.map(x=>x.wpm)))out.push(`Je typte vlotter: <b>${s.wpm}</b> woorden per minuut. Eerst was dat ${Math.round(gem('wpm'))}.`);
+  }
+  const h={},e={};for(const x of eerder.slice(-30)){for(const c in x.hit||{})h[c]=(h[c]||0)+x.hit[c];for(const c in x.err||{})e[c]=(e[c]||0)+x.err[c]}
+  const L=Object.keys(s.hit).filter(c=>/^[a-z0-9]$/.test(c)&&s.hit[c]>=5&&h[c]>=12).map(c=>[c,1-(e[c]||0)/h[c],1-(s.err[c]||0)/s.hit[c]]).filter(x=>x[1]<.9&&x[2]>=.9&&x[2]>=x[1]+.15).sort((a,b)=>b[2]-b[1]-a[2]+a[1])[0];
+  if(L)out.push(`De <b>${esc(L[0].toUpperCase())}</b> gaat beter: nu ${Math.round(L[2]*100)}% goed. Eerst was dat ${Math.round(L[1]*100)}%.`);
+  return out.slice(0,2);
+}
+const groeiN=k=>Math.max(0,Math.floor(+(k.stars||{}).groei)||0);
+/* het plantje: elk groeimoment een blad, en na elke tien een bloem */
+const plant=n=>{const b=n?(n-1)%10+1:0,H=20+b*7,y=i=>112-i*7-8;
+  return `<svg class="plant" viewBox="${b<5?18:0} ${b<5?46:0} ${b<5?64:100} ${b<5?84:130}" aria-hidden="true"><path d="M50 112V${112-H}" stroke="#2f8a4e" stroke-width="5" stroke-linecap="round"/>${Array.from({length:b},(_,i)=>`<ellipse cx="${i%2?64:36}" cy="${y(i)}" rx="15" ry="6.500" fill="${i%2?'#4fb06a':'#3f9b57'}" transform="rotate(${i%2?-24:24} ${i%2?64:36} ${y(i)})"/>`).join('')}${b===10?`${[0,60,120,180,240,300].map(a=>`<circle cx="50" cy="14" r="7" fill="#ff7a59" transform="rotate(${a} 50 22)"/>`).join('')}<circle cx="50" cy="22" r="6.500" fill="#ffc933"/>`:''}<path d="M32 108h36l-5 20H37z" fill="#c9793a"/><path d="M29 104h42v8H29z" fill="#a85f2a"/></svg>`};
+const plantTxt=n=>n?`<b>${n} ${n===1?'groeiblad':'groeibladen'}</b>${n>=10?`<br>${Math.floor(n/10)} ${n<20?'bloem':'bloemen'}`:''}`:'Gaat iets beter dan eerst? Dan groeit er een blad.';
+
+/* ---------- Het proefje: laten zien welke letters je al kent ---------- */
+const PROEF={b:[['0','1','2','3'],['4','5','6'],['7','8','9'],['10','11','12']],c:[['0','1'],['2','3'],['4','5','6'],['7','8'],['10']]};
+const PMIN={b:8,c:12};   // woorden per minuut; zoeken met een vinger is meestal trager
+function proefTekst(L){ // zo weinig mogelijk woorden, met elke letter een paar keer
+  const cijfers=L.some(l=>/1/.test(l.add)),tekens=L.some(l=>/!/.test(l.add)),doel=new Map();
+  for(const l of L)for(const c of letters(l))doel.set(c,cijfers||tekens&&c!=='⇧'?3:4);
+  const pool=cijfers?NUMW:tekens?MARKS:wordPool(Math.max(...L.map(l=>lvls().indexOf(l)))),out=[];
+  while(out.length<40&&[...doel.values()].some(n=>n>0)){
+    const w=shuf(pool).filter(w=>out[out.length-1]!==w).map(w=>{const d=new Map(doel);let p=0;for(const c of w){const q=sleutel(c),n=d.get(q)||0;if(n>0){p++;d.set(q,n-1)}}return[w,p/(w.length+1)]}).sort((a,b)=>b[1]-a[1])[0];
+    if(!w||!w[1]){for(const [c,n] of doel)if(n>0){const h=HOME[FI[(KEYOF[c]||{}).k]]||'j';out.push(c+h+c);doel.set(c,n-2)}continue}
+    out.push(w[0]);for(const c of w[0]){const q=sleutel(c);if(doel.has(q))doel.set(q,doel.get(q)-1)}
+  }
+  return shuf(out).join(' ');
+}
+function proef(st=0,ken=[]){
+  const L=PROEF[K.age][st].map(id=>lvls().find(l=>l.id===id));
+  R={kind:'proef',st,ken,L,lv:lvls().indexOf(L[L.length-1]),pt:-1,ok:0,bad:0,err:{},hit:{},pr:{},ms:0,last:0,pos:0,i:0,wrong:false,done:false,wpmGoal:0};
+  R.lines=lines(proefTekst(L));R.text=R.lines.join('');R.total=R.text.length;
+  R.tip=st?'Goed zo! Hier komen nog meer letters.':'Typ met tien vingers en kijk alleen naar het scherm. Lukt iets niet? Dat geeft niks.';
+  show('play');drawKb();$('me').innerHTML=boat(K.color);$('me').style.left='0';$('ghost').hidden=true;kbUI();draw();focusIn();
+}
+function proefKlaar(tot,acc,sec,wpm){
+  const vlot=acc>=85&&wpm>=PMIN[K.age],nieuw=vlot?Object.keys(R.pr).filter(c=>R.pr[c][0]>=3&&R.pr[c][0]-R.pr[c][1]<=(R.pr[c][0]>=8?1:0)&&R.L.some(l=>letters(l).includes(c))):[];
+  const st=R.st,ken=[...R.ken,...nieuw];
+  K.vast=[...new Set(String(K.vast||'')+nieuw.join(''))].join('');openBekend(K);
+  K.ses.push({id:uid(),t:Date.now(),p:'proef',k:'proef',n:0,acc,wpm,sec,err:R.err,hit:R.hit});K.ses=K.ses.slice(-300);save(K);
+  if(vlot&&nieuw.length>=R.L.flatMap(letters).length/2&&PROEF[K.age][st+1]){sPop();proef(st+1,ken);return}
+  sWin();sel=cur();
+  const klaar=K.age==='b'&&alles(),les0=!ken.length&&!lesOf(K).includes(K.age);
+  const naam=ken.map(c=>c==='⇧'?'hoofdletters':c.toUpperCase());
+  kaart(`<h2>${ken.length?'Dit kun jij al!':'Dank je wel, nu weet ik genoeg'}</h2><div class="cre">${boat(K.color)}</div>
+  ${ken.length?`<div class="keys">${naam.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
+  <p>${klaar?'Je kent alle letters. Je mag door naar hoofdletters, leestekens en verhalen.':ken.length?`Je begint bij <b>${esc(lvls()[sel].n)}</b>. Wat je al kent, hoef je niet over te doen.`:'We beginnen rustig bij het begin, stap voor stap.'}</p>`,
+  [klaar?['Naar het volgende niveau',()=>{zetNiveau(K,'c');save(K);sel=cur();show('map')}]:les0?['Naar de uitleg',les]:['Verder',()=>startPart(sel,0)],['Naar de kaart',()=>show('map')]]);
+}
+function kaart(html,knoppen){
+  const r=$('res');r.innerHTML=`<div class="card">${html}<div class="row" style="justify-content:center">${knoppen.map((k,i)=>`<button class="${i?'sm':'big'}" data-n="${i}">${esc(k[0])}</button>`).join('')}</div></div>`;
+  r.hidden=false;for(const b of r.querySelectorAll('[data-n]'))b.onclick=()=>{r.hidden=true;knoppen[+b.dataset.n][1]()};
+  setTimeout(()=>{const b=r.querySelector('.big');if(b&&!r.hidden)b.focus()},700);
+}
 const starH=n=>`<span class="st" role="img" aria-label="${n} van 3 sterren">${[0,1,2].map(i=>`<svg viewBox="0 0 20 20" class="${i<n?'on':''}"><path d="M10 1l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L10 15.200l-5.600 3.100 1.200-6.300L1 7.600l6.300-.8z"/></svg>`).join('')}</span>`;
 function today(){return K.ses.filter(s=>day(s.t)===day(Date.now())).reduce((a,s)=>a+s.sec,0)/60}
 function finish(){
   R.done=true;clearTimeout(hintT);cancelAnimationFrame(raf);
   const tot=R.ok+R.bad,acc=Math.floor(100*R.ok/tot),sec=Math.max(1,Math.round(R.ms/1000)),wpm=Math.round(R.ok/5/(sec/60)),age=K.age;
+  if(R.kind==='proef')return proefKlaar(tot,acc,sec,wpm);
   let n=age==='a'?3:age==='b'?(acc>=95?3:acc>=85?2:1):(acc>=97?3:acc>=94?2:acc>=90?1:0);
   if(R.wpmGoal&&wpm<R.wpmGoal)n=0;
-  const before=!R.own&&doneLv(R.lv);
-  const s={id:uid(),t:Date.now(),p:R.own?'eigen':pid(R.lv,R.pt),n,acc,wpm,sec,err:R.err,hit:R.hit};
+  if(!R.own&&lvls()[R.lv].rev&&acc<90)n=0;
+  const before=!R.own&&R.eerst;
+  const s={id:uid(),t:Date.now(),p:R.own?'eigen':pid(R.lv,R.pt),n,acc,wpm,sec,err:R.err,hit:R.hit,k:R.kind};
+  if(!R.own&&n&&acc>=95&&wpm>=PMIN[age])for(const c of mist(lvls()[R.lv])){   // wie vlot en bijna foutloos typt, heeft minder herhaling nodig
+    const m=nodig(c)/2,v=beurten(c);if(v.length>=m&&!v.slice(-m).includes('0')){K.vast=String(K.vast||'')+c;R.nieuw=(R.nieuw||'')+c}}
+  const gr=n?groei(s,K.ses):[],plus=gr.length&&n<3&&!R.own;   // groei telt mee: een ster erbij
+  if(n&&R.nieuw&&!R.own){const N=[...new Set(R.nieuw)].map(c=>c==='⇧'?'hoofdletters':c.toUpperCase());gr.unshift(`Nieuw geleerd: <b>${N.map(esc).join(', ')}</b>.`);gr.splice(2)}
+  if(plus)s.n=++n;if(gr.length)K.stars.groei=groeiN(K)+1;
+  /* letters vol na een bijna foutloze, vlotte ronde: de andere rondes van dit level mogen, maar hoeven niet */
+  let sprong=false;
+  if(!R.own&&R.pt>=0&&n&&!R.eerst&&letters(lvls()[R.lv]).length&&!mist(lvls()[R.lv]).length&&acc>=95&&wpm>=PMIN[age]&&lvls()[R.lv].parts.some((_,p)=>p!==R.pt&&!K.stars[pid(R.lv,p)])){sprong=true;K.stars[age+lvls()[R.lv].id+'.v']=1}
   const m0=today();K.ses.push(s);K.ses=K.ses.slice(-300);
-  if(!R.own)K.stars[s.p]=Math.max(K.stars[s.p]||0,n);
+  if(!R.own&&R.pt>=0)K.stars[s.p]=Math.max(K.stars[s.p]||0,n);
   save(K);sWin();
-  const caught=!R.own&&!before&&doneLv(R.lv),C=thema.items[R.lv]||thema.items[0];
+  const caught=!R.own&&!before&&!lvls()[R.lv].rev&&doneLv(R.lv),C=R.own?null:thema.items[+lvls()[R.lv].id]||thema.items[0];
   let nx=null;
-  if(!R.own){if(!n)nx=[R.lv,R.pt];else if(R.pt+1<lvls()[R.lv].parts.length)nx=[R.lv,R.pt+1];else if(lvls()[R.lv+1]&&isOpen(R.lv+1))nx=[R.lv+1,0]}
-  const lim=K.lim==null?AGES[age].min:K.lim,rest=lim&&today()>=lim&&m0<lim;
+  if(!R.own){const l=lvls()[R.lv],leeg=l.parts.findIndex((_,p)=>!K.stars[pid(R.lv,p)]);
+    if(!n)nx=[R.lv,R.pt];else if(doneLv(R.lv)&&(sprong||l.rev||!before)){const c=cur();if(!doneLv(c))nx=[c,0]}else if(R.pt>=0&&R.pt+1<l.parts.length)nx=[R.lv,R.pt+1];else if(leeg>=0)nx=[R.lv,leeg];else if(mist(l).length)nx=[R.lv,-1];else if(lvls()[R.lv+1]&&isOpen(R.lv+1))nx=[R.lv+1,0]}
+  const open=!R.own&&starsLv(R.lv)?mist(lvls()[R.lv]):[],noem=c=>c==='⇧'?'hoofdletters':c.toUpperCase();
+  const meer=R.own?'':balkjes(lvls()[R.lv])+(open.length?`<p>${open.length>1?'Deze balkjes zijn':'Dit balkje is'} nog niet vol: <b>${open.map(c=>esc(noem(c))).join(', ')}</b>.${lvls()[R.lv+1]?' Daarna gaat het volgende level open!':''}</p>`:'');
+  const lim=K.lim==null?AGES[leeft(K)].min:K.lim,rest=lim&&today()>=lim&&m0<lim;
   const head=caught?C[0]+' gevonden!':n===0?(R.wpmGoal&&acc>=90?'Bijna op tempo!':'Bijna! Nog een keer?'):rnd(['Goed gedaan!','Knap gedaan!',thema.nice,'Dat ging goed!']);
+  const eind=age==='b'&&!R.own&&n>0&&alles(),ronde=sprong?lvls()[R.lv].parts.findIndex((_,p)=>!K.stars[pid(R.lv,p)]):-1;
   const adv=n===0?(R.wpmGoal&&wpm<R.wpmGoal?`Je typte ${wpm} woorden per minuut. Je doel is ${R.wpmGoal}.`:'Typ iets langzamer. Bij 90% goed krijg je een ster.'):age==='b'&&n<2?'Neem rustig de tijd. Dan krijg je meer sterren.':'';
   const bad=Object.entries(R.err).filter(x=>x[0]!==' ').sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
-  $('res').innerHTML=`<div class="card"><h2>${esc(head)}</h2><div class="cre">${caught||age==='a'&&!R.own?creature(R.lv):boat(K.color)}</div>${R.own&&!n?'':starH(n)}
+  $('res').innerHTML=`<div class="card"><h2>${esc(head)}</h2><div class="cre">${caught||age==='a'&&!R.own?dier(R.lv):!R.own&&lvls()[R.lv].rev&&n?MEDAL:boat(K.color)}</div>${R.own&&!n?'':starH(n)}
+  ${gr.length?`<div class="groei">${plant(groeiN(K))}<div><b>Je groeit!</b>${gr.map(x=>`<span>${x}</span>`).join('')}${plus?'<span>Daarom krijg je een ster extra.</span>':''}</div></div>`:''}
+  ${sprong?'<p>Deze letters ken jij al goed. Je mag meteen door!</p>':''}
   ${caught?`<p class="fact">${C[1]}</p>`:''}
+  ${eind?'<p>Alles uitgespeeld! Bij het volgende niveau leer je hoofdletters, leestekens en verhalen typen.</p>':''}
   ${age==='a'?'':`<div class="nums"><div><b>${acc}%</b>goed</div>${age==='c'?`<div><b>${wpm}</b>woorden per minuut</div>`:''}</div>`}
+  ${meer}
   ${adv?`<p>${adv}</p>`:''}${age!=='a'&&bad.length?`<p class="mut">Nog even oefenen: ${bad.map(esc).join('  ')}</p>`:''}
   ${rest?'<p class="fact">Je hebt vandaag al goed geoefend. Tijd voor een pauze?</p>':''}
-  <div class="row" style="justify-content:center">${nx&&!rest?`<button class="big" id="rN">${n?'Verder':'Nog een keer'}</button>`:''}<button class="${nx&&!rest?'sm':'big'}" id="rM">Naar de kaart</button>${rest&&nx?'<button class="sm" id="rN">Toch verder</button>':''}${n?'<button class="sm" id="rA">Opnieuw</button>':''}</div></div>`;
+  <div class="row" style="justify-content:center">${nx&&!rest?`<button class="big" id="rN">${!n?'Nog een keer':nx[1]<0?'Extra oefenen':sprong?'Volgend level':'Verder'}</button>`:''}${eind?'<button class="big" id="rV">Volgend niveau</button>':''}${ronde>=0?'<button class="sm" id="rO">Nog een ronde</button>':''}<button class="${nx&&!rest||eind?'sm':'big'}" id="rM">Naar de kaart</button>${rest&&nx?'<button class="sm" id="rN">Toch verder</button>':''}${n?'<button class="sm" id="rA">Opnieuw</button>':''}</div></div>`;
   $('res').hidden=false;const lv=R.lv,pt=R.pt,own=R.own;
   const shut=f=>()=>{$('res').hidden=true;f()};
   if(nx)$('rN').onclick=shut(()=>{sel=nx[0];startPart(...nx)});
   $('rM').onclick=shut(()=>{if(nx)sel=nx[0];show('map')});
+  if(eind)$('rV').onclick=shut(()=>{zetNiveau(K,'c');save(K);sel=cur();show('map')});
+  if(ronde>=0)$('rO').onclick=shut(()=>{sel=lv;startPart(lv,ronde)});
   if(n)$('rA').onclick=shut(()=>startPart(lv,pt,own));
   setTimeout(()=>{const b=$('res').querySelector('.big');if(b&&!$('res').hidden)b.focus()},700);   // niet meteen, anders typt het kind er per ongeluk doorheen
 }
@@ -1285,23 +1486,32 @@ function drawMap(){
   let d=`M50 0`;L.forEach((_,i)=>{const Y=y(i)+56,P=i?y(i-1)+56:0,X0=i?x(i-1):50;d+=`C${X0} ${(P+Y)/2} ${x(i)} ${(P+Y)/2} ${x(i)} ${Y}`});
   const weed=(l,h,cl)=>`<svg style="position:absolute;bottom:0;${l};width:90px;height:${h}px" viewBox="0 0 90 200" preserveAspectRatio="none" aria-hidden="true"><path d="M20 200Q0 150 22 110T18 10q22 45 14 98t6 92zM55 200q-18-40 2-75t0-70q22 35 12 70t8 75z" fill="${cl}"/></svg>`;
   p.innerHTML=`<svg class="rt" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${isZee()?weed('left:0',210,'#0f6b5e')+weed('right:0',270,'#0b5a55'):L.map((_,i)=>i===c||i===0?'':`<svg class="prop" style="left:${100-x(i)+(Math.abs(x(i)-50)<8?34:0)}%;top:${y(i)+16}px" viewBox="0 0 100 80" aria-hidden="true">${thema.prop[i%3]()}</svg>`).join('')}`+
-   L.map((l,i)=>{const o=isOpen(i),ok=doneLv(i),mn=Math.min(...l.parts.map((_,q)=>K.stars[pid(i,q)]||0));
-    return `<button class="nd ${ok?'':'lock'} ${i===sel?'sel':''}" style="left:${x(i)}%;top:${y(i)}px" data-i="${i}" ${o?'':'disabled'} aria-label="Level ${i+1}: ${esc(l.n)}${ok?', klaar':o?'':', nog dicht'}"><span class="o">${creature(i)}</span><span class="n">${i+1}. ${esc(l.n)}</span>${ok?starH(mn):''}</button>`}).join('')+
+   L.map((l,i)=>{const o=isOpen(i),ok=doneLv(i),mn=Math.min(...l.parts.slice(0,l.rev?1:9).map((_,q)=>K.stars[pid(i,q)]||0));
+    return `<button class="nd ${ok?'':'lock'} ${i===sel?'sel':''}" style="left:${x(i)}%;top:${y(i)}px" data-i="${i}" ${o?'':'disabled'} aria-label="${l.rev?'':`Level ${+l.id+1}: `}${esc(l.n)}${ok?', klaar':o?'':', nog dicht'}"><span class="o">${dier(i)}</span><span class="n">${l.rev?'':+l.id+1+'. '}${esc(l.n)}</span>${!ok?'':mn?starH(mn):'<span class="al">Ken je al</span>'}</button>`}).join('')+
    `<div class="boat" style="left:calc(${x(c)}% + ${x(c)>50?'-150px':'62px'});top:${y(c)+20}px">${boat(K.color)}</div>`;
   for(const b of p.querySelectorAll('.nd'))b.onclick=()=>{sel=+b.dataset.i;drawMap();if(innerWidth<=860)$('lv').scrollIntoView({behavior:calm()?'auto':'smooth'})};
   drawLv();
 }
 function drawLv(){
-  const l=lvls()[sel],ok=doneLv(sel),C=thema.items[sel],np=l.parts.findIndex((_,p)=>!K.stars[pid(sel,p)]);
-  $('lv').innerHTML=`<h2>${sel+1}. ${esc(l.n)}</h2><div class="pic ${ok?'':'lock'}">${creature(sel)}</div><p>${ok?`<b>${C[0]}.</b> ${C[1]}`:thema.q+' Speel alles om het te zien.'}</p>
-  <div class="parts">${l.parts.map((p,i)=>`<button data-p="${i}" class="${i===np?'nx':''}"><span>${esc(deel(p))}</span>${starH(K.stars[pid(sel,i)]||0)}</button>`).join('')}</div>`;
+  const l=lvls()[sel],ok=doneLv(sel),C=l.rev?null:thema.items[+l.id],np=ok?-1:l.parts.findIndex((_,p)=>!K.stars[pid(sel,p)]),ex=!ok&&np<0&&mist(l).length>0,over=magOver(sel);
+  $('lv').innerHTML=`<h2>${l.rev?'':+l.id+1+'. '}${esc(l.n)}</h2><div class="pic ${ok?'':'lock'}">${dier(sel)}</div><p>${l.rev?over?'Je kent deze letters zo goed, dat je de test mag overslaan.':'Een korte test met alle letters die je al kent.':ok&&!starsLv(sel)?`<b>${C[0]}.</b> ${C[1]} Deze letters ken je al. Spelen mag, maar hoeft niet.`:ok?`<b>${C[0]}.</b> ${C[1]}`:thema.q+(letters(l).length?' Speel alles en maak de balkjes vol.':' Speel alles om het te zien.')}</p>${balkjes(l)}
+  <div class="parts">${l.parts.map((p,i)=>`<button data-p="${i}" class="${i===np?'nx':''}"><span>${esc(deel(p))}</span>${starH(K.stars[pid(sel,i)]||0)}</button>`).join('')}${ex?'<button data-p="-1" class="nx"><span>Extra oefenen</span></button>':''}</div>${over?'<button class="sm" id="lO">Test overslaan</button>':''}${K.age!=='a'&&!alles()?'<button class="sm" id="lP">Ken je al meer letters? Doe het proefje</button>':''}
+  ${K.age==='a'?'':`<div class="pl">${plant(groeiN(K))}<p>${plantTxt(groeiN(K))}</p></div>`}`;
+  if(over)$('lO').onclick=()=>{K.stars[K.age+l.id+'.v']=1;save(K);sel=cur();drawMap()};
+  if($('lP'))$('lP').onclick=()=>proef();
   for(const b of $('lv').querySelectorAll('[data-p]'))b.onclick=()=>startPart(sel,+b.dataset.p);
 }
 $('thB').onclick=()=>{
-  $('res').innerHTML=`<div class="card breed"><h2>Kies je thema</h2><p class="mut">Je sterren blijven gewoon staan.</p><div class="ths">${themaKnoppen(passend(K.age),thema)}</div><div class="row"><button class="sm" id="oC">Terug</button></div></div>`;
+  $('res').innerHTML=`<div class="card breed"><h2>Kies je thema</h2><p class="mut">Je sterren blijven gewoon staan.</p><div class="ths">${themaKnoppen(passend(leeft(K)),thema)}</div><div class="row"><button class="sm" id="oC">Terug</button></div></div>`;
   $('res').hidden=false;$('res').querySelector('[aria-pressed=true]').focus();
   $('oC').onclick=()=>{$('res').hidden=true;$('thB').focus()};
   for(const b of $('res').querySelectorAll('[data-t]'))b.onclick=()=>{K.th=b.dataset.t;save(K);zetThema(themaVan(K));$('res').hidden=true;show('map')};
+};
+$('nvB').onclick=()=>{
+  $('res').innerHTML=`<div class="card breed"><h2>Kies je niveau</h2><p class="mut">Je sterren blijven staan. Letters die je al kent, hoef je niet over te doen.</p><div class="ages">${Object.entries(NIV).map(([a,o])=>`<button type="button" data-a="${a}" aria-pressed="${a===K.age}">${creature(AGES[a].i)}<b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div><div class="row"><button class="sm" id="oC">Terug</button></div></div>`;
+  $('res').hidden=false;$('res').querySelector('[aria-pressed=true]').focus();
+  $('oC').onclick=()=>{$('res').hidden=true;$('nvB').focus()};
+  for(const b of $('res').querySelectorAll('[data-a]'))b.onclick=()=>{const van=K.age;$('res').hidden=true;zetNiveau(K,b.dataset.a);save(K);sel=cur();show('map');if(van==='a'&&K.age!=='a'&&!K.vast&&!lesOf(K).includes(K.age))les()};
 };
 $('own').onclick=()=>{
   $('res').innerHTML=`<div class="card" style="justify-items:stretch;text-align:left"><h2>Eigen woorden</h2><label class="fl" for="ow">Typ of plak hier woorden, bijvoorbeeld van je dictee.<textarea id="ow" rows="5" maxlength="600"></textarea></label><div class="row"><button class="big" id="oG">Oefenen</button><button class="sm" id="oC">Sluiten</button></div><p id="oE" role="status"></p></div>`;
@@ -1313,7 +1523,7 @@ $('own').onclick=()=>{
 };
 
 /* ---------- Start ---------- */
-let nAge='b',nCol=COLORS[0][0],nTh=THEMES.zee,nAl=false;
+let nAge='b',nCol=COLORS[0][0],nTh=THEMES.zee;
 const toneel=()=>{$('scene').innerHTML=isZee()?`<circle cx="600" cy="38" r="30" fill="#ffc933"/><path d="M0 62q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v188H0z" fill="#48b9c7" opacity="0"/><g opacity=".3" fill="#fff"><path d="M230 60h60L160 250H60zM420 60h40l40 190h-90z"/></g>
 <svg x="215" y="60" width="270" height="180" viewBox="0 0 100 70">${thema.v('#ffc933')}</svg>
 ${[[7,20,95,150],[0,120,175,95],[2,505,85,100],[3,590,160,95],[8,520,185,75]].map(([i,x,y,w])=>`<svg x="${x}" y="${y}" width="${w}" height="${w*.8}" viewBox="0 0 100 80">${CREATURES[i][2]}</svg>`).join('')}
@@ -1323,25 +1533,27 @@ function drawStart(forceNew){
   const L=alive(),n=forceNew||!L.length;
   zetThema(n?nTh:themaVan(L.find(k=>k.id===store.last)||L[0]));toneel();$('h1').textContent=thema.h1;$('go').textContent=thema.go;
   $('pick').hidden=n;$('new').hidden=!n;$('back').hidden=!L.length;
-  $('kids').innerHTML=L.map(k=>`<button data-id="${esc(k.id)}">${boat(COLORS.some(c=>c[0]===k.color)?k.color:COLORS[0][0],themaVan(k))}<b>${esc(k.name||'Speler')}</b><span class="mut">${AGES[k.age].n}</span></button>`).join('');
+  $('kids').innerHTML=L.map(k=>`<button data-id="${esc(k.id)}">${boat(COLORS.some(c=>c[0]===k.color)?k.color:COLORS[0][0],themaVan(k))}<b>${esc(k.name||'Speler')}</b><span class="mut">${AGES[leeft(k)].n}</span></button>`).join('');
   for(const b of $('kids').querySelectorAll('button'))b.onclick=()=>enter(b.dataset.id);
   $('ages').innerHTML=Object.entries(AGES).map(([a,o])=>`<button type="button" data-a="${a}" aria-pressed="${a===nAge}">${creature(o.i)}<b>${o.n}</b><span>${o.t}</span></button>`).join('');
   $('cols').innerHTML=COLORS.map(([c,t])=>`<button type="button" data-c="${c}" style="--c:${c}" aria-label="${t}" aria-pressed="${c===nCol}"></button>`).join('');
   for(const b of $('ages').children)b.onclick=()=>{nAge=b.dataset.a;for(const x of $('ages').children)x.setAttribute('aria-pressed',x===b);keuze()};
-  const keuze=()=>{const A=passend(nAge),W=nAl?A:A.filter(t=>t.ages.includes(nAge)||t===nTh);$('ths').innerHTML=themaKnoppen(W,nTh);$('thA').hidden=nAl;
+  const keuze=()=>{$('ths').innerHTML=themaKnoppen(passend(nAge),nTh);
     for(const b of $('ths').children)b.onclick=()=>{nTh=THEMES[b.dataset.t];drawStart(true);$('ths').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
-  keuze();$('thA').onclick=()=>{nAl=true;keuze();$('ths').children[0].focus({preventScroll:true})};
+  keuze();
   for(const b of $('cols').children)b.onclick=()=>{nCol=b.dataset.c;for(const x of $('cols').children)x.setAttribute('aria-pressed',x===b)};
 }
 $('new').onsubmit=e=>{e.preventDefault();const k={id:uid(),name:$('nm').value.trim(),age:nAge,color:nCol,th:nTh.id,stars:{},ses:[],at:Date.now()};store.kids.push(k);save(k);$('nm').value='';enter(k.id)};
+// Enter in het naamveld maakt nog geen speler: ga eerst naar de leeftijd
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!e.isComposing)$('ages').querySelector('[aria-pressed=true]').focus()}});
 $('addK').onclick=()=>{drawStart(true);$('nm').focus()};$('back').onclick=()=>drawStart();
-function enter(id){K=store.kids.find(k=>k.id===id);if(!K)return;K.stars=K.stars||{};K.ses=K.ses||[];store.last=id;local();zetThema(themaVan(K));sel=cur();if(!K.ses.length&&!lesOf(K).includes(K.age))les();else show('map')}
+function enter(id){K=store.kids.find(k=>k.id===id);if(!K)return;K.stars=K.stars||{};K.ses=K.ses||[];overzetten(K);store.last=id;local();zetThema(themaVan(K));sel=cur();if(!K.ses.length&&!lesOf(K).includes(K.age))les();else show('map')}
 
 /* ---------- Voor ouders ---------- */
 const TIPS={
 a:['Doe de uitleg de eerste keer samen. Je vindt hem terug met de knop Uitleg op de kaart.','Zoeken met één vinger is op deze leeftijd prima. Tien vingers komt later.','De toets licht vanzelf op als het zoeken te lang duurt.','Er zijn geen punten voor snelheid en je kind krijgt altijd drie sterren.','Zeg samen de klank van de letter hardop.'],
-b:['Goed gaat voor snel. Daarom staat er bij deze leeftijd geen snelheid in beeld.','Liever elke dag tien minuten dan één keer per week een uur.','Leg een theedoek over de handen als je kind naar de toetsen blijft kijken.','Hulp nodig bij spelling? Zet de dicteewoorden bij Eigen woorden.'],
-c:['Een ster begint bij 90% goed. Daaronder is nog een keer oefenen beter.','Snelheid telt alleen bij het laatste level, Op tempo.','Verberg het toetsenbord op het scherm als de letters bekend zijn.','Bij Eigen woorden kun je dictees of een stuk van een spreekbeurt plakken.']};
+b:['Een groeiblad betekent dat je kind iets beter deed dan eerst. Praat liever daarover dan over het aantal sterren.','Gaat het te makkelijk? Laat je kind het proefje op de kaart doen, of kies een hoger niveau. Kijk mee of het met tien vingers typt, want dat ziet het programma niet.','Nieuwe letters komen pas als de vorige erin zitten: van de laatste 20 keer 18 keer goed. Typt je kind vlot en bijna foutloos, dan gaat het sneller. De balkjes op de kaart laten dat zien.','Goed gaat voor snel. Daarom staat er bij deze leeftijd geen snelheid in beeld.','Liever elke dag tien minuten dan één keer per week een uur.','Leg een theedoek over de handen als je kind naar de toetsen blijft kijken.','Hulp nodig bij spelling? Zet de dicteewoorden bij Eigen woorden.'],
+c:['Een groeiblad betekent dat je kind iets beter deed dan eerst. Praat liever daarover dan over het aantal sterren.','Gaat het te makkelijk? Laat je kind het proefje op de kaart doen, of kies een hoger niveau. Kijk mee of het met tien vingers typt, want dat ziet het programma niet.','Nieuwe letters komen pas als de vorige erin zitten: van de laatste 20 keer 18 keer goed. Typt je kind vlot en bijna foutloos, dan gaat het sneller. De balkjes op de kaart laten dat zien.','Een ster begint bij 90% goed. Daaronder is nog een keer oefenen beter.','Snelheid telt alleen bij het laatste level, Op tempo.','Verberg het toetsenbord op het scherm als de letters bekend zijn.','Bij Eigen woorden kun je dictees of een stuk van een spreekbeurt plakken.']};
 let pk=null,sure='';
 function drawPar(){
   const L=alive();if(!L.some(k=>k.id===pk))pk=(K&&!K.gone?K:L[0]||{}).id;
@@ -1350,29 +1562,30 @@ function drawPar(){
   const S=k.ses||[],wk=S.filter(s=>s.t>Date.now()-7*864e5),l10=S.slice(-10),avg=f=>l10.length?Math.round(l10.reduce((a,s)=>a+s[f],0)/l10.length):null;
   const e={},h={};for(const s of S.slice(-30)){for(const c in s.err||{})e[c]=(e[c]||0)+s.err[c];for(const c in s.hit||{})h[c]=(h[c]||0)+s.hit[c]}
   const hard=Object.keys(e).filter(c=>c!==' '&&(h[c]||0)+e[c]>=5).map(c=>[c,e[c]/((h[c]||0)+e[c])]).filter(x=>x[1]>.05).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const lab=p=>{if(p==='eigen')return'Eigen woorden';const m=/^([abc])(\d+)\.(\d+)$/.exec(p),l=m&&LEVELS[m[1]][m[2]];return l&&l.parts[m[3]]?l.n+': '+deel(l.parts[m[3]],themaVan(k)):p};
-  const lim=k.lim==null?AGES[k.age].min:k.lim,wait=k.wait==null?4:k.wait;
+  const lab=p=>{if(p==='eigen')return'Eigen woorden';if(p==='proef')return'Proefje';const m=/^([abc])(h?\d+)\.(\d+|x)$/.exec(p),l=m&&LEVELS[m[1]].find(x=>x.id===m[2]);if(l&&m[3]==='x')return l.n+': extra oefenen';return l&&l.parts[m[3]]?l.n+': '+deel(l.parts[m[3]],themaVan(k)):p};
+  const lim=k.lim==null?AGES[leeft(k)].min:k.lim,wait=k.wait==null?4:k.wait;
   const opt=(o,v)=>o.map(([a,t])=>`<option value="${a}" ${String(a)===String(v)?'selected':''}>${t}</option>`).join('');
   $('parIn').innerHTML=`<div class="row"><h1 style="flex:1">Voor ouders</h1><button class="big" id="pB">Terug</button></div>
   <div class="row">${L.map(x=>`<button class="sm" data-id="${esc(x.id)}" aria-pressed="${x.id===pk}">${esc(x.name||'Speler')}</button>`).join('')}</div>
-  <div class="tiles"><div><b>${Math.round(wk.reduce((a,s)=>a+s.sec,0)/60)} min</b>geoefend in 7 dagen</div><div><b>${new Set(wk.map(s=>day(s.t))).size}</b>dagen geoefend in 7 dagen</div><div><b>${avg('acc')==null?'nog niets':avg('acc')+'%'}</b>goed in de laatste 10 rondes</div>${k.age==='c'?`<div><b>${avg('wpm')==null?'nog niets':avg('wpm')}</b>woorden per minuut, laatste 10 rondes</div>`:''}</div>
+  <div class="tiles"><div><b>${Math.round(wk.reduce((a,s)=>a+s.sec,0)/60)} min</b>geoefend in 7 dagen</div><div><b>${new Set(wk.map(s=>day(s.t))).size}</b>dagen geoefend in 7 dagen</div><div><b>${avg('acc')==null?'nog niets':avg('acc')+'%'}</b>goed in de laatste 10 rondes</div>${k.age==='a'?'':`<div><b>${groeiN(k)}</b>keer beter dan eerst</div>`}${k.age==='c'?`<div><b>${avg('wpm')==null?'nog niets':avg('wpm')}</b>woorden per minuut, laatste 10 rondes</div>`:''}</div>
   <div class="two"><div><h2>Moeilijkste letters</h2>${hard.length?`<div class="keys">${hard.map(x=>`<span>${esc(x[0])}</span>`).join('')}</div><p class="mut">Vanaf 7 jaar komen deze letters vanzelf vaker terug in de woorden.</p>`:'<p>Nog geen letters die opvallen.</p>'}
    <h2>Laatste rondes</h2>${S.length?`<table><thead><tr><th>Wanneer</th><th>Level</th><th>Goed</th>${k.age==='c'?'<th>Tempo</th>':''}</tr></thead><tbody>${S.slice(-8).reverse().map(s=>`<tr><td>${new Date(s.t).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}</td><td>${esc(lab(s.p))}</td><td>${+s.acc}%</td>${k.age==='c'?`<td>${+s.wpm}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p>Nog niet geoefend.</p>'}</div>
   <div><h2>Instellingen</h2>
    <label class="fl" for="sN">Naam<input type="text" id="sN" maxlength="20" value="${esc(k.name||'')}"></label>
-   <label class="fl" for="sA">Leeftijd<select id="sA">${opt(Object.entries(AGES).map(([a,o])=>[a,o.n]),k.age)}</select></label>
-   <label class="fl" for="sT">Thema<select id="sT">${opt(passend(k.age).map(t=>[t.id,t.n]),themaVan(k).id)}</select></label>
+   <label class="fl" for="sA">Leeftijd<select id="sA">${opt(Object.entries(AGES).map(([a,o])=>[a,o.n]),leeft(k))}</select></label>
+   <label class="fl" for="sV">Niveau<select id="sV">${opt(Object.entries(NIV).map(([a,o])=>[a,o[0]]),k.age)}</select></label>
+   <label class="fl" for="sT">Thema<select id="sT">${opt(passend(leeft(k)).map(t=>[t.id,t.n]),themaVan(k).id)}</select></label>
    <label class="fl" for="sL">Pauze voorstellen na<select id="sL">${opt([[5,'5 minuten per dag'],[10,'10 minuten per dag'],[15,'15 minuten per dag'],[20,'20 minuten per dag'],[30,'30 minuten per dag'],[0,'Niet']],lim)}</select></label>
    ${k.age==='a'?`<label class="fl" for="sW">Toets laten oplichten<select id="sW">${opt([[0,'Meteen'],[2,'Na 2 seconden'],[4,'Na 4 seconden'],[8,'Na 8 seconden']],wait)}</select></label>`:''}
    <label class="ck" for="sO"><input type="checkbox" id="sO" ${k.all?'checked':''}>Alle levels openzetten</label></div></div>
-  <div class="two"><div><h2>Tips voor ${AGES[k.age].n}</h2><ul style="margin:0;padding-left:22px;display:grid;gap:8px">${TIPS[k.age].map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  <div class="two"><div><h2>Tips bij ${NIV[k.age][0]}</h2><ul style="margin:0;padding-left:22px;display:grid;gap:8px">${TIPS[k.age].map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div><h2>Gegevens</h2><p>${{account:'Alleen jij kunt de namen en resultaten zien. Ze staan in jouw Claude-account, dus ook op je andere apparaten.',browser:'De namen en resultaten staan alleen in deze browser.',fout:'Opslaan in je Claude-account lukte niet. Alles staat wel in deze browser.'}[sync]}</p>
    <div class="row"><button class="sm" id="sR">${sure==='r'?'Ja, alles wissen':'Opnieuw beginnen'}</button><button class="sm" id="sD" style="color:var(--coral)">${sure==='d'?'Ja, verwijder '+esc(k.name||'speler'):'Speler verwijderen'}</button>${sure?'<button class="sm" id="sX">Toch niet</button>':''}</div></div></div>`;
   $('pB').onclick=()=>show(K&&!K.gone?'map':'start');
   for(const b of $('parIn').querySelectorAll('[data-id]'))b.onclick=()=>{pk=b.dataset.id;sure='';drawPar()};
   const set=(id,f)=>{const el=$(id);if(el)el.onchange=()=>{f(el);save(k);sure='';drawPar()}};
-  set('sN',el=>k.name=el.value.trim());set('sA',el=>k.age=el.value);set('sT',el=>k.th=el.value);set('sL',el=>k.lim=+el.value);set('sW',el=>k.wait=+el.value);set('sO',el=>k.all=el.checked);
-  $('sR').onclick=()=>{if(sure!=='r'){sure='r'}else{k.stars={};k.ses=[];k.seen={};k.reset=Date.now();save(k);sure='';sel=0}drawPar()};
+  set('sN',el=>k.name=el.value.trim());set('sA',el=>{const gelijk=leeft(k)===k.age;k.oud=el.value;if(gelijk)zetNiveau(k,el.value)});set('sV',el=>zetNiveau(k,el.value));set('sT',el=>k.th=el.value);set('sL',el=>k.lim=+el.value);set('sW',el=>k.wait=+el.value);set('sO',el=>k.all=el.checked);
+  $('sR').onclick=()=>{if(sure!=='r'){sure='r'}else{k.stars={};k.ses=[];k.seen={};k.let={};k.vast='';k.reset=Date.now();save(k);sure='';sel=0}drawPar()};
   $('sD').onclick=()=>{if(sure!=='d'){sure='d'}else{for(const p of Object.keys(k))if(p!=='id')delete k[p];k.gone=true;save(k);if(K===k)K=null;sure=''}drawPar()};
   if($('sX'))$('sX').onclick=()=>{sure='';drawPar()};
 }
@@ -1380,7 +1593,7 @@ function drawPar(){
 /* ---------- Schermen ---------- */
 function show(v){
   view=v;for(const m of ['start','map','play','par'])$(m).hidden=m!==v;
-  $('hd').hidden=v==='start'||v==='play';$('own').hidden=!(v==='map'&&K&&K.age!=='a');$('les').hidden=$('thB').hidden=!(v==='map'&&K);$('toPar').hidden=v==='par';$('who').hidden=v==='par';
+  $('hd').hidden=v==='start'||v==='play';$('own').hidden=!(v==='map'&&K&&K.age!=='a');$('les').hidden=$('thB').hidden=$('nvB').hidden=!(v==='map'&&K);$('toPar').hidden=v==='par';$('who').hidden=v==='par';
   if(v!=='play'){R=null;cancelAnimationFrame(raf);clearTimeout(hintT);}
   if(v==='start'){K=null;drawStart()}
   if(v==='map'){zetThema(themaVan(K));drawMap();const n=$('path').querySelector('.sel');if(innerWidth>860&&n)scrollTo(0,Math.max(0,n.offsetTop-160));else scrollTo(0,0)}else scrollTo(0,0);
