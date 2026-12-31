@@ -156,6 +156,9 @@ kbd{font-family:var(--mono);font-size:13px;border:1.5px solid var(--keyline);bor
 .hands text{font:700 11px Nunito,sans-serif;fill:var(--mut)}
 .cap{font-weight:700;text-align:center;font-size:16px;min-height:2.6em;margin-top:4px}
 .cap kbd{font-size:15px}
+.fpill{display:inline-block;background:var(--kf);color:#1d1b16;border-radius:999px;padding:4px 16px;font:600 19px/1.3 var(--disp)}
+.cap .fpill{display:table;margin:0 auto 6px}
+.hands .ft{fill:var(--ink);text-anchor:middle;opacity:.75}.hands .ft.on{fill:#1d1b16;opacity:1;font-size:13px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600;margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
@@ -167,6 +170,25 @@ kbd{font-family:var(--mono);font-size:13px;border:1.5px solid var(--keyline);bor
 .fold.primer>summary{font-size:19px;min-height:32px}
 .primer{background:var(--band);color:var(--bandink);border-radius:18px;padding:16px 20px;margin-bottom:28px;display:grid;gap:4px}
 .primer p{margin:0;max-width:75ch}
+/* guide */
+.gd{padding-block:24px 40px;display:grid;gap:18px}
+.gd .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.gd .top .mut{font-weight:700;margin-right:auto}
+.gd h2{font-size:clamp(30px,4vw,44px)}
+.gd h2:focus{outline:none}
+.gd p,.gd ul{margin:0;max-width:68ch;font-size:18px}
+.gd ul{padding-left:1.2em;display:grid;gap:8px}
+.gseq{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;align-items:center}
+.gseq kbd{font-size:24px;min-width:46px;padding:8px 10px;text-align:center;border-radius:10px;line-height:1.2}
+.gseq kbd.now{border-color:var(--ink);box-shadow:0 0 0 3px var(--f3)}
+.gseq kbd.ok{background:var(--f2);border-color:var(--f2);color:#fff}
+.gwho{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:34px;font-weight:700}
+.gz{display:flex;flex-wrap:wrap;gap:8px}.gz button{border:2px solid var(--kf);background:color-mix(in oklab,var(--kf) 22%,var(--card));border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700}
+.gz button[aria-pressed=true]{background:var(--kf);color:#1d1b16;box-shadow:0 0 0 2px var(--ink)}
+.gseq kbd[style]{border-bottom-color:var(--kf)}.gseq kbd.now[style]{border-color:var(--kf);box-shadow:0 0 0 3px var(--kf)}
+.gd .key{transition:opacity .15s}.gd .key.far{opacity:.22}
+.gd .key.got{background:var(--kf);color:#fff}
+.gmsg{font-weight:700;min-height:1.6em}
 /* results */
 .veil{position:fixed;inset:0;background:color-mix(in oklab,var(--ink) 45%,transparent);display:none;place-items:center;padding:16px;z-index:10;overflow:auto}
 .veil.show{display:grid}
@@ -276,7 +298,7 @@ footer{padding-block:10px 30px}
 <body>
 <header><div class="wrap">
   <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="32" rx="9" fill="currentColor"/><rect x="7" y="7" width="26" height="22" rx="6" fill="var(--band)"/><circle cx="15" cy="17" r="2.6" fill="currentColor"/><circle cx="25" cy="17" r="2.6" fill="currentColor"/><path d="M14 22q6 5 12 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Typing tutor</h1>
-  <nav aria-label="Views"><a href="#practice" id="navP">Practice</a><a href="#stats" id="navS">Statistics</a></nav>
+  <nav aria-label="Views"><a href="#practice" id="navP">Practice</a><a href="#stats" id="navS">Statistics</a><a href="#guide" id="navG">How it works</a></nav>
   <div class="me">
     <div class="lvl" title="Level: earn points by typing, combos multiply them"><b id="lvlN">Lv 1</b><div class="xp"><i id="xpBar" style="width:0"></i></div></div>
     <div class="flame" title="Days in a row you practised"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-7 1-9.5z" fill="var(--acc)"/><path d="M12 12c.6 1.8 2.5 2.6 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.2.8-2 1.4-2.5.1 1 .6 1.5 1.1 1.5-.4-1.3 0-2.6 0-3.5z" fill="var(--band)"/></svg><span id="streakN">0</span>&nbsp;day streak</div>
@@ -285,6 +307,14 @@ footer{padding-block:10px 30px}
 </div></header>
 
 <main>
+<section id="vG" class="wrap gd" hidden>
+  <div class="top"><span class="mut" id="gN"></span><button class="btn alt" id="gSkip">Skip the introduction</button></div>
+  <h2 id="gH" tabindex="-1"></h2>
+  <div id="gT"></div>
+  <div id="gTry"><div class="gseq" id="gSeq"></div><div class="gwho" id="gWho"></div><p class="gmsg" id="gMsg" role="status"></p></div>
+  <div class="row"><button class="btn alt" id="gBack">Back</button><button class="btn" id="gNext"></button></div>
+  <div class="kbarea" id="gKbA"><div class="kb fing" id="gkb"></div><div class="hands"><div id="gHands"></div><div class="cap" id="gCap"></div></div></div>
+</section>
 <section id="vP" class="wrap">
   <div class="setup">
     <div class="row"><span class="lbl">What to practise</span>
@@ -499,6 +529,7 @@ async function pushSession(s){if(!cloud)return;try{await sessDoc(s.id).set(s)}ca
     cloud={db,base};clearTimeout(to);
     if(ps.exists){Object.assign(P,DEF,ps.data());P.cats=[...(P.cats||['lower'])]}else pushPrefs();
     saveLocal();setSync('cloud');
+    if(autoG&&(P.guide||store.sessions.length)&&!gUsed){autoG=false;route()}
     applyPrefsUI();newText();refreshHeader();if(view==='stats')renderStats();
     if(!(snap.metadata&&snap.metadata.fromCache))for(const s of store.sessions)if(!rids.has(s.id))await pushSession(s);
   }catch(e){clearTimeout(to);setSync('local')}
@@ -653,8 +684,11 @@ $('legend').innerHTML=FT.map((n,i)=>`<span><i style="background:var(--f${i})"></
     g+=`<text x="54" y="108" text-anchor="middle">${side?'Right':'Left'}</text>`;
     return side?`<g transform="translate(300 0) scale(-1 1)">${g.replace(/<text([^>]*)>(\w+)<\/text>/,'<text$1 transform="translate(108 0) scale(-1 1)">$2</text>')}</g>`:`<g>${g}</g>`;
   };
-  $('hands').innerHTML=`<svg viewBox="0 0 300 136" role="img" aria-label="Your hands, the finger to use lights up">${hand(0)}${hand(1)}</svg>`;
+  $('hands').innerHTML=`<svg viewBox="0 0 300 136" role="img" aria-label="Your hands, the finger to use lights up">${hand(0)}${hand(1)}${F.map(([x,y,w],j)=>[[x+w/2,j],[300-x-w/2,9-j]].map(([X,f])=>`<text class="ft" data-t="${f}" x="${X}" y="${y+16}">${esc(HOMEK[f].toUpperCase())}</text>`).join('')).join('')}</svg>`;
 })();
+/* each finger shows the key it rests on, or the key it should press now */
+const tips=(root,m={})=>{for(const e of root.querySelectorAll('.ft')){const f=e.dataset.t;e.textContent=m[f]||HOMEK[f].toUpperCase();e.classList.toggle('on',f in m)}};
+const fpill=(f,t)=>`<span class="fpill" style="--kf:${fcol(f)}">${t||FNAME[f]}</span>`;
 const FEL=[...$('hands').querySelectorAll('.fg')];
 
 function applyPrefsUI(){
@@ -727,19 +761,20 @@ function markCur(){
 let lit=[],froms=[];
 function showNext(c){
   for(const el of lit)el.classList.remove('next');lit=[];FEL.forEach(e=>e.classList.remove('on'));
-  const m=keyOf(c);if(!m){$('cap').textContent='';return}
+  const m=keyOf(c);tips($('hands'));if(!m){$('cap').textContent='';return}
   const f=KF[m.k];const ks=[m.k];const fs=c===' '?[4,5]:[f];if(m.k==='b'){ks.push('b2');fs.push(6)}if(m.k==='Space')ks.push('Space2');
   let shift='';
   if(m.sh){const sk=f<5?'ShiftR':'ShiftL';ks.push(sk);fs.push(f<5?9:0);shift=` + <kbd>Shift</kbd> with your ${f<5?'right':'left'} pinky`}
   for(const k of ks){const el=KEL[k];if(el){el.classList.add('next');lit.push(el)}}
   for(const el of FEL)if(fs.includes(+el.dataset.f))el.classList.add('on');
   for(const el of froms)el.classList.remove('from');froms=[];
-  const lab=kname(c);
+  const lab=kname(c),pill=fpill(f,c===' '?'Either thumb':'');
+  {const t={};if(c!==' ')t[f]=c==='\n'?'↵':c.toUpperCase();if(m.sh)t[f<5?9:0]='⇧';if(m.k==='b')t[6]=t[3];tips($('hands'),t)}
   if(R&&R.st==='idle'){for(const k of 'asdfjkl;'){const el=KEL[k];el.classList.add('from');froms.push(el)}
-    $('cap').innerHTML=`Home position: <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> and <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>, thumbs on Space. Then type <kbd>${esc(lab)}</kbd> with your ${c===' '?'thumb':FNAME[f].toLowerCase()}${shift}.`;return}
+    $('cap').innerHTML=pill+`Home position: <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> and <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>, thumbs on Space. Then type <kbd>${esc(lab)}</kbd> with your ${c===' '?'thumb':FNAME[f].toLowerCase()}${shift}.`;return}
   const h=HOMEK[f]||'';let reach='';
   if(h&&h!==m.k){const el=KEL[h];if(el){el.classList.add('from');froms.push(el)}reach=`, reach from <kbd>${esc(h.toUpperCase())}</kbd> and back`}
-  $('cap').innerHTML=`<kbd>${esc(lab)}</kbd> ${c===' '?'either thumb, on either space bar':FNAME[f].toLowerCase()}${reach}${shift}${m.k==='b'?', or the right-hand B with your right index finger':''}`;
+  $('cap').innerHTML=pill+`<kbd>${esc(lab)}</kbd> ${c===' '?'either thumb, on either space bar':h===m.k?'is its home key':''}${reach}${shift}${m.k==='b'?', or the right-hand B with your right index finger':''}`;
 }
 function flashKey(c,cls){const m=keyOf(c);const el=m&&KEL[m.k];if(!el)return;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),cls==='miss'?220:90)}
 function start(){R.st='run';tbox.classList.remove('idle');R.t0=performance.now();showNext(R.text[R.pos]);timer=setInterval(tick,100);ctlUI();mood('happy');say(rnd(['Here we go!','Eyes on the text!','Smooth and steady.']))}
@@ -1028,9 +1063,87 @@ $('resetNo').onclick=()=>{$('resetAsk').hidden=true;$('resetBtn').hidden=false};
 $('resetYes').onclick=async()=>{const old=store.sessions;store.sessions=[];saveLocal();$('resetAsk').hidden=true;$('resetBtn').hidden=false;refreshHeader();applyPrefsUI();renderStats();
   if(cloud)for(const s of old){try{await sessDoc(s.id).delete()}catch(e){}}};
 
+/* ---------- guide: a short hands-on introduction ---------- */
+const GUIDE=[
+ {h:'Find your home position',t:'<p>Rest your left fingers on <b>A S D F</b> and your right fingers on <b>J K L ;</b> with your thumbs above the space bar. F and J have a small bump, so you can find this position without looking.</p>',any:'asdfjkl;',m:'Press all eight keys, each with the finger that shows its letter.',ok:'That is home. Your fingers rest here between keys.'},
+ {h:'Each finger has its own keys',t:'<p>The keyboard is split into columns, and every key always gets the same finger. That is why touch typing works: the movement never changes, so your fingers remember it and you can stop looking. The index fingers cover two columns each. The little fingers take the outer keys, plus Shift and Enter.</p>',zone:1,m:'Press any key, or choose a finger, to see which keys belong to it.'},
+ {h:'Reach out, then come back',t:'<p>Only the finger that types moves. The others stay on their home keys, so your hand never loses its place. Reach, press lightly, and return home before the next key. Keep your wrists straight and just above the desk.</p>',seq:'frfjujdedkik',m:'Follow the colour: blue is an index finger, green a middle finger.',ok:'Every new letter is learned this way, starting from its home key.'},
+ {h:'Space, Shift and Enter',t:'<p>Press Space with a thumb. For a capital, hold Shift with the little finger of the other hand. At the end of a line, press Enter with your right little finger.</p>',seq:'A lad\n',m:'Type the line, including Enter.',ok:'Those are all the moves you need.'},
+ {h:'Accuracy first, speed follows',t:`<p>Keep your eyes on the text. The keyboard and hands on screen show which finger comes next.</p><ul style="margin-top:14px">
+  <li><b>Lessons</b> mostly add two keys at a time. You learn the reach, combine it with the home row, then mix it with everything you know.</li>
+  <li><b>90% accuracy</b> passes a normal step. If you fall short, slow down and repeat it.</li>
+  <li><b>After a wrong key</b>, just type the right one. You don’t need Backspace.</li>
+  <li><b>Esc pauses</b> a round. It also pauses by itself after 3 seconds without typing.</li>
+  <li><b>My own mix</b> lets you choose which characters to practise, and <b>Statistics</b> shows your weakest keys.</li></ul>`}
+];
+$('gkb').innerHTML=kbHTML();$('gHands').innerHTML=$('hands').innerHTML;
+const GK={};for(const el of $('gkb').querySelectorAll('.key'))GK[el.dataset.k]=el;
+const ZN=[0,1,2,3,4,6,7,8,9],gFing=id=>{const b=ALIAS[id]||id;return id==='Space'||id==='Space2'?4:id==='b2'?6:KF[b]};
+function gZone(f,ch){ // show all keys of one finger
+  if(f===5)f=4;gz=f;for(const k in GK){GK[k].classList.toggle('far',f!=null&&gFing(k)!==f);GK[k].classList.remove('next','from')}
+  if(ch){const e=GK[keyOf(ch).k];if(e)e.classList.add('next')}
+  for(const e of $('gHands').querySelectorAll('.fg'))e.classList.toggle('on',f!=null&&(+e.dataset.f===f||f===4&&+e.dataset.f===5));
+  tips($('gHands'),f==null||f===4?{}:{[f]:HOMEK[f].toUpperCase()});
+  for(const b of $('gSeq').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.z===f);
+  if(f==null){$('gWho').innerHTML='';return}
+  const L=Object.keys(KF).filter(k=>k.length===1&&KF[k]===f).map(k=>k.toUpperCase());
+  $('gWho').innerHTML=fpill(f,f===4?'Both thumbs':'')+`<span>${ch?`types <kbd>${esc(kname(ch).toUpperCase())}</kbd>. `:''}${f===4?'Only the space bar.':'All its keys: '+L.map(k=>`<kbd>${esc(k)}</kbd>`).join(' ')+(f===0?' and left Shift':f===9?', Enter and right Shift':f===6?' and the right-hand <kbd>B</kbd>':'')}</span>`;
+}
+$('gSeq').onclick=e=>{const b=e.target.closest('[data-z]');if(b){gUsed=true;gZone(+b.dataset.z)}};
+let gz=null,gi=0,gp=0,got=new Set(),autoG=!P.guide&&!store.sessions.length,gUsed=false;
+function gPoint(cs){ // light up the keys and fingers to use
+  for(const k in GK)GK[k].classList.remove('next','from');
+  const on=new Set();let cap='';
+  for(const c of cs){const m=keyOf(c),f=KF[m.k],ks=[m.k];if(c===' ')ks.push('Space2');
+    if(m.sh){ks.push(f<5?'ShiftR':'ShiftL');on.add(f<5?9:0)}
+    for(const k of ks)if(GK[k])GK[k].classList.add('next');
+    if(c===' '){on.add(4);on.add(5)}else on.add(f);
+    if(cs.length===1){const h=HOMEK[f];if(h&&h!==m.k&&c!==' ')GK[h].classList.add('from');
+cap=`<kbd>${esc(kname(c))}</kbd>${fpill(f,c===' '?'Either thumb':'')}${m.sh?`<span>+ Shift with your</span>${fpill(f<5?9:0)}`:h&&h!==m.k&&c!=='\n'&&c!==' '?`<span>from ${esc(h.toUpperCase())} and back</span>`:''}`}}
+  $('gCap').innerHTML='';$('gWho').innerHTML=cap;{const t={};for(const c of cs){const m=keyOf(c),f=KF[m.k];if(c!==' ')t[f]=c==='\n'?'↵':c.toUpperCase();if(m.sh)t[f<5?9:0]='⇧'}tips($('gHands'),t)}
+  for(const e of $('gHands').querySelectorAll('.fg'))e.classList.toggle('on',on.has(+e.dataset.f));
+}
+function gMarks(){
+  const s=GUIDE[gi],L=[...(s.any||s.seq||'')];
+  if(s.zone){$('gSeq').innerHTML=`<div class="gz">${ZN.map(f=>`<button data-z="${f}" style="--kf:${fcol(f)}">${f===4?'Thumbs':FNAME[f].replace(' finger','')}</button>`).join('')}</div>`;$('gCap').innerHTML='';gZone(null);return}
+  $('gSeq').innerHTML=L.map((c,i)=>`<kbd style="--kf:${fcol(fingerOf(c))}" class="${s.any?(got.has(c)?'ok':''):i<gp?'ok':i===gp?'now':''}">${c==='\n'?'↵':c===' '?'Space':esc(s.any?c.toUpperCase():c)}</kbd>`).join('');
+  gPoint(s.any?L.filter(c=>!got.has(c)):L.slice(gp,gp+1));
+}
+function gDraw(){
+  const s=GUIDE[gi],last=gi===GUIDE.length-1;gp=0;got=new Set();
+  for(const k in GK)GK[k].classList.remove('got','far');
+  $('gN').textContent=`Step ${gi+1} of ${GUIDE.length}`;$('gH').textContent=s.h;$('gT').innerHTML=s.t;$('gMsg').textContent=s.m||'';
+  $('gTry').hidden=$('gKbA').hidden=last;$('gSkip').hidden=last;$('gBack').hidden=!gi;
+  $('gSkip').textContent=store.sessions.length?'Back to practice':'Skip the introduction';
+  $('gNext').textContent=!last?'Next':store.sessions.length?'Back to practice':'Start lesson 1';
+  gMarks();
+}
+function gGo(d){gUsed=true;gi+=d;if(gi>=GUIDE.length)return gEnd();gDraw();$('gH').focus({preventScroll:true});scrollTo(0,0)}
+function gEnd(){P.guide=true;savePrefs();autoG=false;gi=0;if(location.hash==='#guide')location.hash='practice';else route();scrollTo(0,0)}
+$('gNext').onclick=()=>gGo(1);$('gBack').onclick=()=>gGo(-1);$('gSkip').onclick=gEnd;
+function gKey(ch){
+  const s=GUIDE[gi],L=s.any||s.seq;if(s.zone){const f=fingerOf(ch);if(f>=0){gUsed=true;sTick();gZone(f,ch)}return}if(!L)return;gUsed=true;
+  if(s.any?got.size===L.length:gp>=L.length)return;
+  const c=s.any?ch.toLowerCase():ch,exp=L[gp],good=s.any?L.includes(c):c===exp;
+  if(!good){sErr();const m=keyOf(ch),el=m&&GK[m.k];if(el){el.classList.add('miss');setTimeout(()=>el.classList.remove('miss'),220)}
+    if(!s.any)$('gMsg').textContent=exp==='A'&&ch==='a'?'Hold Shift with your right little finger while you press A.':`Now ${exp===' '?'Space, with a thumb':exp==='\n'?'Enter, with your right little finger':exp.toUpperCase()+', with your '+FNAME[fingerOf(exp)].toLowerCase()}.`;return}
+  sTick();if(s.any){got.add(c);GK[c].classList.add('got')}else{gp++;$('gMsg').textContent=s.m}
+  gMarks();
+  if(s.any?got.size===L.length:gp>=L.length){$('gMsg').textContent=s.ok;sWin();setTimeout(()=>{if(view==='guide'&&GUIDE[gi]===s)$('gNext').focus({preventScroll:true})},400)}
+}
+document.addEventListener('keydown',e=>{
+  if(view!=='guide'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const s=GUIDE[gi],open=s.zone?true:s.any?got.size<s.any.length:s.seq&&gp<s.seq.length;
+  if(e.key==='Enter'){if(open&&s.seq&&s.seq[gp]==='\n'){e.preventDefault();if(!e.repeat)gKey('\n')}return}
+  if(e.key.length===1&&open){if(e.key===' '&&e.target.tagName==='BUTTON'&&!(s.seq&&s.seq[gp]===' '))return;e.preventDefault();if(!e.repeat)gKey(e.key)}
+});
+
 /* ---------- routing ---------- */
 function route(){
-  view=location.hash==='#stats'?'stats':'practice';
+  view=location.hash==='#stats'?'stats':location.hash==='#guide'||autoG&&location.hash!=='#practice'?'guide':'practice';
+  $('vG').hidden=view!=='guide';$('navG').toggleAttribute('aria-current',view==='guide');
+  if(view==='guide'){$('navG').setAttribute('aria-current','page');for(const id of ['vP','vS'])$(id).hidden=true;for(const id of ['navP','navS'])$(id).removeAttribute('aria-current');
+    if(R&&R.st!=='idle')newText();gDraw();return}
   $('vP').hidden=view!=='practice';$('vS').hidden=view!=='stats';
   $('navP').toggleAttribute('aria-current',view==='practice');$('navS').toggleAttribute('aria-current',view==='stats');
   if(view==='practice'){$('navP').setAttribute('aria-current','page');if(R&&R.st==='run'){}markCur&&R&&markCur();focusType()}
